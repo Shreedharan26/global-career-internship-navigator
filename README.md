@@ -1,2 +1,2 @@
-# global-career-internship-navigator
+# Global-career-internship-navigator
 AI-powered career guidance and resume analysis web application.
