@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Skill Gap Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{--green:#075c4c;--green2:#0b8069;--green3:#dff3ed;--green4:#eff9f5;--ink:#17211f;--muted:#66736f;--line:#dfe7e4;--bg:#f6f8f7;--blue:#1264d9;--white:#fff;--gold:#c99322;--orange:#c87822;--red:#9a3c3c;--shadow:0 4px 18px rgba(18,52,42,.06)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-primary);color:var(--ink);background:var(--bg)}a{text-decoration:none;color:inherit}button,input,select{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;left:0;top:0;bottom:0;width:224px;background:#fff;border-right:1px solid var(--line);z-index:30;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 24px rgba(18,52,42,.05)}.sidebar.open{transform:translateX(0)}.brand{height:82px;border-bottom:1px solid var(--line);padding:17px 20px;display:flex;align-items:center;gap:10px}.brand-mark{width:37px;height:37px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}.brand-copy{min-width:0}.brand-copy strong{font-size:22px;letter-spacing:-1px;display:block}.brand-copy span{font-size:11px;color:var(--muted);display:block;margin-top:2px}.close{margin-left:auto;border:0;background:#f2f7f5;color:var(--green);width:30px;height:30px;display:grid;place-items:center;cursor:pointer}.nav{padding:16px 14px;display:flex;flex-direction:column;gap:2px}.nav a{height:42px;padding:0 12px;display:flex;align-items:center;gap:13px;font-size:13.5px;color:#35423e;border-left:3px solid transparent}.nav a:hover{background:#f2f7f5}.nav a.active{background:var(--green);color:#fff;border-left-color:#0b8069}.nav-icon{width:18px;text-align:center;font-size:16px}.nav-divider{height:1px;background:var(--line);margin:13px 10px}.side-bottom{margin-top:auto;padding:0 14px 18px}.side-bottom a{height:40px;padding:0 12px;display:flex;align-items:center;gap:12px;font-size:13px;color:#52605b}.side-bottom a:hover{background:#f2f7f5}.side-bottom .logout{color:#9a3c3c}.main{width:100%;min-height:100vh;transition:margin-left .22s ease}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:15px;position:sticky;top:0;z-index:15}.menu{width:43px;height:43px;border:1px solid var(--line);background:#fff;color:#3e4d48;display:grid;place-items:center;font-size:19px;cursor:pointer;box-shadow:var(--shadow)}.page-label{font-size:15px;font-weight:700;color:#35423e}.topright{margin-left:auto;display:flex;align-items:center;gap:14px}.topicon{width:40px;height:40px;border:1px solid var(--line);background:#fff;color:#52605c;display:grid;place-items:center;cursor:pointer}.profile-mini{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);background:#fff;min-width:178px;height:56px}.profile-mini strong{font-size:13px;display:block}.profile-mini span{font-size:11px;color:var(--muted)}.avatar{width:42px;height:42px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;overflow:hidden}.profile{width:42px;height:42px;object-fit:cover;border:1px solid var(--line);display:none}.profileFallback{display:none}.content{padding:18px 24px 30px;width:100%;max-width:none;margin:0 auto}.heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:13px;border:1px solid var(--line);background:#fff;padding:18px}.eyebrow{font-size:11px;letter-spacing:2.5px;font-weight:700;color:var(--green2);margin:0 0 9px;text-transform:uppercase}.heading h1{font-size:30px;letter-spacing:-1px;line-height:1.08;margin:0 0 8px}.heading p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.55;max-width:760px}.rolebox{border:1px solid var(--line);background:#f7faf9;padding:10px 12px;display:flex;gap:10px;align-items:center;min-width:260px}.rolebox label{font-size:11px;color:var(--muted);font-weight:800;text-transform:uppercase}.rolebox select{border:1px solid var(--line);background:#fff;padding:9px 34px 9px 12px;color:var(--ink);outline:0;font-size:13px;font-weight:700;min-width:240px;width:240px;letter-spacing:.05px}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}.card{background:#fff;border:1px solid var(--line);box-shadow:none;border-radius:0}.metric{min-height:92px;height:auto;padding:16px 17px;display:flex;align-items:center;gap:14px}.metric .mi{width:36px;height:36px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:16px;flex:0 0 36px}.mi.b{background:#eaf2ff;color:var(--blue)}.mi.o{background:#fff5e8;color:var(--orange)}.metric small{font-size:12px;color:var(--muted);display:block}.metric strong{font-size:23px;line-height:1;display:block;margin-top:4px}.metric .sub{font-size:11px;color:#17735f;display:block;margin-top:5px}
+
+.metric{position:relative;cursor:pointer}
+.metric-hover-detail{
+  position:absolute;
+  left:50%;
+  top:calc(100% + 8px);
+  transform:translateX(-50%) translateY(-3px);
+  min-width:180px;
+  max-width:310px;
+  padding:10px 12px;
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 8px 22px rgba(18,52,42,.12);
+  border-radius:4px;
+  z-index:40;
+  font-size:12px;
+  line-height:1.5;
+  color:#35423e;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .15s ease,transform .15s ease,visibility .15s ease;
+}
+.metric:hover .metric-hover-detail{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+.metric-hover-title{
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  color:var(--green);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:6px;
+}
+.metric-hover-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+.metric-hover-skill{
+  display:inline-block;
+  padding:4px 8px;
+  border:1px solid #dfe7e4;
+  background:#f7faf9;
+  color:#24413a;
+  font-size:11px;
+  font-weight:700;
+}
+.metric-hover-empty{
+  color:var(--muted);
+  font-size:11px;
+}
+#metricCoverage .metric-hover-detail{
+  min-width:130px;
+  text-align:center;
+}
+@media(max-width:580px){
+  .metric-hover-detail{max-width:240px}
+}.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:13px;margin-top:13px}.section{padding:0;overflow:hidden}.sectionhead{min-height:60px;padding:10px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.sectionhead h2{font-size:18px;margin:0;letter-spacing:-.3px}.sectionhead p{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}.status{font-size:12px;color:#17735f;font-weight:700;background:var(--green4);border:1px solid #d5ebe4;padding:7px 10px}.skillcloud{display:flex;flex-wrap:wrap;gap:8px;padding:13px}.tag{padding:8px 11px;border:1px solid #dfe7e4;background:#f7faf9;font-size:12.5px;font-weight:700;color:#24413a}.tag.ok{background:var(--green4);border-color:#cde9df;color:#126b58}.empty{padding:28px 16px;text-align:center;color:#687671;font-size:13px;line-height:1.55}.empty i{font-size:24px;display:block;margin-bottom:6px}.gaplist{display:grid;gap:0;padding:0 16px}.gaprow{cursor:pointer;transition:box-shadow .18s ease,transform .18s ease;}
+.gaprow:hover{box-shadow:0 8px 22px rgba(22,53,46,.07);transform:translateY(-1px)}
+.gaprow:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.gaprow{display:grid;grid-template-columns:1fr auto;gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}.gaprow:last-child{border-bottom:0}.gapname{font-weight:750;font-size:14px}.gapmeta{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}.pill{font-size:11px;font-weight:800;padding:6px 10px;align-self:start;background:#fff5e8;color:#a9681d;border:1px solid #ecd9bb}.progress{height:5px;background:#edf1ef;overflow:hidden;margin-top:9px}.bar{height:100%;background:var(--green2);width:0}.why{margin-top:7px;font-size:12px;line-height:1.5;color:#66736f}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:13px}.step{padding:15px;border:1px solid var(--line);background:#fbfdfc;min-height:120px}.stepno{width:28px;height:28px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}.step h3{font-size:14px;margin:11px 0 6px}.step p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}.livegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:13px}.job{padding:14px;border:1px solid var(--line);background:#fff}.jobtop{display:flex;justify-content:space-between;gap:10px}.job h3{font-size:14px;margin:0 0 4px}.job p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.apply{display:inline-flex;margin-top:10px;text-decoration:none;background:var(--green);color:#fff;padding:8px 11px;font-size:12px;font-weight:700}.note{font-size:11.5px;color:#6c7a75;padding:0 16px 14px}.overlay{position:fixed;inset:0;background:rgba(7,33,27,.18);z-index:25;opacity:0;pointer-events:none;transition:.2s}.overlay.show{opacity:1;pointer-events:auto}@media(max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}.split,.livegrid{grid-template-columns:1fr}.roadmap{grid-template-columns:1fr}.heading{align-items:stretch;flex-direction:column}.rolebox{min-width:0}}@media(max-width:580px){.topbar{padding:0 15px}.page-label{display:none}.content{padding:14px}.grid4{grid-template-columns:1fr 1fr}.metric{padding:12px}.metric strong{font-size:20px}.profile-mini{min-width:0;padding:6px}.profile-mini div:last-child{display:none}.heading h1{font-size:25px}}
+
+/* RESUME ANALYSIS SIDEBAR — exact same navigation treatment */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:224px;background:#fff;border-right:1px solid var(--line);z-index:20;display:flex;flex-direction:column;transform:none;transition:none;box-shadow:none}
+.brand{height:82px;border-bottom:1px solid var(--line);padding:17px 20px;display:flex;align-items:center;gap:10px}
+.brand-mark{width:37px;height:37px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand-copy strong{font-size:22px;letter-spacing:-1px;display:block}.brand-copy span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.nav{padding:16px 14px;display:flex;flex-direction:column;gap:2px}.nav a{height:42px;padding:0 12px;display:flex;align-items:center;gap:13px;font-size:13.5px;color:#35423e;border-left:3px solid transparent}.nav a:hover{background:#f2f7f5}.nav a.active{background:var(--green);color:#fff;border-left-color:#0b8069}.nav-icon{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;padding:0 14px 18px}.side-bottom a{height:40px;padding:0 12px;display:flex;align-items:center;gap:12px;font-size:13px;color:#52605b}.side-bottom a:hover{background:#f2f7f5}.side-bottom .logout{color:#9a3c3c}
+.menu-toggle{width:42px;height:42px;flex:0 0 42px;border:1px solid #d8e1de;background:#fff;border-radius:2px;display:grid;place-items:center;padding:0;cursor:pointer}
+.menu-bars{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between}.menu-bars i{height:2px;width:21px;background:#20332e;border-radius:1px;display:block;transition:.2s}
+.app.sidebar-closed .sidebar{width:0;overflow:hidden;border-right:0}.app.sidebar-closed .main{margin-left:0;width:100%;max-width:none}.app.sidebar-closed .menu-bars i:nth-child(1),.app.sidebar-closed .menu-bars i:nth-child(2),.app.sidebar-closed .menu-bars i:nth-child(3){transform:none;opacity:1}.app:not(.sidebar-closed) .menu-bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}.app:not(.sidebar-closed) .menu-bars i:nth-child(2){opacity:0}.app:not(.sidebar-closed) .menu-bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:820px){.sidebar{width:224px}.main{margin-left:0;width:100%}.app:not(.sidebar-closed) .main{margin-left:224px;width:calc(100% - 224px)}}
+
+/* DETAILED SKILL GAP + ROADMAP */
+.gaplist{padding:0 18px 8px}
+.gaprow{grid-template-columns:1fr;gap:0;padding:18px 14px;margin:0 0 12px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(22,53,46,.035)}
+.gaprow:last-child{margin-bottom:0}
+.gaprow:hover{box-shadow:0 7px 18px rgba(22,53,46,.07);transform:translateY(-1px)}
+.gap-head{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.gap-title-wrap{min-width:0}
+.gapname{font-size:17px;font-weight:800;letter-spacing:-.2px;color:var(--ink)}
+.gapmeta{font-size:12.5px;line-height:1.5;margin-top:6px;color:var(--muted)}
+.gap-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.gap-detail{border:1px solid var(--line);background:#fbfdfc;padding:13px}
+.single-gap-explain{border:0;background:#f5faf8;padding:10px 12px;margin-top:11px;border-left:3px solid var(--green2);border-radius:0 7px 7px 0}
+.single-gap-explain p{font-size:13px;line-height:1.58;color:#415852;margin:0;white-space:normal;overflow:visible;text-overflow:clip}
+.gap-detail strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--green2);margin-bottom:6px}
+.gap-detail p{font-size:12.5px;line-height:1.6;color:#51605a;margin:0}
+.gap-evidence{margin-top:12px;padding:11px 12px;border-left:3px solid var(--green2);background:var(--green4);font-size:12.5px;line-height:1.55;color:#38564d}
+.gap-evidence b{color:var(--green)}
+.priority-high{background:#fff0ef;color:#9a3c3c;border-color:#efd0cd}
+.priority-medium{background:#fff5e8;color:#a9681d;border-color:#ecd9bb}
+.priority-low{background:#eef5ff;color:#275e9e;border-color:#d5e2f4}
+.roadmap{display:block;padding:16px 18px 20px}
+.roadmap-step{position:relative;border:1px solid var(--line);background:#fbfdfc;padding:19px 20px 19px 62px;margin-bottom:12px}
+.roadmap-step:last-child{margin-bottom:0}
+.roadmap-step:before{content:"";position:absolute;left:29px;top:52px;bottom:-13px;width:1px;background:#cfded9}
+.roadmap-step:last-child:before{display:none}
+.roadmap-num{position:absolute;left:17px;top:18px;width:28px;height:28px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px}
+.roadmap-step h3{font-size:15px;margin:0 0 6px}
+.roadmap-step .stage-reason{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 13px}
+.roadmap-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roadmap-box{background:#fff;border:1px solid var(--line);padding:12px}
+.roadmap-box strong{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--green2);margin-bottom:7px}
+.roadmap-box p{font-size:12.5px;line-height:1.6;color:#51605a;margin:0}
+.roadmap-box ul{margin:0;padding-left:16px;color:#51605a;font-size:12.5px;line-height:1.7}
+@media(max-width:900px){.gap-detail-grid,.roadmap-cols{grid-template-columns:1fr}}
+
+/* Requested top navigation only */
+.topnav-links{
+  display:flex;
+  align-items:stretch;
+  height:76px;
+  gap:0;
+  margin-left:auto;
+}
+.topnav-links a{min-width:64px;padding:8px 6px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#40504b;
+  font-size:12.5px;
+  border-bottom:3px solid transparent;
+  text-decoration:none;
+  box-sizing:border-box;
+}
+.topnav-links a:hover{color:var(--green)}
+.topnav-links .topnav-icon{
+  font-size:15px;
+  line-height:1;
+  color:#35524a;
+}
+.topnav-links a.active{
+  color:var(--green);
+  border-bottom-color:var(--green);
+}
+.topnav-links a.active .topnav-icon{color:var(--green)}
+@media(max-width:900px){.topnav-links a{min-width:58px;padding-left:4px;padding-right:4px}
+  .topnav-links a span:last-child{font-size:11px}
+}
+@media(max-width:700px){.topnav-links{display:none}}
+
+</style>
+
+<style id="dashboard-reference-final">
+/* FINAL: Dashboard/Resume reference sidebar + clickable profile */
+.sidebar{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:224px!important;background:#fff!important;border-right:1px solid var(--line)!important;z-index:30!important;display:flex!important;flex-direction:column!important;transform:none!important;transition:none!important;box-shadow:none!important;overflow:hidden!important}
+.app.sidebar-closed .sidebar{width:0!important;overflow:hidden!important;border-right:0!important}
+.brand{height:82px!important;border-bottom:1px solid var(--line)!important;padding:17px 20px!important;display:flex!important;align-items:center!important;gap:10px!important}
+.brand-mark{width:37px!important;height:37px!important;background:var(--green)!important;color:#fff!important;display:grid!important;place-items:center!important;font-weight:900!important;font-size:19px!important}
+.brand-copy strong{font-size:22px!important;letter-spacing:-1px!important;display:block!important}.brand-copy span{font-size:11px!important;color:var(--muted)!important;display:block!important;margin-top:2px!important}
+.nav{padding:16px 14px!important;display:flex!important;flex-direction:column!important;gap:2px!important}.nav a{height:42px!important;padding:0 12px!important;display:flex!important;align-items:center!important;gap:13px!important;font-size:13.5px!important;color:#35423e!important;border-left:3px solid transparent!important}.nav a:hover{background:#f2f7f5!important}.nav a.active{background:var(--green)!important;color:#fff!important;border-left-color:#0b8069!important}.nav-icon{width:18px!important;text-align:center!important;font-size:16px!important}.side-bottom{margin-top:auto!important;padding:0 14px 18px!important}.side-bottom a{height:40px!important;padding:0 12px!important;display:flex!important;align-items:center!important;gap:12px!important;font-size:13px!important;color:#52605b!important}.side-bottom a:hover{background:#f2f7f5!important}.side-bottom .logout{color:#9a3c3c!important}
+.main{margin-left:224px!important;width:calc(100% - 224px)!important;min-width:0!important;transition:margin-left .22s ease,width .22s ease!important}.app.sidebar-closed .main{margin-left:0!important;width:100%!important}
+.topbar{height:76px!important;background:#fff!important;border-bottom:1px solid var(--line)!important;display:flex!important;align-items:center!important;padding:0 22px!important;gap:15px!important;position:sticky!important;top:0!important;z-index:15!important}
+.menu-toggle{width:42px!important;height:42px!important;flex:0 0 42px!important;border:1px solid #d8e1de!important;background:#fff!important;border-radius:2px!important;display:grid!important;place-items:center!important;padding:0!important;cursor:pointer!important}
+.menu-bars{width:21px!important;height:17px!important;display:flex!important;flex-direction:column;justify-content:space-between!important}.menu-bars i{height:2px!important;width:21px!important;background:#20332e!important;border-radius:1px!important;display:block!important;transition:.2s!important}
+.app.sidebar-closed .menu-bars i:nth-child(1),.app.sidebar-closed .menu-bars i:nth-child(2),.app.sidebar-closed .menu-bars i:nth-child(3){transform:none!important;opacity:1!important}.app:not(.sidebar-closed) .menu-bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg)!important}.app:not(.sidebar-closed) .menu-bars i:nth-child(2){opacity:0!important}.app:not(.sidebar-closed) .menu-bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)!important}
+.profile-mini{display:flex!important;align-items:center!important;gap:10px!important;padding:6px 9px!important;border:1px solid #dfe7e4!important;background:#fff!important;border-radius:2px!important;min-width:190px!important;width:190px!important;height:56px!important;color:inherit!important;cursor:pointer!important}.profile-mini:hover{background:#fbfdfc!important}.profile-mini .avatar{width:42px!important;height:42px!important;min-width:42px!important;border-radius:2px!important;background:var(--green)!important;color:#fff!important;display:grid!important;place-items:center!important;font-size:12px!important;font-weight:800!important;overflow:hidden!important}.profile-mini .avatar img{width:42px!important;height:42px!important;object-fit:cover!important;display:block!important}.profile-mini strong{display:block!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}.profile-mini span{display:block!important;font-size:11px!important;color:#6c7a75!important;margin-top:3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+@media(max-width:820px){.sidebar{width:224px!important}.main{margin-left:0!important;width:100%!important}.app:not(.sidebar-closed) .main{margin-left:224px!important;width:calc(100% - 224px)!important}.profile-mini{min-width:48px!important;width:48px!important;padding:3px!important;justify-content:center!important}.profile-mini>div:last-child{display:none!important}.profile-mini .avatar{width:40px!important;height:40px!important}.profile-mini .avatar img{width:40px!important;height:40px!important}}
+
+
+.guidance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px}
+.guidance-card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;background:#fff}
+.guidance-number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#edf7f4;color:#075f50;font-weight:800;flex:none}
+.guidance-card h3{margin:0 0 8px;font-size:15px}
+.guidance-card p{margin:7px 0;color:var(--muted);line-height:1.55;font-size:13px}
+.guidance-source{padding:0 18px 18px;color:var(--muted);font-size:12.5px}
+@media(max-width:900px){.guidance-grid{grid-template-columns:1fr}}
+</style><style>
+.detected-skills-link{cursor:pointer;transition:box-shadow .18s ease,transform .18s ease}
+.detected-skills-link:hover{box-shadow:0 8px 24px rgba(22,53,46,.08);transform:translateY(-1px)}
+.detected-skills-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.target-role-card{cursor:pointer;transition:box-shadow .18s ease,transform .18s ease;background:#fff}
+.target-role-card:hover{box-shadow:0 8px 24px rgba(22,53,46,.08);transform:translateY(-1px)}
+.target-role-card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.target-role-detail{margin-top:14px;padding:14px 16px;border-top:1px solid var(--line);background:#f8fbfa;text-align:left}
+.target-role-detail[hidden]{display:none}
+.target-role-detail h4{margin:0 0 7px;font-size:14px}
+.target-role-detail p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.55}
+.target-role-detail .detail-line{margin-top:9px}
+.target-role-detail .detail-label{font-weight:800;color:var(--ink)}
+.target-role-detail .detail-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.target-role-detail .detail-skill{padding:5px 8px;border:1px solid var(--line);background:#fff;font-size:12px;color:#315049}
+</style><style>
+/* Personalized roadmap — fixed visual layout, dynamic skill content */
+.roadmap-shell{padding:14px 18px 22px;background:#fff;overflow:visible}
+.roadmap-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:0 4px 10px}
+.roadmap-hero h3{margin:0;font-size:23px;letter-spacing:-.6px;color:#14243f}
+.roadmap-hero p{margin:5px 0 0;color:#5a6863;font-size:13px;line-height:1.5}
+.roadmap-target{min-width:225px;border:1px solid #dce8f7;background:#f7fbff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.roadmap-target .rt-icon{width:38px;height:38px;border-radius:50%;background:#e8f2ff;color:#1264d9;display:grid;place-items:center;font-size:19px;flex:none}
+.roadmap-target small{display:block;font-size:11px;color:#5a6863;font-weight:700}.roadmap-target strong{display:block;font-size:14.5px;color:#17211f;margin-top:2px}.roadmap-target span{display:block;font-size:11.5px;color:#1264d9;font-weight:800;margin-top:3px}
+.roadmap-board{position:relative;min-height:630px;max-width:1120px;margin:0 auto;border-radius:8px;background:linear-gradient(180deg,#fff 0%,#fbfcfd 100%);overflow:hidden}
+.roadmap-road{position:absolute;inset:12px 22% 10px 22%;width:56%;height:calc(100% - 22px);z-index:0;overflow:visible}
+.roadmap-road-shadow{fill:none;stroke:rgba(28,42,54,.09);stroke-width:82;stroke-linecap:round}
+.roadmap-road-base{fill:none;stroke:#8b9195;stroke-width:72;stroke-linecap:round}
+.roadmap-road-edge{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:1 0}
+.roadmap-road-dash{fill:none;stroke:#f4f4f4;stroke-width:2.4;stroke-dasharray:12 12;stroke-linecap:round}
+.road-segment{fill:none;stroke-width:70;stroke-linecap:butt}
+.roadmap-items{position:absolute;inset:14px 18px 14px 18px;z-index:2;display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100% - 28px)}
+.roadmap-item{position:relative;width:43%;min-height:112px;display:flex;align-items:flex-start;gap:10px}
+.roadmap-item.left{align-self:flex-start;text-align:left}
+.roadmap-item.right{align-self:flex-end;text-align:left;flex-direction:row-reverse}
+.roadmap-card{width:calc(100% - 50px);padding:10px 12px;background:#fff;border:1px solid #e0e7ea;border-radius:10px;box-shadow:0 5px 18px rgba(25,43,55,.07)}
+.roadmap-card h4{margin:0;font-size:15px;line-height:1.25;color:#14243f}
+.roadmap-card p{margin:5px 0 0;font-size:12px;line-height:1.48;color:#586661}
+.roadmap-card .roadmap-status{display:inline-block;margin-top:7px;padding:4px 9px;border-radius:10px;font-size:11px;font-weight:800;background:#edf4ff;color:#1264d9}
+.roadmap-card .roadmap-duration{display:block;margin-top:5px;font-size:11px;color:#66736f;font-weight:700}
+.roadmap-pin{width:42px;height:50px;position:relative;flex:none;display:flex;align-items:flex-start;justify-content:center}
+.roadmap-pin:before{content:"";position:absolute;top:0;width:42px;height:42px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 7px 12px rgba(20,35,50,.18)}
+.roadmap-pin span{position:relative;z-index:1;margin-top:8px;width:25px;height:25px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;color:#20324b}
+.roadmap-item:nth-child(1) .roadmap-pin:before{background:#2468b9}
+.roadmap-item:nth-child(2) .roadmap-pin:before{background:#35a853}
+.roadmap-item:nth-child(3) .roadmap-pin:before{background:#2b78d0}
+.roadmap-item:nth-child(4) .roadmap-pin:before{background:#f28a20}
+.roadmap-item:nth-child(5) .roadmap-pin:before{background:#e73752}
+.roadmap-item:nth-child(6) .roadmap-pin:before{background:#7434d6}
+.roadmap-item:nth-child(n+7) .roadmap-pin:before{background:#075c4c}
+.roadmap-item:nth-child(1) .roadmap-card .roadmap-status{background:#eaf2ff;color:#2468b9}
+.roadmap-item:nth-child(2) .roadmap-card .roadmap-status{background:#eaf8ee;color:#248044}
+.roadmap-item:nth-child(3) .roadmap-card .roadmap-status{background:#eaf2ff;color:#2468b9}
+.roadmap-item:nth-child(4) .roadmap-card .roadmap-status{background:#fff1e4;color:#c36b15}
+.roadmap-item:nth-child(5) .roadmap-card .roadmap-status{background:#ffecef;color:#bd3047}
+.roadmap-item:nth-child(6) .roadmap-card .roadmap-status{background:#f2eaff;color:#7434d6}
+.roadmap-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:6px;color:#66736f;font-size:11.5px}
+.roadmap-legend span{display:inline-flex;align-items:center;gap:5px}.roadmap-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;background:#8b9195}
+.roadmap-empty{padding:55px 20px;text-align:center;color:#687671;font-size:13px}
+.guidance-deep{padding:16px 18px 20px;display:flex;flex-direction:column;gap:9px}.guidance-simple{gap:9px}
+.guidance-topic-card{position:relative;cursor:default;overflow:visible;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.guidance-topic-card:hover,.guidance-topic-card:focus-within,.guidance-topic-card:focus-visible{border-color:#b9d8d0;box-shadow:0 10px 28px rgba(18,52,42,.10);transform:translateY(-1px);z-index:5}
+.guidance-topic-card .guide-main{position:relative;z-index:1}
+.topic-panel{
+  display:none;
+  margin-top:14px;
+  border:1px solid #d7e6e1;
+  background:#fbfdfc;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 10px 26px rgba(18,52,42,.09);
+}
+.guidance-topic-card:hover .topic-panel,
+.guidance-topic-card:focus .topic-panel,
+.guidance-topic-card:focus-within .topic-panel{display:block}
+.topic-panel-head{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  padding:11px 14px;
+  background:linear-gradient(90deg,#edf8f4,#f7fbfa);
+  border-bottom:1px solid #dce9e5;
+}
+.topic-panel-head strong{font-size:13.5px;color:#075c4c;letter-spacing:.1px}
+.topic-panel-head span{font-size:11.5px;color:#66736f}
+.topic-plan{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#fff;
+}
+.topic-plan-row{
+  display:grid;
+  grid-template-columns:82px 1fr;
+  gap:12px;
+  min-height:90px;
+  padding:13px 14px;
+  border-bottom:1px solid #e5ece9;
+  background:#fff;
+}
+.topic-plan-row:nth-child(odd){border-right:1px solid #e5ece9}
+.topic-plan-row:nth-last-child(-n+2){border-bottom:0}
+.topic-days{
+  align-self:start;
+  display:inline-flex;
+  justify-content:center;
+  padding:5px 7px;
+  border-radius:5px;
+  background:#edf5ff;
+  color:#1264d9;
+  font-size:11px;
+  line-height:1.2;
+  font-weight:800;
+  white-space:nowrap;
+}
+.topic-info strong{
+  display:block;
+  font-size:13px;
+  line-height:1.3;
+  color:#17211f;
+  margin:0 0 6px;
+}
+.topic-info span{
+  display:block;
+  font-size:12px;
+  line-height:1.55;
+  color:#4f5e58;
+}
+.topic-info small{
+  display:block;
+  margin-top:6px;
+  font-size:11.5px;
+  line-height:1.5;
+  color:#64716d;
+}
+.topic-info span:before{
+  content:"What to learn: ";
+  font-weight:800;
+  color:#075c4c;
+}
+.topic-plan-row:nth-child(1) .topic-info strong:before,
+.topic-plan-row:nth-child(2) .topic-info strong:before,
+.topic-plan-row:nth-child(3) .topic-info strong:before,
+.topic-plan-row:nth-child(4) .topic-info strong:before,
+.topic-plan-row:nth-child(5) .topic-info strong:before,
+.topic-plan-row:nth-child(6) .topic-info strong:before,
+.topic-plan-row:nth-child(7) .topic-info strong:before,
+.topic-plan-row:nth-child(8) .topic-info strong:before{
+  content:"";
+}
+@media(max-width:700px){
+  .topic-plan{grid-template-columns:1fr}
+  .topic-plan-row:nth-child(odd){border-right:0}
+  .topic-plan-row:nth-last-child(-n+2){border-bottom:1px solid #e5ece9}
+  .topic-plan-row:last-child{border-bottom:0}
+  .topic-panel-head{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(max-width:700px){
+  .topic-plan{grid-template-columns:1fr}
+  .topic-plan-row:nth-child(odd){border-right:0}
+  .topic-panel-head{align-items:flex-start;flex-direction:column;gap:4px}
+}
+.guidance-simple .guide-row{border:1px solid var(--line);padding:14px 16px;background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(18,52,42,.035)}.guidance-simple .guide-row h4{margin:0 0 7px;font-size:15px;color:#17211f}.guidance-simple .guide-row p{margin:5px 0;font-size:13px;color:#4f5e58;line-height:1.55}.guidance-simple .guide-label{font-weight:800;color:var(--ink)}.guidance-intro{padding:14px 16px;border:1px solid var(--line);background:#f8fbfa;border-radius:6px}.guidance-intro h3{margin:0 0 5px;font-size:16px}.guidance-intro p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}.guide-row{border:1px solid var(--line);padding:15px;background:#fff}.guide-row h4{margin:0 0 7px;font-size:14.5px}.guide-row p{margin:5px 0;font-size:13px;color:var(--muted);line-height:1.55}.guide-label{font-weight:800;color:var(--ink)}
+@media(max-width:900px){
+  .roadmap-hero{flex-direction:column}.roadmap-target{width:100%;min-width:0}
+  .roadmap-board{min-height:670px}.roadmap-road{inset:12px 29% 10px 29%;width:42%}
+  .roadmap-item{width:47%}.roadmap-card h4{font-size:14px}
+}
+@media(max-width:580px){
+  .roadmap-shell{padding:12px 10px 18px}.roadmap-board{min-height:740px}
+  .roadmap-road{display:none}.roadmap-items{inset:8px}
+  .roadmap-item,.roadmap-item.right,.roadmap-item.left{width:100%;align-self:stretch;flex-direction:row;text-align:left}
+  .roadmap-item:nth-child(even){flex-direction:row-reverse}.roadmap-card{width:calc(100% - 50px)}
+}
+</style>
+
+<style id="skillgap-rectangle-boxes">
+/* RECTANGLE BOXES — Personalized Roadmap is intentionally untouched */
+.card,
+.metric,
+.heading,
+.rolebox,
+.rolebox select,
+.gaprow,
+.gap-detail,
+.gap-evidence,
+.target-role-card,
+.target-role-card > div,
+.guidance-intro,
+.guidance-simple .guide-row,
+.guidance-card,
+.tag,
+.pill,
+.job,
+.step,
+.topicon,
+.profile-mini,
+.menu-toggle,
+.apply,
+.recommendation-button{
+  border-radius:0 !important;
+}
+
+.metric-hover-detail,
+.metric-hover-skill,
+.status,
+.section,
+.skillcloud,
+.empty{
+  border-radius:0 !important;
+}
+
+.guidance-topic-card{
+  border-radius:0 !important;
+}
+.guidance-topic-card .topic-panel{
+  border-radius:0 !important;
+}
+.guidance-topic-card .topic-days{
+  border-radius:0 !important;
+}
+</style>
+
+</head>
+<div class="app sidebar-closed" id="appShell">
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-mark">C</div>
+      <div class="brand-copy">
+        <strong>CareerAI</strong>
+        <span>Your Career, Smarter</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="dashboard.html">
+        <span class="nav-icon">⌂</span><span>Dashboard</span>
+      </a>
+
+      <a href="profile.html">
+        <span class="nav-icon">♙</span><span>Profile</span>
+      </a>
+
+      <a href="resume.html">
+        <span class="nav-icon">▤</span><span>Resume Analysis</span>
+      </a>
+
+      <a class="active" href="skillgap.html">
+        <span class="nav-icon">◆</span><span>Skill Gap</span>
+      </a>
+
+      <a href="recommendations.html">
+        <span class="nav-icon">▣
+</span><span>Recommendations</span>
+      </a>
+    </nav>
+
+    <div class="side-bottom">
+      <a href="index.html">
+        <span class="nav-icon">←</span><span>Back to Home</span>
+      </a>
+      <a href="login.html" class="logout" onclick="logout();return false">
+        <span class="nav-icon">↪</span><span>Logout</span>
+      </a>
+    </div>
+
+  </aside>
+
+<main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open or close sidebar" title="Open / Close sidebar">
+        <span class="menu-bars"><i></i><i></i><i></i></span>
+      </button>
+      <button class="skill-chat-trigger" id="skillChatTrigger" type="button" aria-label="Open CareerAI Assistant chat" title="Open CareerAI Assistant chatbot">
+        <span class="skill-chat-icon-wrap"><i class="ri-chat-smile-2-line"></i></span>
+        <div class="skill-chat-info">
+          <span class="skill-chat-label">CareerAI Assistant</span>
+          <span class="skill-chat-prompt">Ask CareerAI Assistant anything...</span>
+        </div>
+        <span class="skill-chat-badge">AI Chatbot</span>
+      </button>
+      <div class="topright">
+        <nav class="topnav-links" aria-label="Main navigation">
+          <a href="dashboard.html">
+            <span class="topnav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="profile.html">
+            <span class="topnav-icon">♙</span>
+            <span>Profile</span>
+          </a>
+          <a href="resume.html">
+            <span class="topnav-icon">▤</span>
+            <span>Resume</span>
+          </a>
+          <a class="active" href="skillgap.html">
+            <span class="topnav-icon">◆</span>
+            <span>SkillGap</span>
+          </a>
+          <a href="recommendations.html">
+            <span class="topnav-icon">▣</span>
+            <span>Recommend</span>
+          </a>
+        </nav>
+        <a class="profile-mini" id="profileMini" href="profile.html" aria-label="Open profile">
+          <div class="avatar" id="profileAvatar"><i class="ri-user-line"></i></div>
+          <div><strong id="profileName">CareerAI User</strong><span id="profileRole">Student</span></div>
+        </a>
+        <div class="profileFallback" id="profileFallback"><i class="ri-user-line"></i></div>
+        <img class="profile" id="profilePhoto" alt="Profile photo">
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="heading">
+        <div>
+          <div class="eyebrow">Career Intelligence</div>
+          <h1>Skill Gap Analysis</h1>
+          <p>Compare your detected resume skills only against verified requirements found in live role listings.</p>
+        </div>
+        <div class="rolebox">
+          <label for="roleSelect">Target role</label>
+          <select id="roleSelect"><option value="">Select a role</option></select>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div class="card metric" id="metricDetected"><div class="mi p"><i class="ri-sparkling-2-line"></i></div><small>Detected Skills</small><strong id="skillCount">—</strong><div class="sub">From your analyzed resume</div><div class="metric-hover-detail" id="detectedHover"></div></div>
+        <div class="card metric" id="metricMatched"><div class="mi g"><i class="ri-checkbox-circle-line"></i></div><small>Matched Skills</small><strong id="matchedCount">—</strong><div class="sub">Compared with role data</div><div class="metric-hover-detail" id="matchedHover"></div></div>
+        <div class="card metric" id="metricGaps"><div class="mi o"><i class="ri-error-warning-line"></i></div><small>Skill Gaps</small><strong id="gapCount">—</strong><div class="sub">Missing or weak skills</div><div class="metric-hover-detail" id="gapsHover"></div></div>
+        <div class="card metric" id="metricCoverage"><div class="mi b"><i class="ri-focus-3-line"></i></div><small>Match Coverage</small><strong id="coverage">—</strong><div class="sub">Calculated from available data</div><div class="metric-hover-detail" id="coverageHover"></div></div>
+      </div>
+
+      <div class="split">
+        <section class="card section detected-skills-link" id="detectedSkillsSection" role="link" tabindex="0" aria-label="Open detected skill details">
+          <div class="sectionhead"><div><h2>Your detected skills</h2><p>Skills returned by the resume analysis service.</p></div><span class="status" id="resumeStatus">Waiting for analysis</span></div>
+          <div class="skillcloud" id="skills"><div class="empty" style="width:100%"><i class="ri-file-search-line"></i>No analyzed resume data available yet.</div></div>
+        </section>
+        <section class="card section">
+          <div class="sectionhead"><div><h2>Target role</h2><p>Target role is synced with the career interests saved in your profile.</p></div></div>
+          <div id="targetInfo" class="empty"><i class="ri-crosshair-2-line"></i>Select a target role to compare your skills.</div>
+        </section>
+      </div>
+
+      <section class="card section">
+        <div class="sectionhead"><div><h2>Skill gaps</h2><p>Only verified real skills from live role requirements are shown.</p></div><span class="status" id="gapStatus">No comparison yet</span></div>
+        <div id="gaps" class="gaplist"><div class="empty"><i class="ri-bar-chart-box-line"></i>Select a role and make sure resume analysis data is available.</div></div>
+      </section>
+
+      <section class="card section">
+        <div class="sectionhead"><div><h2>Personalized roadmap</h2><p>Your missing skills are arranged in the order you should work on them first.</p></div></div>
+        <div id="roadmap" class="roadmap"><div class="empty" style="grid-column:1/-1"><i class="ri-route-line"></i>Roadmap will appear after real skill gaps are identified.</div></div>
+      </section>
+
+      <section class="card section">
+        <div class="sectionhead"><div><h2>Personal guidance</h2><p>Guidance is based only on your selected profile interest, detected resume skills, and verified live role gaps.</p></div></div>
+        <div id="guidance" class="guidance"><div class="empty"><i class="ri-user-star-line"></i>Personal guidance will appear after real skill-gap data is available.</div></div>
+      </section>
+
+    </section>
+  </main>
+</div>
+
+
+<script>
+
+const API_BASE = "http://127.0.0.1:5000";
+const ANALYSIS_KEY = "careerAI_resume_analysis";
+const ROLE_KEY = "careerAI_target_role";
+
+const $ = id => document.getElementById(id);
+const safeJSON = (key) => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; } };
+
+function logout(){
+  [
+    "careerAI_currentUser","careerAIUser","user","careerAIUserId","userId",
+    "careerAI_resume_analysis","careerAI_latest_resume_analysis",
+    "careerAI_recentRecommendationCounts","careerAI_target_role",
+    "careerAI_targetRole","targetRole","careerAI_skillgap_role_options"
+  ].forEach(k=>localStorage.removeItem(k));
+  try{sessionStorage.clear();}catch(e){}
+  location.href="index.html";
+}
+$("menuToggle").addEventListener("click",()=>{
+  const shell=$("appShell");
+  const open=shell.classList.contains("sidebar-open");
+  shell.classList.toggle("sidebar-open",!open);
+  shell.classList.toggle("sidebar-closed",open);
+  $("menuToggle").setAttribute("aria-label",open?"Open sidebar":"Close sidebar");
+  $("menuToggle").setAttribute("title",open?"Open sidebar":"Close sidebar");
+});
+
+function stored(){
+  const keys=[
+    "careerAI_currentUser","careerAI_user","careerAIUser","currentUser",
+    "loggedInUser","studentUser","student","user"
+  ];
+  for(const k of keys){
+    try{
+      const x=JSON.parse(localStorage.getItem(k)||"null");
+      if(x && typeof x==="object") return x;
+    }catch(e){}
+  }
+  return null;
+}
+
+function uid(){
+  const u=stored()||{};
+  return u?.id || u?.user_id || u?.userId ||
+    localStorage.getItem("careerAIUserId") ||
+    localStorage.getItem("userId") || "";
+}
+
+function resumeOwnerKey(){ return uid() || "guest"; }
+function resumeAnalysisKey(){ return "careerAI_resume_analysis_" + resumeOwnerKey(); }
+function resumeUploadedKey(){ return "careerAI_uploaded_resume_" + resumeOwnerKey(); }
+function roleStorageKey(){ return "careerAI_target_role_" + resumeOwnerKey(); }
+function skillGapAnalysisKey(){ return "careerAI_skillgap_analysis_" + resumeOwnerKey(); }
+function skillGapRoleOptionsKey(){ return "careerAI_skillgap_role_options_" + resumeOwnerKey(); }
+function currentUserId(){ return uid(); }
+
+async function syncAnalysisFromServer(){
+  const id=uid();
+  if(!id) return;
+  const upMeta=safeJSON(resumeUploadedKey());
+  if(upMeta && upMeta.uploaded && upMeta.analyzed===false) return;
+  if(safeJSON(resumeAnalysisKey())) return;
+  try{
+    const r=await fetch(`${API_BASE}/api/resume-analysis/${encodeURIComponent(id)}`,{cache:"no-store"});
+    if(!r.ok) return;
+    const srv=await r.json();
+    const state=srv?.analysis||srv?.data||(srv?.atsScore!==undefined||srv?.uploaded!==undefined?srv:null);
+    if(state && typeof state==="object"){
+      if(state.analyzed===false && state.uploaded){
+        localStorage.setItem(resumeUploadedKey(),JSON.stringify(state));
+      }else if(state.atsScore!==undefined || Array.isArray(state.detectedSkills) || Array.isArray(state.skills)){
+        localStorage.setItem(resumeAnalysisKey(),JSON.stringify(state));
+      }
+    }
+  }catch(e){}
+}
+
+function getAnalysis(){
+  const currentId=uid();
+  const upMeta=safeJSON(resumeUploadedKey());
+  if(upMeta && upMeta.uploaded && upMeta.analyzed===false){
+    return null;
+  }
+
+  /* First read the exact user-specific key used by Resume Analysis. */
+  const direct=safeJSON(resumeAnalysisKey());
+  if(direct && typeof direct==="object" && direct.analyzed!==false) return direct;
+
+  /*
+    If the current account was saved under a different supported user-id
+    field, try those exact ids before considering anything else.
+  */
+  const u=stored()||{};
+  const ids=[u.id,u.user_id,u.userId,localStorage.getItem("careerAIUserId"),localStorage.getItem("userId")]
+    .map(x=>String(x||"").trim())
+    .filter(Boolean);
+
+  for(const id of [...new Set(ids)]){
+    const a=safeJSON("careerAI_resume_analysis_"+id);
+    if(a && typeof a==="object" && a.analyzed!==false) return a;
+  }
+
+  /*
+    If no user id is available at all, allow the guest key only.
+    This prevents one user's resume analysis from being shown to another user.
+  */
+  if(!currentId){
+    const guest=safeJSON("careerAI_resume_analysis_guest");
+    if(guest && typeof guest==="object" && guest.analyzed!==false) return guest;
+  }
+
+  return null;
+}
+function normaliseSkills(a){
+  const raw=a?.detectedSkills ?? a?.skills ?? a?.extractedSkills ?? [];
+  if(!Array.isArray(raw)) return [];
+  return [...new Set(raw.map(x=>typeof x==="string"?x:(x?.name||x?.skill||"")).map(x=>String(x).trim()).filter(Boolean))];
+}
+function profile(){
+  const keys=["careerAI_currentUser","careerAI_user","careerAIUser","currentUser","loggedInUser","studentUser","student","user"];
+  for(const k of keys){ const v=safeJSON(k); if(v) return v; }
+  return null;
+}
+async function renderProfile(){
+  const u=profile()||{};
+  const name=u.name||u.fullName||u.full_name||u.username||u.email||"CareerAI User";
+  const role=u.role||u.careerGoal||u.careerInterest||u.targetRole||u.jobRole||"Student";
+  if($("profileName")) $("profileName").textContent=name;
+  if($("profileRole")) $("profileRole").textContent=role;
+
+  const userId=u.id||u.user_id||u.userId||localStorage.getItem("careerAIUserId")||localStorage.getItem("userId")||"guest";
+  const photoKey="careerAI_profile_photo_"+userId;
+  let photo="";
+
+  try{
+    const db=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open("careerAIProfileDB",1);
+      req.onupgradeneeded=()=>{
+        if(!req.result.objectStoreNames.contains("profilePhotos")){
+          req.result.createObjectStore("profilePhotos");
+        }
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+
+    photo=await new Promise((resolve,reject)=>{
+      const tx=db.transaction("profilePhotos","readonly");
+      const req=tx.objectStore("profilePhotos").get(photoKey);
+      req.onsuccess=()=>resolve(req.result||"");
+      req.onerror=()=>reject(req.error);
+    });
+    db.close();
+  }catch(e){}
+
+  if(!photo){
+    photo=localStorage.getItem(photoKey)||u.profilePhoto||u.profile_photo||u.photo||u.image||"";
+  }
+
+  const avatar=$("profileAvatar");
+  if(avatar){
+    if(photo){ avatar.innerHTML=`<img src="${escapeHTML(photo)}" alt="Profile photo">`; }
+    else { avatar.innerHTML='<i class="ri-user-line"></i>'; }
+  }
+}
+function renderSkills(){
+  const a=getAnalysis(), skills=normaliseSkills(a);
+  window.__skillGapHoverData={
+    ...(window.__skillGapHoverData||{}),
+    detected:skills,
+    matched:Array.isArray(window.__skillGapHoverData?.matched)?window.__skillGapHoverData.matched:[],
+    gaps:Array.isArray(window.__skillGapHoverData?.gaps)?window.__skillGapHoverData.gaps:[],
+    coverage:window.__skillGapHoverData?.coverage||"—",
+    role:window.__skillGapHoverData?.role||""
+  };
+  $("skillCount").textContent=skills.length ? skills.length : "—";
+  $("resumeStatus").textContent=skills.length ? "Analysis available" : "Waiting for analysis";
+  $("skills").innerHTML=skills.length ? skills.map(s=>`<span class="tag ok" data-skill="${escapeHTML(s)}" role="button" tabindex="0" style="cursor:pointer" title="Click to view detailed explanation for ${escapeHTML(s)}">${escapeHTML(s)}</span>`).join("") :
+    `<div class="empty" style="width:100%"><i class="ri-file-search-line"></i>No analyzed resume data available yet.</div>`;
+  const skillsContainer = $("skills");
+  if(skillsContainer && !skillsContainer.__clickBound){
+    skillsContainer.__clickBound = true;
+    skillsContainer.addEventListener("click", e => {
+      const tag = e.target.closest(".tag");
+      if(tag && tag.dataset.skill){
+        e.stopPropagation();
+        location.href = "detectedskill.html?skill=" + encodeURIComponent(tag.dataset.skill);
+      }
+    });
+    skillsContainer.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){
+        const tag = e.target.closest(".tag");
+        if(tag && tag.dataset.skill){
+          e.preventDefault();
+          e.stopPropagation();
+          location.href = "detectedskill.html?skill=" + encodeURIComponent(tag.dataset.skill);
+        }
+      }
+    });
+  }
+  return skills;
+}
+function updateMetricHoverDetails(){
+  const data=window.__skillGapHoverData||{detected:[],matched:[],gaps:[],coverage:"—",role:""};
+  const renderList=(title,list,emptyText)=>{
+    const items=Array.isArray(list)?list.filter(Boolean):[];
+    return `<span class="metric-hover-title">${escapeHTML(title)}</span>`+
+      (items.length
+        ? `<div class="metric-hover-list">${items.map(s=>`<span class="metric-hover-skill">${escapeHTML(s)}</span>`).join("")}</div>`
+        : `<span class="metric-hover-empty">${escapeHTML(emptyText||"No skills available.")}</span>`);
+  };
+
+  if($("detectedHover"))
+    $("detectedHover").innerHTML=renderList("Detected skills",data.detected,"No detected skills available.");
+  if($("matchedHover"))
+    $("matchedHover").innerHTML=renderList(
+      data.role ? `Matched skills · ${data.role}` : "Matched skills",
+      data.matched,
+      "No matched skills for the selected role."
+    );
+  if($("gapsHover"))
+    $("gapsHover").innerHTML=renderList("Missing skills",data.gaps,"No missing skills.");
+  if($("coverageHover"))
+    $("coverageHover").innerHTML=`<span class="metric-hover-title">Match coverage</span><strong style="font-size:18px;color:var(--green)">${escapeHTML(data.coverage||"—")}</strong>`;
+}
+
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+let __cachedUserProfilePromise = null;
+async function getCurrentUserProfile(forceRefresh=false){
+  const cached=profile()||{};
+  const userId=cached.id||cached.user_id||cached.userId||localStorage.getItem("careerAIUserId")||localStorage.getItem("userId");
+  if(!userId) return cached;
+  if(!forceRefresh && __cachedUserProfilePromise) return __cachedUserProfilePromise;
+  __cachedUserProfilePromise = (async()=>{
+    try{
+      const r=await fetch(`${API_BASE}/api/profile/${encodeURIComponent(userId)}`,{cache:"no-store"});
+      if(r.ok){
+        const d=await r.json();
+        if(d?.user){
+          localStorage.setItem("careerAI_currentUser",JSON.stringify(d.user));
+          return d.user;
+        }
+      }
+    }catch(e){}
+    return cached;
+  })();
+  return __cachedUserProfilePromise;
+}
+
+function profileCareerInterests(u){
+  let source=u||{};
+  if(!source || !source.id){
+    try{
+      const draftKey="careerAI_profile_draft_"+(uid()||"guest");
+      const draft=safeJSON(draftKey);
+      if(draft && typeof draft==="object") source={...source,...draft};
+    }catch(e){}
+  }
+
+  const main=[];
+  const optional=[];
+  const add=(v,target)=>{
+    if(Array.isArray(v)){ v.forEach(x=>add(x,target)); return; }
+    if(typeof v!=="string") return;
+    const raw=v.trim();
+    if(!raw) return;
+    if((raw.startsWith("[")&&raw.endsWith("]"))||(raw.startsWith("\"")&&raw.endsWith("\""))){
+      try{ const parsed=JSON.parse(raw); if(Array.isArray(parsed)){ parsed.forEach(x=>add(x,target)); return; } }catch(e){}
+    }
+    raw.split(/[,;|]/).map(x=>x.trim()).filter(Boolean).forEach(x=>target.push(x));
+  };
+  add(source?.careerGoal,main);
+  add(source?.mainCareerInterest,main);
+  add(source?.careerInterest,main);
+  add(source?.career_interest,main);
+  add(source?.careerInterestName,main);
+  add(source?.interests,optional);
+  const combined=[...main,...optional];
+  const seen=new Set();
+  return combined.filter(x=>{ const k=normalizeSkillKey(x); if(!k||seen.has(k)) return false; seen.add(k); return true; });
+}
+
+async function loadRoles(){
+  const u=await getCurrentUserProfile();
+  const interests=profileCareerInterests(u);
+  const urlRole=(new URLSearchParams(window.location.search).get("role")||"").trim();
+  const saved=(localStorage.getItem(roleStorageKey())||"").trim();
+  const select=$("roleSelect");
+  select.innerHTML='<option value="">Finding suitable roles…</option>';
+
+  const candidates=[];
+  const userRoleKeys=new Set(interests.map(role=>normalizeSkillKey(role)).filter(Boolean));
+  const roleDisplayNames={
+    clouddeveloper:"Cloud Developer",cloudengineer:"Cloud Engineer",softwaredeveloper:"Software Developer",
+    frontenddeveloper:"Frontend Developer",backenddeveloper:"Backend Developer",clouddevops:"Cloud DevOps",
+    devopsengineer:"DevOps Engineer",networkengineer:"Network Engineer",cybersecurity:"Cyber Security",
+    cybersecurityanalyst:"Cybersecurity Analyst",dataanalyst:"Data Analyst",datascientist:"Data Scientist",
+    aimlengineer:"AI/ML Engineer",databaseadministrator:"Database Administrator",businessanalyst:"Business Analyst",
+    uiuxdesigner:"UI/UX Designer"
+  };
+
+  const prettyRoleName=(value)=>{
+    const clean=String(value||"").trim().replace(/\s+/g," ");
+    if(!clean) return "";
+    const known=roleDisplayNames[normalizeSkillKey(clean)];
+    if(known) return known;
+    return clean.split(" ").map(word=>{
+      if(!word) return word;
+      if(/^[A-Z0-9\/.-]+$/.test(word)) return word;
+      return word.charAt(0).toUpperCase()+word.slice(1).toLowerCase();
+    }).join(" ");
+  };
+
+  const addRole=(value,isUserRole=false)=>{
+    if(typeof value!=="string") return;
+    const clean=value.trim();
+    if(!clean) return;
+    const key=normalizeSkillKey(clean);
+    if(!key) return;
+
+    const existing=candidates.find(x=>x.key===key);
+    if(existing){
+      if(isUserRole) existing.isUserRole=true;
+      return;
+    }
+    candidates.push({
+      name:prettyRoleName(clean),
+      key,
+      skills:getRoleBaselineSkills(clean),
+      isUserRole:Boolean(isUserRole)
+    });
+  };
+
+  // Roles actually saved by the user in Profile or selected by the user are always allowed,
+  // including 0% matches.
+  interests.forEach(role=>addRole(role,true));
+  if(urlRole) addRole(urlRole,true);
+  if(saved) addRole(saved,true);
+
+  // All other roles are system candidates.
+  Object.keys(roleSkillProfiles).forEach(key=>addRole(roleDisplayNames[key]||key,false));
+
+  try{
+    const r=await fetch(`${API_BASE}/api/career/roles`);
+    if(r.ok){
+      const data=await r.json();
+      const roles=Array.isArray(data)?data:(data.roles||data.data||[]);
+      roles.forEach(x=>addRole(typeof x==="string"?x:(x?.name||x?.title||x?.role||""),false));
+    }
+  }catch(e){}
+
+  const analysis=getAnalysis();
+  const reqSource=analysis?.roleRequirements||analysis?.requiredSkills||analysis?.jobRoleSkills;
+  if(reqSource && typeof reqSource==="object" && !Array.isArray(reqSource)){
+    Object.keys(reqSource).forEach(role=>addRole(role,false));
+  }
+
+  const scoreable=candidates.filter(x=>x.skills.length);
+  if(!scoreable.length){
+    select.innerHTML='<option value="">No role skill data available</option>';
+    return;
+  }
+
+  const resumeSkills=normaliseSkills(analysis);
+  const resumeSet=new Set(resumeSkills.map(normalizeSkillKey));
+  const scored=scoreable.map(item=>{
+    const matchedSkills=item.skills.filter(skill=>isResumeSkillMatch(skill,resumeSet));
+    const missingSkills=item.skills.filter(skill=>!isResumeSkillMatch(skill,resumeSet));
+    const match=item.skills.length?Math.round((matchedSkills.length/item.skills.length)*100):0;
+    const isUserRole=userRoleKeys.has(item.key) || item.isUserRole;
+    return {...item,matchedSkills,missingSkills,match,isUserRole};
+  });
+
+  // USER PROFILE ROLES: always show, even when match is 0%.
+  // SYSTEM ROLES: show only when match is strictly greater than 1%.
+  // No system role with 0% or 1% is allowed into the dropdown.
+  const roleRanking=scored
+    .filter(item=>item.isUserRole ? true : item.match>1)
+    .sort((a,b)=>b.match-a.match || a.name.localeCompare(b.name));
+
+  window.__skillGapRoleRanking=roleRanking;
+  try{
+    localStorage.setItem(skillGapRoleOptionsKey(),JSON.stringify(roleRanking));
+    localStorage.setItem("careerAI_skillgap_role_options",JSON.stringify(roleRanking));
+  }catch(e){}
+
+  let options='<option value="">Select a role</option>';
+  options+=roleRanking
+    .map(item=>`<option value="${escapeHTML(item.name)}">${escapeHTML(item.name)}  —  ${item.match}%</option>`)
+    .join("");
+  select.innerHTML=options;
+
+  // Respect explicit URL role, then user's saved target role, then profile interest, then highest matching role.
+  const best=roleRanking[0];
+  const preferredCandidates=[urlRole, saved, interests[0], best?.name].filter(Boolean);
+  for(const candidate of preferredCandidates){
+    const option=[...select.options].find(o=>normalizeSkillKey(o.value)===normalizeSkillKey(candidate));
+    if(option){
+      select.value=option.value;
+      localStorage.setItem(roleStorageKey(),select.value);
+      localStorage.setItem(ROLE_KEY,select.value);
+      break;
+    }
+  }
+}
+$("roleSelect").addEventListener("change",()=>{
+  const role=$("roleSelect").value.trim();
+  if(!role) return;
+  localStorage.setItem(roleStorageKey(),role);
+  localStorage.setItem(ROLE_KEY,role);
+  sessionStorage.removeItem("careerAI_skillgap_live_jobs");
+  sessionStorage.removeItem("careerAI_skillgap_live_role");
+  sessionStorage.removeItem("careerAI_skillgap_preloaded");
+  runComparison(true);
+});
+
+function roleDataFromAnalysis(a){
+  return a?.roleRequirements || a?.requiredSkills || a?.jobRoleSkills || null;
+}
+function getRequirements(a, role){
+  const d=roleDataFromAnalysis(a);
+  if(!d || !role) return [];
+  if(Array.isArray(d)) return dedupeSkills(d);
+  if(typeof d!=="object") return [];
+  const wanted=normalizeSkillKey(role);
+  for(const [key,value] of Object.entries(d)){
+    if(normalizeSkillKey(key)===wanted) return dedupeSkills(value);
+  }
+  return [];
+}
+
+const roleSkillProfiles={
+  "clouddeveloper":["AWS","Linux","Docker","Kubernetes","Terraform","Git","REST API","Python"],
+  "cloudengineer":["AWS","Linux","Networking","Docker","Kubernetes","Terraform","Git","IAM"],
+  "softwaredeveloper":["Python","Java","JavaScript","SQL","Git","GitHub","REST API","Problem Solving"],
+  "devopsengineer":["Linux","Git","Docker","Kubernetes","CI/CD","AWS","Terraform","Networking"],
+  "cybersecurityanalyst":["Linux","Networking","TCP/IP","SIEM","IAM","OWASP","Active Directory","Python"],
+  "dataanalyst":["Python","SQL","Pandas","Excel","Power BI","Tableau","Data Analysis","Statistics"],
+  "datascientist":["Python","SQL","Pandas","NumPy","Statistics","Machine Learning","Deep Learning","TensorFlow","PyTorch","Data Analysis"],
+  "aimlengineer":["Python","NumPy","Pandas","Machine Learning","Deep Learning","TensorFlow","PyTorch","Git","Docker","REST API"],
+  "databaseadministrator":["SQL","PostgreSQL","Linux","Git","Python","Problem Solving"],
+  "uiuxdesigner":["Figma","UI/UX","Communication","Problem Solving"],
+  "businessanalyst":["SQL","Excel","Power BI","Tableau","Data Analysis","Communication","Problem Solving"],
+  "networkengineer":["Networking","TCP/IP","Linux","Python","AWS","Problem Solving"],
+  "frontenddeveloper":["HTML","CSS","JavaScript","React","Git","REST API"],
+  "backenddeveloper":["Python","Java","SQL","REST API","Git","Node.js"],
+  "clouddevops":["AWS","Linux","Docker","Kubernetes","Terraform","Git","CI/CD","Networking"],
+  "cybersecurity":["Linux","Networking","TCP/IP","SIEM","IAM","OWASP","Active Directory","Python"]
+};
+
+function getRoleBaselineSkills(role){
+  return roleSkillProfiles[normalizeSkillKey(role)]||[];
+}
+
+function renderTargetRoleCard({role,matchedSkills=[],gaps=[],requiredCount=0,coverage="—"}){
+  const matched=Array.isArray(matchedSkills)?matchedSkills.filter(Boolean):[];
+  const missing=Array.isArray(gaps)?gaps.filter(Boolean):[];
+  const total=Math.max(0,Number(requiredCount)||0);
+  const current=coverage||"—";
+
+  try{
+    sessionStorage.setItem("careerAI_percentage_box",JSON.stringify({
+      role,
+      matchedSkills:matched,
+      missingSkills:missing,
+      requiredCount:total,
+      coverage:current
+    }));
+  }catch(e){}
+
+  $("targetInfo").innerHTML=`
+    <div class="target-role-card" id="targetRoleCard" tabindex="0" role="button" aria-label="Open target role skill match explanation">
+      <div style="padding:18px;border:1px solid var(--line);border-radius:14px">
+        <div style="font-size:12.5px;color:var(--muted);font-weight:700">Suggested target role</div>
+        <div style="font-size:20px;font-weight:800;margin-top:7px">${escapeHTML(role)}</div>
+        <div style="font-size:13px;color:var(--green2);font-weight:800;margin-top:6px">${escapeHTML(current)} skill match</div>
+      </div>
+    </div>`;
+
+  const card=$("targetRoleCard");
+  const openPercentageBox=()=>{ location.href="percentagebox.html"; };
+  card.addEventListener("click",openPercentageBox);
+  card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openPercentageBox();}
+  });
+}
+
+async function runComparison(forceSync=false){
+  const a=getAnalysis(), resumeSkills=normaliseSkills(a);
+  const ranking=Array.isArray(window.__skillGapRoleRanking)?window.__skillGapRoleRanking:[];
+  const role=($('roleSelect').value||localStorage.getItem(roleStorageKey())||ranking[0]?.name||'').trim();
+  if(!role){ clearComparison(); return; }
+
+  const selectedRanking=ranking.find(x=>normalizeSkillKey(x.name)===normalizeSkillKey(role));
+  const option=[...$('roleSelect').options].find(o=>normalizeSkillKey(o.value)===normalizeSkillKey(role));
+  if(option) $('roleSelect').value=option.value;
+  localStorage.setItem(roleStorageKey(),role);
+  localStorage.setItem(ROLE_KEY,role);
+
+  if(!resumeSkills.length){
+    localStorage.removeItem(skillGapAnalysisKey());
+    $('gapStatus').textContent='Resume analysis required';
+    $('matchedCount').textContent='0';
+    $('gapCount').textContent='—';
+    $('coverage').textContent='—';
+    $('gaps').innerHTML=`<div class="empty"><i class="ri-file-search-line"></i>No detected resume skills are available. Complete Resume Analysis first.</div>`;
+    $('roadmap').innerHTML=`<div class="empty"><i class="ri-route-line"></i>Roadmap will appear after resume skills are available.</div>`;
+    $('guidance').innerHTML=`<div class="empty"><i class="ri-user-star-line"></i>Personal guidance will appear after resume analysis.</div>`;
+    return;
+  }
+
+  /*
+     LOCAL-FIRST COMPARISON
+     The page must never depend on the external live-job service to display
+     the SkillGap result. The verified role catalogue already present in this
+     page is used immediately, so refresh/API/network problems cannot blank
+     the SkillGap screen.
+  */
+  const requiredSkills=dedupeSkills([
+    ...(getRoleBaselineSkills(role)||[]),
+    ...(selectedRanking?.skills||[]),
+    ...(getRequirements(a,role)||[])
+  ]);
+
+  if(!requiredSkills.length){
+    $('gapStatus').textContent='Role requirements unavailable';
+    $('matchedCount').textContent='0';
+    $('gapCount').textContent='—';
+    $('coverage').textContent='—';
+    $('gaps').innerHTML=`<div class="empty"><i class="ri-error-warning-line"></i>No verified skill requirements are configured for ${escapeHTML(role)}.</div>`;
+    $('roadmap').innerHTML=`<div class="empty"><i class="ri-route-line"></i>No roadmap can be generated until role requirements are available.</div>`;
+    $('guidance').innerHTML=`<div class="empty"><i class="ri-user-star-line"></i>No guidance can be generated until role requirements are available.</div>`;
+    return;
+  }
+
+  const resumeSet=new Set(resumeSkills.map(normalizeSkillKey));
+  const matchedSkills=requiredSkills.filter(skill=>isResumeSkillMatch(skill,resumeSet));
+  const gaps=requiredSkills.filter(skill=>!isResumeSkillMatch(skill,resumeSet));
+  const coverageValue=Math.round((matchedSkills.length/requiredSkills.length)*100)+'%';
+  const evidenceMap=new Map(requiredSkills.map(skill=>[
+    normalizeSkillKey(skill),
+    {skill,evidence:`Verified requirement for the selected ${role} role.`}
+  ]));
+
+  let prevSavedState=null;
+  try{ prevSavedState=JSON.parse(localStorage.getItem(skillGapAnalysisKey())||'null'); }catch(e){}
+  const currentSig=JSON.stringify({
+    role,
+    detectedSkills:resumeSkills,
+    matchedSkills,
+    gaps,
+    requiredSkills,
+    coverage:coverageValue,
+    resumeAnalyzedAt:a?.analyzedAt||''
+  });
+  const prevSig=prevSavedState?JSON.stringify({
+    role:prevSavedState.role||prevSavedState.selectedRole||'',
+    detectedSkills:prevSavedState.detectedSkills||prevSavedState.resumeSkills||[],
+    matchedSkills:prevSavedState.matchedSkills||[],
+    gaps:prevSavedState.gaps||prevSavedState.skillGaps||[],
+    requiredSkills:prevSavedState.requiredSkills||[],
+    coverage:prevSavedState.coverage||'',
+    resumeAnalyzedAt:prevSavedState.resumeAnalyzedAt||''
+  }):'';
+  const stateChanged=Boolean(forceSync || currentSig!==prevSig);
+
+  const skillGapState={
+    userId:uid(),
+    role,
+    detectedSkills:resumeSkills,
+    matchedSkills,
+    gaps,
+    missingSkills:gaps,
+    requiredSkills,
+    requiredCount:requiredSkills.length,
+    coverage:coverageValue,
+    resumeAnalyzedAt:a?.analyzedAt||'',
+    resumeFileName:a?.fileName||'',
+    analyzedAt:(!stateChanged && prevSavedState?.analyzedAt) ? prevSavedState.analyzedAt : new Date().toISOString()
+  };
+  if(stateChanged){
+    try{
+      localStorage.setItem(skillGapAnalysisKey(),JSON.stringify(skillGapState));
+    }catch(e){}
+  }
+
+  renderTargetRoleCard({
+    role,
+    matchedSkills,
+    gaps,
+    requiredCount:requiredSkills.length,
+    coverage:coverageValue
+  });
+
+  window.__skillGapHoverData={
+    ...(window.__skillGapHoverData||{}),
+    detected:resumeSkills,
+    matched:matchedSkills,
+    gaps,
+    coverage:coverageValue,
+    role
+  };
+  updateMetricHoverDetails();
+
+  $('matchedCount').textContent=String(matchedSkills.length);
+  $('gapCount').textContent=String(gaps.length);
+  $('coverage').textContent=coverageValue;
+  $('gapStatus').textContent=`${gaps.length} verified skill gap${gaps.length===1?'':'s'} from ${requiredSkills.length} required ${escapeHTML(role)} skill${requiredSkills.length===1?'':'s'}`;
+
+  if(gaps.length){
+    $('gaps').innerHTML=gaps.map(skill=>{
+      const ev=evidenceMap.get(normalizeSkillKey(skill));
+      return renderGapCard(skill,role,[],ev?.evidence||`Verified requirement for the selected ${role} role.`,true);
+    }).join('');
+  }else{
+    $('gaps').innerHTML=`<div class="empty"><i class="ri-checkbox-circle-line"></i>Your detected resume skills cover all verified required skills for ${escapeHTML(role)}.</div>`;
+  }
+
+  renderDetailedRoadmap([],gaps,role,evidenceMap);
+  renderPersonalGuidance(gaps,role,0,evidenceMap);
+
+  if(!stateChanged) return;
+
+  const user=await getCurrentUserProfile();
+  const userId=user?.id||user?.user_id||user?.userId||localStorage.getItem('careerAIUserId')||localStorage.getItem('userId')||uid();
+  if(!userId) return;
+
+  try{
+    fetch(`${API_BASE}/api/skill-gap-state/${encodeURIComponent(userId)}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(skillGapState),
+      cache:'no-store'
+    }).catch(()=>{});
+  }catch(e){}
+
+  try{
+    const response=await fetch(`${API_BASE}/api/skill-gap-live/${encodeURIComponent(userId)}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({role,detectedSkills:resumeSkills,location:user?.location||''}),
+      cache:'no-store'
+    });
+
+    if(!response.ok) return;
+    const liveData=await response.json().catch(()=>null);
+    if(!liveData || liveData.success===false) return;
+
+    const liveJobs=Array.isArray(liveData.listings)?liveData.listings:[];
+    sessionStorage.setItem('careerAI_skillgap_live_jobs',JSON.stringify(liveJobs));
+    sessionStorage.setItem('careerAI_skillgap_live_role',role);
+  }catch(e){
+    /* Local SkillGap result is intentionally kept visible. */
+  }
+}
+
+function dedupeSkills(list){
+  const out=[];
+  const seen=new Set();
+  for(const item of Array.isArray(list)?list:[]){
+    const value=typeof item==="string"?item:(item?.name||item?.skill||item?.title||"");
+    const clean=String(value).trim();
+    if(!clean) continue;
+    const key=normalizeSkillKey(clean);
+    if(!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+  }
+  return out;
+}
+
+function extractExplicitRoleSkills(data,role){
+  const sources=[
+    data?.requiredSkills,
+    data?.roleRequirements,
+    data?.jobRoleSkills,
+    data?.required_skills,
+    data?.role_skills,
+    data?.skillsRequired,
+    data?.requirements
+  ];
+
+  for(const source of sources){
+    const values=skillsFromRoleSource(source,role);
+    if(values.length) return values;
+  }
+  return [];
+}
+
+function skillsFromRoleSource(source,role){
+  if(!source) return [];
+
+  if(Array.isArray(source)){
+    return dedupeSkills(source.flatMap(x=>{
+      if(typeof x==="string") return [x];
+      if(x && typeof x==="object") return [x.name,x.skill,x.title,x.technology,x.technologies].filter(Boolean);
+      return [];
+    }));
+  }
+
+  if(typeof source!=="object") return [];
+
+  const exactKeys=[role,role.toLowerCase(),role.toUpperCase()];
+  for(const key of exactKeys){
+    if(source[key]){
+      const values=skillsFromRoleSource(source[key],role);
+      if(values.length) return values;
+    }
+  }
+
+  for(const [key,value] of Object.entries(source)){
+    if(normalizeSkillKey(key)===normalizeSkillKey(role)){
+      const values=skillsFromRoleSource(value,role);
+      if(values.length) return values;
+    }
+  }
+
+  if(Array.isArray(source.skills)) return skillsFromRoleSource(source.skills,role);
+  if(Array.isArray(source.required)) return skillsFromRoleSource(source.required,role);
+  if(Array.isArray(source.requirements)) return skillsFromRoleSource(source.requirements,role);
+  if(Array.isArray(source.technologies)) return skillsFromRoleSource(source.technologies,role);
+  if(source.name||source.skill||source.title) return skillsFromRoleSource([source],role);
+  return [];
+}
+
+function extractListingRequiredSkills(jobs){
+  const found=new Map();
+  jobs.forEach((job,index)=>{
+    const sources=[
+      job?.requiredSkills, job?.required_skills, job?.skills, job?.skill,
+      job?.technologies, job?.requirements, job?.mustHaveSkills,
+      job?.qualifications, job?.preferredSkills
+    ];
+    let local=[];
+    sources.forEach(source=>{ local=local.concat(skillsFromRoleSource(source,"")); });
+    dedupeSkills(local).forEach(skill=>{
+      const key=normalizeSkillKey(skill);
+      if(!found.has(key)) found.set(key,{skill,listingIndices:[],count:0,evidence:`${skill} is listed as a requirement in live listing ${index+1}.`});
+      const item=found.get(key);
+      if(!item.listingIndices.includes(index+1)) item.listingIndices.push(index+1);
+      item.count=item.listingIndices.length;
+    });
+  });
+  return [...found.values()].sort((a,b)=>b.count-a.count||a.skill.localeCompare(b.skill));
+}
+
+/*
+  REAL SKILL VALIDATION
+  ---------------------
+  A skill is accepted only when:
+  1) it exists in the real definition catalog below, and
+  2) it appears in the actual live listing text, and
+  3) the nearby text looks like a requirement/qualification/experience statement.
+
+  No job-description sentence is converted into a skill.
+*/
+
+function hasRequirementEvidence(text,skill){
+  const hay=String(text||"").toLowerCase();
+  const terms=skillSearchTerms(skill);
+
+  /*
+    Do not require words such as "required", "preferred" or "experience"
+    to be near the skill. Job feeds format requirements differently:
+    some use bullet lists, headings, comma-separated stacks, or short
+    technology lists. Requiring a nearby marker was incorrectly removing
+    genuine skills such as AWS, Linux, Docker and Kubernetes.
+
+    The skill is still restricted to the real skillExplain catalog, and
+    matching uses word/phrase boundaries so prose cannot become a skill.
+  */
+  return terms.some(term=>{
+    const clean=String(term||"").trim().toLowerCase();
+    if(!clean) return false;
+    const escaped=clean.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    return new RegExp(`(^|[^a-z0-9+#.])${escaped}([^a-z0-9+#.]|$)`,"i").test(hay);
+  });
+}
+
+function listingSearchText(job){
+  const parts=[];
+  const add=value=>{
+    if(value==null) return;
+    if(Array.isArray(value)){ value.forEach(add); return; }
+    if(typeof value==="object"){ Object.values(value).forEach(add); return; }
+    parts.push(String(value));
+  };
+  [job?.title,job?.description,job?.description_text,job?.snippet,job?.summary,job?.requirements,job?.skills,job?.technologies,job?.qualifications,job?.preferredSkills].forEach(add);
+  return parts.join("\n");
+}
+function extractVerifiedLiveSkills(jobs){
+  const catalog=Object.keys(skillExplain);
+  const found=new Map();
+
+  jobs.forEach((job,index)=>{
+    const text=listingSearchText(job);
+    catalog.forEach(skill=>{
+      if(!hasRequirementEvidence(text,skill)) return;
+
+      const key=normalizeSkillKey(skill);
+      if(!found.has(key)){
+        found.set(key,{
+          skill,
+          listingIndices:[],
+          evidence:""
+        });
+      }
+
+      const item=found.get(key);
+      if(!item.listingIndices.includes(index+1)) item.listingIndices.push(index+1);
+
+      if(!item.evidence){
+        item.evidence=`${skill} is explicitly mentioned in live listing ${index+1}.`;
+      }
+    });
+  });
+
+  return [...found.values()].sort((a,b)=>{
+    return b.listingIndices.length-a.listingIndices.length ||
+           a.skill.localeCompare(b.skill);
+  });
+}
+
+function isResumeSkillMatch(skill,resumeSet){
+  if(resumeSet.has(normalizeSkillKey(skill))) return true;
+  return skillSearchTerms(skill).some(term=>resumeSet.has(normalizeSkillKey(term)));
+}
+
+
+function normalizeSkillKey(value){
+  return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"").trim();
+}
+
+// Treat common naming variants as the same real skill. This is used only
+// for matching the user's detected resume skills against text from live
+// listings; it never creates a skill that is not present in the source data.
+const skillAliases={
+  "cybersecurity":["cybersecurity","cyber security","information security","infosec"],
+  "networksecurity":["network security","networking security"],
+  "informationsecurity":["information security","cybersecurity","cyber security","infosec"],
+  "applicationsecurity":["application security","app security","applicationsec"],
+  "javascript":["javascript","java script","js"],
+  "typescript":["typescript","type script","ts"],
+  "python":["python","python3"],
+  "sql":["sql","structured query language"],
+  "react":["react","reactjs","react.js"],
+  "nodejs":["node.js","nodejs","node js"],
+  "nextjs":["next.js","nextjs","next js"],
+  "vuejs":["vue.js","vuejs","vue js"],
+  "postgresql":["postgresql","postgres","postgre sql"],
+  "mongodb":["mongodb","mongo db","mongo"],
+  "restapi":["rest api","restful api","restful services","api development"],
+  "machinelearning":["machine learning","machine-learning","ml"],
+  "deeplearning":["deep learning","deep-learning","dl"],
+  "scikitlearn":["scikit-learn","scikit learn","sklearn"],
+  "uiux":["ui/ux","ui ux","user experience","user interface"],
+  "iam":["iam","identity and access management","identity access management"],
+  "siem":["siem","security information and event management"],
+  "soc":["soc","security operations center","security operations centre"],
+  "owasp":["owasp","owasp top 10"],
+  "tcpip":["tcp/ip","tcp ip","tcp","ip networking"],
+  "active directory":["active directory","ad"],
+  "ci/cd":["ci/cd","ci cd","continuous integration","continuous delivery"]
+};
+
+function skillSearchTerms(skill){
+  const raw=String(skill||"").trim();
+  const key=normalizeSkillKey(raw);
+  const aliases=skillAliases[key] || skillAliases[raw.toLowerCase()] || [];
+  return [...new Set([raw,...aliases].filter(Boolean).map(x=>String(x).toLowerCase()))];
+}
+
+function textContainsSkill(text,skill){
+  const hay=String(text||"").toLowerCase();
+  return skillSearchTerms(skill).some(term=>{
+    const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`,'i').test(hay);
+  });
+}
+
+function matchedResumeSkills(skills,jobs){
+  return skills.filter(skill=>jobs.some(job=>textContainsSkill(`${job.title||""} ${job.description||""}`,skill)));
+}
+
+function extractLiveSkillEvidence(jobs){
+  const skillTerms=Object.keys(skillExplain);
+  const evidence=[];
+
+  for(const term of skillTerms){
+    const matchedJobs=jobs.filter(j=>{
+      return textContainsSkill(listingSearchText(j),term);
+    });
+
+    if(matchedJobs.length){
+      evidence.push({
+        skill:term,
+        count:matchedJobs.length,
+        example:matchedJobs[0]?.title||"Live role listing"
+      });
+    }
+  }
+
+  evidence.sort((a,b)=>b.count-a.count || a.skill.localeCompare(b.skill));
+  return evidence;
+}
+function renderLocalRoleFallback(role,resumeSkills){
+  const ranking=Array.isArray(window.__skillGapRoleRanking)?window.__skillGapRoleRanking:[];
+  const selectedRanking=ranking.find(x=>normalizeSkillKey(x.name)===normalizeSkillKey(role));
+  const requiredSkills=dedupeSkills([
+    ...(getRoleBaselineSkills(role)||[]),
+    ...(selectedRanking?.skills||[]),
+    ...(getRequirements(getAnalysis(),role)||[])
+  ]);
+
+  if(!requiredSkills.length || !Array.isArray(resumeSkills) || !resumeSkills.length) return false;
+
+  const resumeSet=new Set(resumeSkills.map(normalizeSkillKey));
+  const matchedSkills=requiredSkills.filter(skill=>isResumeSkillMatch(skill,resumeSet));
+  const gaps=requiredSkills.filter(skill=>!isResumeSkillMatch(skill,resumeSet));
+  const matched=matchedSkills.length;
+  const relevant=requiredSkills.length;
+  const coverageValue=Math.round((matched/relevant)*100)+"%";
+  const evidenceMap=new Map(requiredSkills.map(skill=>[normalizeSkillKey(skill),{
+    skill,
+    evidence:`Verified requirement for the selected ${role} role.`
+  }]));
+
+  $("matchedCount").textContent=String(matched);
+  $("gapCount").textContent=String(gaps.length);
+  $("coverage").textContent=coverageValue;
+  renderTargetRoleCard({role,matchedSkills,gaps,requiredCount:relevant,coverage:coverageValue});
+
+  window.__skillGapHoverData={
+    ...(window.__skillGapHoverData||{}),
+    detected:resumeSkills,matched:matchedSkills,gaps,coverage:coverageValue,role
+  };
+  updateMetricHoverDetails();
+  $("gapStatus").textContent=`${gaps.length} verified skill gap${gaps.length===1?"":"s"} from ${relevant} required ${escapeHTML(role)} skill${relevant===1?"":"s"}`;
+
+  if(gaps.length){
+    $("gaps").innerHTML=gaps.map(skill=>{
+      const ev=evidenceMap.get(normalizeSkillKey(skill));
+      return renderGapCard(skill,role,[],ev?.evidence||`Verified requirement for the selected ${role} role.`,true);
+    }).join("");
+  }else{
+    $("gaps").innerHTML=`<div class="empty"><i class="ri-checkbox-circle-line"></i>Your detected resume skills cover all verified required skills for ${escapeHTML(role)}.</div>`;
+  }
+
+  renderDetailedRoadmap([],gaps,role,evidenceMap);
+  renderPersonalGuidance(gaps,role,0,evidenceMap);
+  return true;
+}
+
+function showUnavailable(message){
+  const role=($("roleSelect")?.value||localStorage.getItem(ROLE_KEY)||"").trim();
+  const resumeSkills=normaliseSkills(getAnalysis());
+
+  // Never leave the page in an unnecessary "Live data unavailable" state
+  // when the selected role already has verified local requirements.
+  if(role && renderLocalRoleFallback(role,resumeSkills)) return;
+
+  $("gapStatus").textContent="Live data unavailable";
+  $("gapCount").textContent="—";$("matchedCount").textContent="0";$("coverage").textContent="—";
+  $("gaps").innerHTML=`<div class="empty"><i class="ri-cloud-off-line"></i>${escapeHTML(message)}</div>`;
+  $("roadmap").innerHTML=`<div class="empty"><i class="ri-route-line"></i>A detailed roadmap will appear after real skill-gap data is returned.</div>`;
+  $("guidance").innerHTML=`<div class="empty"><i class="ri-user-star-line"></i>Personal guidance is unavailable because verified live role data was not returned.</div>`;
+}
+
+const skillExplain={
+  "Java":["A strongly typed, object-oriented language for enterprise backend and systems development.","Learn primitive types, classes, OOP, collections, exception handling, and Spring Boot.","Build a REST API in Java and explain its object hierarchy and database transactions."],
+  "MySQL":["An open-source relational database management system for structured data persistence.","Learn table normalization, relational joins, indexing strategies, and ACID transactions.","Design a relational schema, execute multi-table joins, and optimize query latency."],
+  "HTML":["The standard markup language defining the semantic structure of documents on the web.","Learn document trees, semantic tags, forms, accessibility (ARIA), and SEO metadata.","Build a responsive, accessible multi-page layout with clean semantic markup."],
+  "CSS":["The styling language used to control visual layout, typography, and responsive presentation.","Learn the box model, Flexbox, CSS Grid layouts, media queries, and design tokens.","Create a responsive multi-column layout adapting seamlessly across desktop and mobile."],
+  "JavaScript":["A dynamic programming language powering client-side web interactivity and server runtimes.","Learn variables, functions, closures, event-driven DOM manipulation, and async/await APIs.","Build an interactive application fetching external REST APIs with error handling."],
+  "TensorFlow":["An open-source deep learning framework created by Google for training neural networks.","Learn tensor dataflow graphs, Keras sequential/functional APIs, and model evaluation.","Train a convolutional neural network on image data and deploy it for inference."],
+  "PyTorch":["An open-source deep learning library developed by Meta AI for dynamic neural network development.","Learn tensors, autograd differentiation, nn.Module subclassing, and DataLoader pipelines.","Implement a custom deep neural network training loop with GPU acceleration."],
+  "Firebase":["A Google Backend-as-a-Service platform providing authentication, real-time database, and hosting.","Learn Firebase Auth, Cloud Firestore NoSQL collections, and security rules.","Build a real-time web application with user login and reactive database synchronization."],
+  "PostgreSQL":["An enterprise-grade object-relational database renowned for SQL standards compliance and JSONB.","Learn relational schemas, foreign keys, window functions, and indexing strategies.","Design a normalized database, run complex analytical queries, and profile with EXPLAIN."],
+  "MongoDB":["A popular NoSQL document database storing data in flexible, JSON-like BSON collections.","Learn document modeling, CRUD operations, indexing, and multi-stage aggregation pipelines.","Build a backend storing and querying nested documents with Mongoose ODM."],
+  "Flask":["A lightweight Python microframework for building modular web services and REST APIs.","Learn routing decorators, request/response objects, Blueprints, and database ORMs.","Build a REST API serving application endpoints with validation and error handling."],
+  "MS Office":["The standard enterprise productivity suite including Excel, Word, and PowerPoint for business analytics.","Learn Excel formulas (XLOOKUP, INDEX/MATCH), Pivot Tables, data cleaning, and reporting.","Analyze a multi-sheet dataset, create automated Pivot Tables, and present findings."],
+  "Deep Learning":["A subfield of machine learning based on multi-layered artificial neural networks.","Learn neural architectures, forward/back propagation, loss functions, and regularization.","Train and evaluate a deep neural network on unstructured data and explain the results."],
+  "Artificial Intelligence":["The discipline of building intelligent systems capable of reasoning and automated decisions.","Learn symbolic reasoning, probabilistic models, machine learning, and evaluation metrics.","Implement an intelligent predictive workflow and evaluate its performance metrics."],
+
+  "Terraform":["An infrastructure-as-code tool used to define and provision cloud resources consistently.","Learn providers, resources, variables, state, modules and safe plan/apply workflows.","Provision a small cloud environment from reusable Terraform configuration and explain the changes."],
+  "Networking":["The concepts used to connect systems, services and cloud resources reliably.","Learn IP addressing, subnets, routing, DNS, ports, firewalls and basic troubleshooting.","Design and troubleshoot a small network and explain how traffic moves between services."],
+  "IAM":["Identity and access management controls who can access systems and what they are allowed to do.","Learn users, roles, policies, least privilege, authentication and access auditing.","Configure a least-privilege access model and explain why each permission is needed."],
+  "TCP/IP":["The core networking protocols used for communication between computers and services.","Learn IP addressing, TCP versus UDP, ports, DNS and practical packet-flow troubleshooting.","Trace a simple client-to-server connection and explain the protocols involved."],
+  "SIEM":["A security information and event management system used to collect and analyze security logs.","Learn log sources, normalization, correlation, alerts, dashboards and basic investigation workflows.","Create a small detection workflow from sample logs and explain the alert logic."],
+  "OWASP":["A widely used application-security reference for identifying common web security risks.","Learn common web vulnerabilities, secure coding practices and risk-based remediation.","Review a small web application against common security risks and document fixes."],
+  "Active Directory":["A directory service commonly used to manage identities, computers and access in Windows environments.","Learn users, groups, organizational units, policies and basic identity troubleshooting.","Build a small lab or diagram and explain how identities and permissions are managed."],
+  "Statistics":["Methods for collecting, summarizing and interpreting data to support reliable conclusions.","Learn distributions, descriptive statistics, probability basics, hypothesis testing and evaluation concepts.","Analyze a dataset statistically and explain what the results do and do not support."],
+  "Python":["A programming language used for application development, automation, data and AI work.","Learn syntax, functions, modules, error handling, OOP and practical project structure.","Build a small role-relevant application and explain its code clearly."],
+  "Java":["A core programming language widely used for backend and enterprise applications.","Strengthen OOP, collections, exceptions, streams, JDBC and clean project structure.","Build and run a small backend/application using Java and explain the design."],
+  "JavaScript":["The main programming language used to make web applications interactive.","Learn ES6+, DOM, async/await, APIs, promises and modular code.","Create a working frontend that consumes an API without copying code blindly."],
+  "TypeScript":["JavaScript with static typing that improves reliability in larger applications.","Learn types, interfaces, generics, narrowing and typed API models.","Convert a small JavaScript project to TypeScript and remove type errors."],
+  "SQL":["The language used to query and manage relational database data.","Learn SELECT, JOIN, GROUP BY, subqueries, indexes and basic database design.","Write queries against a sample database and explain why each query works."],
+  "Git":["A version-control system used to track code changes and collaborate safely.","Learn commits, branches, merge/rebase basics, pull requests and resolving conflicts.","Maintain a project repository with meaningful commits and a clean branch workflow."],
+  "GitHub":["A platform commonly used to host Git repositories and collaborate on code.","Learn repositories, issues, pull requests, README documentation and collaboration flow.","Publish a project with a clear README and demonstrate a pull-request workflow."],
+  "REST API":["A common way for frontend and backend systems to communicate through HTTP endpoints.","Learn HTTP methods, status codes, JSON, authentication basics and API error handling.","Build or consume a small REST API and handle success and failure responses."],
+  "Spring Boot":["A Java framework used to build production-style backend services quickly.","Learn controllers, services, repositories, dependency injection, validation and persistence.","Create a CRUD REST service with clear layers and test the endpoints."],
+  "Node.js":["A JavaScript runtime commonly used for backend services and APIs.","Learn modules, npm, async programming, HTTP servers and backend project structure.","Build a small API with validation and clear error responses."],
+  "React":["A frontend library for building component-based user interfaces.","Learn components, props, state, hooks, forms, API calls and reusable UI structure.","Build a multi-page interface that loads real API data and handles loading/error states."],
+  "Docker":["A container technology used to package applications consistently across environments.","Learn images, containers, Dockerfiles, ports, volumes and basic compose usage.","Containerize a small application and run it from a clean environment."],
+  "AWS":["A cloud platform used to deploy and operate applications and services.","Learn core compute, storage, networking, IAM and deployment concepts relevant to the role.","Deploy a small project and explain its architecture and access controls."],
+  "Azure":["A cloud platform used to host applications, data and infrastructure.","Learn core compute, storage, identity and deployment concepts relevant to the role.","Deploy a small project and document the resources you used."],
+  "GCP":["A cloud platform used for application hosting, data and infrastructure.","Learn core compute, storage, IAM and deployment concepts relevant to the role.","Deploy a small project and explain the services selected."],
+  "TensorFlow":["A machine-learning framework used to build and train models.","Learn tensors, datasets, model construction, training, evaluation and saving models.","Train a small model, evaluate it and explain the results."],
+  "PyTorch":["A machine-learning framework used for model development and deep learning.","Learn tensors, datasets, model modules, training loops, loss and evaluation.","Train and evaluate a small model and explain the training process."],
+  "Pandas":["A Python library for working with structured and tabular data.","Learn DataFrames, filtering, joins, grouping, missing values and file I/O.","Clean a dataset and produce a short analysis with reproducible code."],
+  "NumPy":["A Python library for numerical arrays and efficient mathematical operations.","Learn arrays, indexing, broadcasting, vectorized operations and basic linear algebra.","Solve a small numerical-data task without unnecessary Python loops."],
+  "Machine Learning":["Methods that allow systems to learn patterns from data and make predictions.","Learn data preparation, train/validation/test splits, common algorithms and evaluation metrics.","Train a small model and justify the metric and validation approach used."],
+  "Deep Learning":["A machine-learning approach based on neural networks with multiple learned layers.","Learn neural-network basics, training, overfitting, regularization and model evaluation.","Train a small neural-network model and explain its architecture and results."],
+  "Data Analysis":["The process of cleaning, exploring and interpreting data to answer questions.","Learn data cleaning, descriptive statistics, visualization and communicating findings.","Turn a raw dataset into clear findings supported by calculations or charts."],
+  "Power BI":["A business-intelligence tool used to transform data and create interactive reports.","Learn data loading, relationships, measures, visuals and dashboard design.","Build a dashboard from a real dataset and explain the key insights."],
+  "Tableau":["A data-visualization platform used to explore and communicate information.","Learn data connections, calculated fields, charts, filters and dashboard composition.","Create an interactive dashboard and explain the decisions behind the visuals."],
+  "Excel":["A spreadsheet tool commonly used for data organization, analysis and reporting.","Learn formulas, lookup functions, filtering, pivot tables and clear reporting.","Analyze a dataset and produce a clean summary report."],
+  "Linux":["An operating-system environment widely used for development and servers.","Learn the terminal, files, permissions, processes, packages and basic shell commands.","Complete common development tasks from the command line and troubleshoot simple issues."],
+  "HTML":["The markup language used to structure web pages.","Learn semantic elements, forms, accessibility basics and clean document structure.","Build a semantic page whose structure is easy to understand and maintain."],
+  "CSS":["The styling language used to control layout, spacing, typography and responsive design.","Learn flexbox, grid, responsive rules, positioning and maintainable selectors.","Create a responsive page that works across desktop and mobile widths."],
+  "MongoDB":["A document-oriented database commonly used in application backends.","Learn documents, collections, CRUD operations, indexes and schema design choices.","Build a small feature that stores and retrieves structured documents correctly."],
+  "PostgreSQL":["A relational database system used for reliable application data storage.","Learn SQL, schema design, constraints, indexes and practical query optimization.","Design a small relational schema and query it from an application."],
+  "Firebase":["A Google platform providing application services such as authentication and hosted data.","Learn the specific Firebase services used by the role, security rules and client integration.","Build a small authenticated feature using Firebase and explain the security model."],
+  "FastAPI":["A Python framework for building modern web APIs.","Learn routing, validation, Pydantic models, dependency injection and API documentation.","Build a typed CRUD API with validation and clear error handling."],
+  "Flask":["A lightweight Python web framework for building web applications and APIs.","Learn routing, request handling, templates or JSON APIs, validation and project structure.","Build a small Flask service with clean routes and error handling."],
+  "Django":["A Python web framework that provides structure and common web-development features.","Learn models, views, URLs, forms, authentication and the ORM.","Build a small Django feature backed by a database."],
+  "Angular":["A TypeScript-based framework for structured web applications.","Learn components, services, routing, forms and API integration.","Build a small Angular application with reusable components and API data."],
+  "Express":["A Node.js web framework commonly used to build APIs and web servers.","Learn routing, middleware, request validation and error handling.","Build a small Express API with organized routes and middleware."],
+  "Kubernetes":["A platform for orchestrating containerized applications at scale.","Learn pods, deployments, services, configuration and basic troubleshooting.","Deploy a small containerized application and explain the Kubernetes resources."],
+  "C++":["A compiled programming language often used where performance and systems-level control matter.","Learn OOP, STL, memory concepts, algorithms and modern C++ practices.","Build a small program and explain its data structures and performance choices."],
+  "C#":["A programming language widely used with the .NET ecosystem.","Learn OOP, collections, LINQ, async programming and .NET project structure.","Build a small .NET application or API and explain its architecture."],
+  "Figma":["A collaborative design tool used to create interface designs and prototypes.","Learn components, auto layout, prototyping and consistent design systems.","Create a small interactive prototype with reusable components."],
+  "UI/UX":["The design discipline focused on usable, understandable and effective digital experiences.","Learn user flows, wireframes, hierarchy, accessibility and usability testing basics.","Design a user flow and prototype, then explain the decisions using user needs."],
+  "Communication":["The ability to clearly explain ideas, work and decisions to others.","Practice concise explanations, documentation, presentations and asking/answering technical questions.","Explain one project clearly to a non-technical person and a technical reviewer."],
+  "Problem Solving":["The ability to break unfamiliar problems into logical, testable steps.","Practice decomposition, debugging, algorithmic thinking and evaluating alternatives.","Solve a new technical problem and document the reasoning and trade-offs." ]
+};
+
+function explainSkill(skill){
+  if(skillExplain[skill]) return skillExplain[skill];
+  const clean=String(skill||"").trim();
+  if(!clean) return null;
+  return [
+    `${clean} is a skill identified in the selected ${($('roleSelect')?.value||'target role')} requirements.`,
+    `Learn the fundamentals, common tools and role-specific usage of ${clean}, then practise it through small tasks and a project.`,
+    `Demonstrate ${clean} in a working project and be able to explain what you built, why you used it and how you tested it.`
+  ];
+}
+
+function priorityFor(skill,priority){
+  return priority.some(p=>p.toLowerCase()===skill.toLowerCase())?"High Priority":"Skill Gap";
+}
+
+function openSkillExplain(skill){
+  location.href='skillexplain.html?skill='+encodeURIComponent(skill);
+}
+
+function renderGapCard(skill,role,priority,evidence,isBaseline=false){
+  const d=explainSkill(skill);
+  if(!d) return "";
+
+  return `<div class="gaprow" role="link" tabindex="0" data-skill-explain="${escapeHTML(skill)}" onclick="openSkillExplain(this.dataset.skillExplain)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSkillExplain(this.dataset.skillExplain)}">
+    <div class="gap-head">
+      <div class="gap-title-wrap">
+        <div class="gapname">${escapeHTML(skill)}</div>
+        <div class="gapmeta">${isBaseline ? `Required for the selected ${escapeHTML(role)} role and not found in your detected resume skills.` : `Verified in the current ${escapeHTML(role)} requirements and not found in your detected resume skills.`}</div>
+      </div>
+      <span class="pill priority-medium">Skill Gap</span>
+    </div>
+    <div class="gap-detail single-gap-explain"><p>${escapeHTML(d[0])}</p></div>
+  </div>`;
+}
+function renderLiveAssessment(skills,current,gaps,priority,roadmap,role){
+  const have=new Set((skills.length?skills:current).map(x=>x.toLowerCase()));
+  const shown=gaps.filter(g=>!have.has(g.toLowerCase()));
+  $("gapStatus").textContent=`${shown.length} exact gaps identified`;
+  $("gapCount").textContent=shown.length;
+  $("matchedCount").textContent=current.length||skills.length||"—";
+  $("coverage").textContent=shown.length+current.length?Math.round((current.length/(shown.length+current.length))*100)+"%":"—";
+  $("gaps").innerHTML=shown.length?shown.map(g=>renderGapCard(g,role,priority)).join(""):`<div class="empty"><i class="ri-checkbox-circle-line"></i>No missing skills remain in the returned assessment.</div>`;
+  renderDetailedRoadmap(roadmap,shown,role);
+  renderPersonalGuidance(shown,role);
+}
+
+function renderFallbackDetailed(skills,gaps,freq,matched,relevant,jobCount,role,matchedSkills=[]){
+  $("matchedCount").textContent=matched;
+  $("gapCount").textContent=gaps.length;
+  // Coverage is the percentage of unique live role skills that are present
+  // in the user's detected resume skills. If live evidence has no skills,
+  // there is no defensible percentage to display.
+  $("coverage").textContent=relevant?Math.round((matched/relevant)*100)+"%":"—";
+  $("gapStatus").textContent=`${gaps.length} exact gaps from ${jobCount} live role listings`;
+
+  const bySkill=new Map(freq.map(x=>[normalizeSkillKey(x.skill),x]));
+  const matchedSet=new Set((matchedSkills||[]).map(normalizeSkillKey));
+  const safeGaps=gaps.filter(g=>explainSkill(g));
+  $("gaps").innerHTML=safeGaps.length?safeGaps.map(g=>{
+    const ev=bySkill.get(normalizeSkillKey(g));
+    return renderGapCard(g,role,[],ev?.example||"");
+  }).join(""):`<div class="empty"><i class="ri-checkbox-circle-line"></i>No additional skill gaps were found in the available live role listings.</div>`;
+
+  renderDetailedRoadmap([],gaps,role,bySkill);
+  renderPersonalGuidance(gaps,role,jobCount,bySkill);
+}
+
+function skillPlan(skill){
+  const k=normalizeSkillKey(skill);
+  const tough=["python","java","javascript","typescript","c","cpp","csharp","react","angular","nodejs","springboot","django","fastapi","tensorflow","pytorch","machinelearning","deeplearning","docker","kubernetes","aws","azure","gcp"];
+  const medium=["sql","mysql","postgresql","mongodb","flask","express","restapi","pandas","numpy","scikitlearn","dataanalysis","powerbi","tableau","firebase","git","github","linux"];
+  const easy=["html","css","excel","figma","uiux","communication","problemsolving"];
+  if(tough.includes(k)) return {months:2,weeks:8,type:"advanced",label:"2 months"};
+  if(medium.includes(k)) return {months:1,weeks:4,type:"medium",label:"1 month"};
+  if(easy.includes(k)) return {months:1,weeks:4,type:"easy",label:"1 month"};
+  return {months:1,weeks:4,type:"medium",label:"1 month"};
+}
+
+function makeWeekPlan(skill,weeks,type,role){
+  const stages=[];
+  const d=explainSkill(skill);
+  if(weeks<=2){
+    stages.push({week:1,focus:`Understand ${skill} basics`,practice:`Spend Days 1–5 learning the core ideas and following small examples. Day 6 build one tiny task. Day 7 review and fix mistakes.`,output:`You can explain the basic purpose of ${skill} and complete one small task without copying.`});
+    stages.push({week:2,focus:`Use ${skill} in a ${role} task`,practice:`Days 8–12 practise role-related examples. Day 13 build a small feature. Day 14 test it and explain what you built.`,output:`A small working example that demonstrates ${skill}.`});
+  }else if(weeks<=4){
+    stages.push({week:1,focus:`Foundation of ${skill}`,practice:`Days 1–5 learn fundamentals. Day 6 solve small exercises. Day 7 review.`,output:`You can explain the core concepts and solve basic tasks.`});
+    stages.push({week:2,focus:`Core usage`,practice:`Practise common patterns and write small examples every day. Keep notes on mistakes.`,output:`You can use ${skill} for normal role-related tasks.`});
+    stages.push({week:3,focus:`Real practice`,practice:`Build one small ${role}-related feature using ${skill}. Debug your own mistakes instead of copying fixes.`,output:`A working mini-project or feature using ${skill}.`});
+    stages.push({week:4,focus:`Project + proof`,practice:`Finish the feature, test it, document it and explain your decisions.`,output:`A clean demonstrable project/feature that proves the skill.`});
+  }else{
+    for(let w=1;w<=12;w++){
+      let focus,practice,output;
+      if(w<=4){focus=`${skill} fundamentals`;practice=`Days 1–5 learn and practise the core concepts. Day 6 solve problems. Day 7 review and write notes.`;output=`You can explain the fundamentals and complete beginner tasks.`;}
+      else if(w<=8){focus=`${skill} intermediate practice`;practice=`Build increasingly realistic exercises, debug errors, and use the skill without step-by-step tutorials.`;output=`You can use ${skill} for common ${role} tasks independently.`;}
+      else if(w<=10){focus=`${skill} in ${role}`;practice=`Apply ${skill} to a role-related mini project. Test edge cases and improve the implementation.`;output=`A working role-related feature/project using ${skill}.`;}
+      else {focus=`Project, review and readiness`;practice=`Finish the project, clean the code, document it, explain trade-offs, and practise a few interview-style questions.`;output=`You can demonstrate ${skill}, explain your work, and identify what still needs practice.`;}
+      stages.push({week:w,focus,practice,output});
+    }
+  }
+  return stages;
+}
+
+function formatGuidanceDate(date){
+  return date.toLocaleDateString("en-GB",{
+    day:"2-digit",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function addGuidanceMonths(date,months){
+  const next=new Date(date);
+  const originalDay=next.getDate();
+  next.setDate(1);
+  next.setMonth(next.getMonth()+months);
+  const lastDay=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();
+  next.setDate(Math.min(originalDay,lastDay));
+  return next;
+}
+
+
+const guidanceTopicPlans={
+  python:[
+    ["Days 1–7","Python Fundamentals","Syntax, variables, data types, operators, conditions and loops."],
+    ["Days 8–14","Functions & Modules","Functions, parameters, return values, modules, packages and error handling."],
+    ["Days 15–21","OOP & Practical Python","Classes, objects, inheritance, file handling and reusable code."],
+    ["Days 22–30","Project & Practice","Build a small role-related Python project, test it and explain the code."]
+  ],
+  java:[
+    ["Days 1–7","Java Fundamentals","Syntax, variables, data types, conditions, loops and methods."],
+    ["Days 8–14","OOP & Collections","Classes, objects, inheritance, interfaces and collections."],
+    ["Days 15–21","Exceptions, Streams & JDBC","Exception handling, streams, file handling and database connectivity basics."],
+    ["Days 22–30","Backend Practice","Build a small Java application or backend feature and test it."],
+    ["Days 31–37","Advanced OOP & Design","Generics, clean class design and common application patterns."],
+    ["Days 38–44","Database & API Practice","Work with JDBC, JSON and a simple API workflow."],
+    ["Days 45–51","Project Development","Build a small role-related Java project and debug it independently."],
+    ["Days 52–60","Testing & Final Project","Finish, test, document and explain the project clearly."]
+  ],
+  sql:[
+    ["Days 1–7","SQL Fundamentals","SELECT, WHERE, ORDER BY, filtering and basic database concepts."],
+    ["Days 8–14","Joins & Relationships","INNER JOIN, LEFT JOIN, keys and relationships between tables."],
+    ["Days 15–21","Aggregation & Subqueries","GROUP BY, HAVING, aggregate functions and subqueries."],
+    ["Days 22–30","Database Practice","Indexes, basic schema design and a small database project."]
+  ],
+  restapi:[
+    ["Days 1–7","HTTP & REST Fundamentals","HTTP methods, URLs, status codes, headers and JSON."],
+    ["Days 8–14","API Requests & Responses","GET, POST, PUT, DELETE, request bodies and response handling."],
+    ["Days 15–21","Authentication & Errors","Authentication basics, validation and consistent error responses."],
+    ["Days 22–30","Build & Test an API","Build or consume a small REST API and test its endpoints."]
+  ],
+  git:[
+    ["Days 1–7","Git Fundamentals","Repositories, working tree, staging, commits and history."],
+    ["Days 8–14","Branches & Merging","Branches, merge, rebase basics and resolving conflicts."],
+    ["Days 15–21","GitHub Workflow","Remote repositories, pull requests, issues and collaboration."],
+    ["Days 22–30","Project Workflow","Maintain a project with clean commits, branches and documentation."]
+  ],
+  nodejs:[
+    ["Days 1–7","Node.js Fundamentals","Runtime, modules, npm, package.json and asynchronous JavaScript."],
+    ["Days 8–14","HTTP & Backend Basics","HTTP servers, routing, requests, responses and middleware."],
+    ["Days 15–21","API Development","Validation, error handling, environment variables and API structure."],
+    ["Days 22–30","Backend Project","Build a small Node.js API and test the complete request flow."],
+    ["Days 31–37","Database Integration","Connect the backend to a database and implement CRUD operations."],
+    ["Days 38–44","Authentication & Security","Authentication basics, input validation and safe API practices."],
+    ["Days 45–51","Project Development","Build a role-related backend feature and debug it independently."],
+    ["Days 52–60","Testing & Deployment Basics","Test endpoints, document the API and prepare a clean project build."]
+  ],
+  linux:[
+    ["Days 1–7","Linux Fundamentals","Terminal, files, directories, paths and basic commands."],
+    ["Days 8–14","Permissions & Processes","Users, groups, permissions, processes and system monitoring."],
+    ["Days 15–21","Networking & Packages","Networking commands, package management and service basics."],
+    ["Days 22–30","Shell & Server Practice","Shell commands, simple scripts and common server troubleshooting."]
+  ],
+  javascript:[
+    ["Days 1–7","JavaScript Fundamentals","Variables, data types, operators, conditions, loops and functions."],
+    ["Days 8–14","DOM & Events","DOM selection, events, forms and browser-side interaction."],
+    ["Days 15–21","Async JavaScript & APIs","Promises, async/await, fetch and API responses."],
+    ["Days 22–30","Project Practice","Build an interactive frontend that consumes real API data."]
+  ],
+  html:[
+    ["Days 1–7","HTML Structure","Semantic elements, headings, sections, links and document structure."],
+    ["Days 8–14","Forms & Accessibility","Forms, labels, inputs, accessibility basics and validation."],
+    ["Days 15–21","Page Architecture","Reusable page structure, tables, media and clean markup."],
+    ["Days 22–30","Website Project","Build and refine a complete semantic multi-section webpage."]
+  ],
+  css:[
+    ["Days 1–7","CSS Fundamentals","Selectors, box model, spacing, typography and basic styling."],
+    ["Days 8–14","Flexbox & Grid","Flexbox, CSS Grid and practical page layouts."],
+    ["Days 15–21","Responsive Design","Media queries, responsive sizing and mobile-first layouts."],
+    ["Days 22–30","UI Project","Build and polish a responsive page across desktop and mobile."]
+  ],
+  react:[
+    ["Days 1–7","React Fundamentals","Components, JSX, props and basic component structure."],
+    ["Days 8–14","State & Events","State, events, forms and controlled components."],
+    ["Days 15–21","Hooks & API Calls","useEffect, reusable hooks and loading API data."],
+    ["Days 22–30","React Project","Build a small multi-page interface with real API data."]
+  ],
+  docker:[
+    ["Days 1–7","Container Fundamentals","Images, containers, registries and basic Docker commands."],
+    ["Days 8–14","Dockerfiles & Ports","Dockerfiles, builds, ports, volumes and environment variables."],
+    ["Days 15–21","Compose & Application Setup","Docker Compose and multi-container application basics."],
+    ["Days 22–30","Container Project","Containerize a small application and document how it runs."]
+  ],
+  aws:[
+    ["Days 1–7","AWS Fundamentals","Core cloud concepts, regions, IAM and the AWS console."],
+    ["Days 8–14","Compute & Storage","EC2, S3 and basic application deployment concepts."],
+    ["Days 15–21","Networking & Security","VPC basics, security groups and access control."],
+    ["Days 22–30","Cloud Project","Deploy a small project and explain its AWS architecture."]
+  ],
+  pandas:[
+    ["Days 1–7","Pandas Fundamentals","Series, DataFrames, loading data and basic inspection."],
+    ["Days 8–14","Cleaning & Filtering","Filtering, missing values, sorting and data type handling."],
+    ["Days 15–21","Grouping & Combining","GroupBy, merge, join and aggregation workflows."],
+    ["Days 22–30","Data Project","Clean and analyze a real dataset with reproducible Pandas code."]
+  ],
+  numpy:[
+    ["Days 1–7","NumPy Fundamentals","Arrays, shapes, indexing and data types."],
+    ["Days 8–14","Array Operations","Broadcasting, vectorized operations and reshaping."],
+    ["Days 15–21","Numerical Computing","Mathematical functions, statistics and basic linear algebra."],
+    ["Days 22–30","Numerical Project","Solve a small data or ML preparation task using NumPy."]
+  ],
+  machinelearning:[
+    ["Days 1–7","ML Fundamentals","Supervised learning, features, labels and basic workflow."],
+    ["Days 8–14","Data Preparation","Cleaning, encoding, scaling and train/test splitting."],
+    ["Days 15–21","Models & Evaluation","Common algorithms, metrics, validation and overfitting."],
+    ["Days 22–30","ML Project","Train a small model, evaluate it and explain the result."],
+    ["Days 31–37","Feature Engineering","Feature selection, transformation and improving input quality."],
+    ["Days 38–44","Model Tuning","Hyperparameters, cross-validation and comparison of models."],
+    ["Days 45–51","Project Development","Build a complete small ML workflow from data to evaluation."],
+    ["Days 52–60","Final Model Review","Document the model, limitations, results and next improvements."]
+  ],
+  deeplearning:[
+    ["Days 1–7","Neural Network Fundamentals","Neurons, layers, activation functions and training concepts."],
+    ["Days 8–14","Training Workflow","Datasets, loss functions, optimizers and training loops."],
+    ["Days 15–21","Overfitting & Evaluation","Validation, regularization, dropout and evaluation."],
+    ["Days 22–30","Small Deep Learning Project","Train and evaluate a small neural-network model."],
+    ["Days 31–37","Model Architecture","Choose layers and architecture for a specific task."],
+    ["Days 38–44","Training Improvements","Tune learning rate, batch size and regularization."],
+    ["Days 45–51","Applied Project","Build a complete small deep-learning workflow."],
+    ["Days 52–60","Final Evaluation","Compare results, document limitations and explain the model."]
+  ]
+};
+
+function guidanceTopicPlan(skill,months){
+  const key=normalizeSkillKey(skill);
+  const mapped=guidanceTopicPlans[key];
+  if(mapped) return mapped;
+  const d=explainSkill(skill);
+  const learned=d?.[1]||`Learn the fundamentals and practical usage of ${skill}.`;
+  const practice=d?.[2]||`Apply ${skill} in a small role-related project and explain what you built.`;
+  if(months>=2){
+    return [
+      ["Days 1–7","Fundamentals",learned],
+      ["Days 8–14","Core Concepts",`Practise the main concepts of ${skill} with small examples.`],
+      ["Days 15–21","Practical Usage",`Use ${skill} in simple role-related tasks and exercises.`],
+      ["Days 22–30","Guided Practice",`Build a small feature using ${skill} and review your mistakes.`],
+      ["Days 31–37","Intermediate Skills",`Move to intermediate concepts and common patterns in ${skill}.`],
+      ["Days 38–44","Role-Based Practice",`Apply ${skill} to a realistic ${$('roleSelect')?.value||'target role'} task.`],
+      ["Days 45–51","Project Development",`Build and test a small project that demonstrates ${skill}.`],
+      ["Days 52–60","Final Review",practice]
+    ];
+  }
+  return [
+    ["Days 1–7","Fundamentals",learned],
+    ["Days 8–14","Core Concepts",`Practise the main concepts and common patterns of ${skill}.`],
+    ["Days 15–21","Practical Usage",`Apply ${skill} to small role-related tasks and exercises.`],
+    ["Days 22–30","Project & Review",practice]
+  ];
+}
+
+function renderPersonalGuidance(gaps,role,jobCount,evidenceMap){
+  const box=$('guidance'); if(!box) return;
+  const actual=Array.isArray(gaps)?gaps.filter(skill=>skill && explainSkill(skill)):[];
+  if(!actual.length){
+    box.innerHTML='<div class="empty"><i class="ri-checkbox-circle-line"></i>No personal guidance is generated because no verified skill gap was returned for '+escapeHTML(role)+'.</div>';
+    return;
+  }
+
+  const ordered=actual.map(skill=>({
+    skill,
+    plan:skillPlan(skill)
+  }));
+
+  let currentStart=new Date();
+  currentStart.setHours(0,0,0,0);
+
+  let html=`<div class="guidance-deep guidance-simple">`;
+
+  ordered.forEach((x,i)=>{
+    const d=explainSkill(x.skill);
+    const startDate=new Date(currentStart);
+    const completionDate=addGuidanceMonths(startDate,x.plan.months||1);
+    const description=d?.[0] || `${x.skill} is used for the selected ${role} role.`;
+    const topics=guidanceTopicPlan(x.skill,x.plan.months||1);
+
+    const topicRows=topics.map((t,index)=>{
+      const practiceText =
+        index===0 ? `Practise the basics with small examples and short exercises.` :
+        index===topics.length-1 ? `Apply the topic in a small project and review what you learned.` :
+        `Practise ${t[1].toLowerCase()} through role-related examples and small tasks.`;
+      return `
+      <div class="topic-plan-row">
+        <div class="topic-days">${escapeHTML(t[0])}</div>
+        <div class="topic-info">
+          <strong>${escapeHTML(t[1])}</strong>
+          <span>${escapeHTML(t[2])}</span>
+          <small>Practice: ${escapeHTML(practiceText)}</small>
+        </div>
+      </div>`;
+    }).join("");
+
+    html+=`<div class="guide-row guidance-topic-card" tabindex="0">
+      <div class="guide-main">
+        <h4>${i+1}. ${escapeHTML(x.skill)}</h4>
+        <p>${escapeHTML(description)}</p>
+        <p><span class="guide-label">Duration:</span> ${escapeHTML(x.plan.label)}</p>
+        <p><span class="guide-label">Start:</span> ${escapeHTML(formatGuidanceDate(startDate))}</p>
+        <p><span class="guide-label">Expected completion:</span> ${escapeHTML(formatGuidanceDate(completionDate))}</p>
+      </div>
+      <div class="topic-panel" aria-label="${escapeHTML(x.skill)} detailed learning plan">
+        <div class="topic-panel-head">
+          <strong>${escapeHTML(x.skill)} · ${escapeHTML(x.plan.label)} learning plan</strong>
+          <span>Move cursor over this card to view the schedule</span>
+        </div>
+        <div class="topic-plan">${topicRows}</div>
+      </div>
+    </div>`;
+
+    currentStart=completionDate;
+  });
+
+  html+=`</div>`;
+  box.innerHTML=html;
+}
+
+function roadmapSkillRank(skill, role){
+  const k=normalizeSkillKey(skill);
+  const r=normalizeSkillKey(role);
+
+  // Role-specific prerequisite order. The actual missing skills are still
+  // taken only from the verified role assessment; this list only decides order.
+  const roleOrder={
+    backenddeveloper:["python","java","sql","git","github","restapi","nodejs","springboot"],
+    softwaredeveloper:["python","java","javascript","sql","git","github","restapi","problemsolving"],
+    frontenddeveloper:["html","css","javascript","git","react","restapi"],
+    cloudengineer:["linux","networking","aws","iam","git","docker","terraform","kubernetes"],
+    clouddeveloper:["linux","python","aws","iam","git","docker","terraform","kubernetes","restapi"],
+    clouddevops:["linux","networking","aws","iam","git","docker","terraform","kubernetes","cicd"],
+    devopsengineer:["linux","networking","git","aws","docker","terraform","cicd","kubernetes"],
+    networkengineer:["networking","tcpip","linux","python","aws","problemsolving"],
+    cybersecurity:["networking","tcpip","linux","python","iam","owasp","activedirectory","siem"],
+    cybersecurityanalyst:["networking","tcpip","linux","python","iam","owasp","activedirectory","siem"],
+    dataanalyst:["excel","sql","python","pandas","statistics","dataanalysis","powerbi","tableau"],
+    datascientist:["python","sql","numpy","pandas","statistics","machinelearning","deeplearning","tensorflow","pytorch"],
+    aimlengineer:["python","numpy","pandas","statistics","machinelearning","deeplearning","tensorflow","pytorch","docker","git"],
+    databaseadministrator:["sql","postgresql","linux","git","python","problemsolving"],
+    businessanalyst:["excel","sql","dataanalysis","statistics","powerbi","tableau","communication","problemsolving"],
+    uiuxdesigner:["figma","uiux","communication","problemsolving"]
+  };
+
+  const list=roleOrder[r]||[];
+  const idx=list.indexOf(k);
+  if(idx>=0) return idx;
+
+  // General fallback: foundations first, then tools/frameworks, then platforms.
+  const groups={
+    foundation:["html","css","python","java","javascript","typescript","c","cpp","csharp","sql","excel","networking","tcpip","linux","statistics","communication","problemsolving"],
+    data:["numpy","pandas","dataanalysis"],
+    version:["git","github"],
+    api:["restapi","flask","fastapi","express","springboot","django"],
+    cloud:["aws","azure","gcp","iam","docker","terraform","kubernetes","firebase"],
+    ml:["machinelearning","deeplearning","tensorflow","pytorch"],
+    design:["figma","uiux"],
+    security:["owasp","activedirectory","siem"]
+  };
+  for(const [group,items] of Object.entries(groups)){
+    if(items.includes(k)) return 20+Object.keys(groups).indexOf(group)*10;
+  }
+  return 100;
+}
+
+function roadmapDescription(skill, role){
+  const d=explainSkill(skill);
+  if(d?.[0]) return d[0];
+  return `${skill} is a verified missing skill for the ${role} target role.`;
+}
+
+function renderDetailedRoadmap(roadmap,gaps,role,evidenceMap){
+  const actual=Array.isArray(gaps)
+    ? gaps.filter(skill=>skill && explainSkill(skill))
+    : [];
+
+  if(!actual.length){
+    $('roadmap').innerHTML='<div class="roadmap-empty"><i class="ri-route-line"></i><br>No roadmap can be generated until exact missing skills are returned.</div>';
+    return;
+  }
+
+  const ordered=[...actual]
+    .map((skill,index)=>({
+      skill,
+      originalIndex:index,
+      plan:skillPlan(skill),
+      rank:roadmapSkillRank(skill,role)
+    }))
+    .sort((a,b)=>a.rank-b.rank || a.originalIndex-b.originalIndex || a.skill.localeCompare(b.skill));
+
+  const total=ordered.length;
+  const targetMatch=$('coverage')?.textContent || "—";
+  const targetName=role || "Target Role";
+
+  // The visual road is fixed; the number of skill cards is dynamic.
+  const pathD=total<=4
+    ? "M 40 90 C 260 40, 520 80, 650 210 C 780 340, 650 470, 420 520 C 250 560, 250 610, 430 650"
+    : "M 40 70 C 250 25, 500 55, 690 185 C 850 295, 800 405, 610 445 C 430 485, 300 530, 400 600 C 485 660, 650 650, 730 690";
+
+  let items="";
+  ordered.forEach((x,i)=>{
+    const side=i%2===0?"left":"right";
+    const duration=x.plan.label;
+    const status=i===0 ? "Start here" : (i===total-1 ? "Final stage" : "Next");
+    const d=roadmapDescription(x.skill,role);
+    const ev=evidenceMap?.get(normalizeSkillKey(x.skill));
+    const evidence=ev?.listingIndices?.length
+      ? `${x.skill} verified in ${ev.listingIndices.length} live listing${ev.listingIndices.length===1?"":"s"}.`
+      : `Verified missing skill for ${role}.`;
+
+    items+=`
+      <article class="roadmap-item ${side}">
+        <div class="roadmap-pin" aria-label="Step ${i+1}">
+          <span>${i+1}</span>
+        </div>
+        <div class="roadmap-card">
+          <h4>${escapeHTML(x.skill)}</h4>
+          <p>${escapeHTML(d)}</p>
+          <span class="roadmap-status">${escapeHTML(status)}</span>
+          <span class="roadmap-duration">${escapeHTML(duration)} · ${escapeHTML(evidence)}</span>
+        </div>
+      </article>`;
+  });
+
+  const roadmapHeight=Math.max(590,(total*128)+24);
+
+  $('roadmap').innerHTML=`
+    <div class="roadmap-shell">
+      <div class="roadmap-hero">
+        <div>
+          <h3>SKILL GAP ROADMAP</h3>
+          <p>Step-by-step learning path based on your verified missing skills and target role.</p>
+        </div>
+        <div class="roadmap-target">
+          <div class="rt-icon"><i class="ri-crosshair-2-line"></i></div>
+          <div>
+            <small>Target Role</small>
+            <strong>${escapeHTML(targetName)}</strong>
+            <span>${escapeHTML(targetMatch)} Skill Match</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap-board" style="height:${roadmapHeight}px;min-height:${roadmapHeight}px" aria-label="Personalized skill gap roadmap">
+        <svg class="roadmap-road" viewBox="0 0 800 720" preserveAspectRatio="none" aria-hidden="true">
+          <path class="roadmap-road-shadow" d="${pathD}" transform="translate(0,0)"/>
+          <path class="roadmap-road-base" d="${pathD}" transform="translate(0,0)"/>
+          <path class="roadmap-road-dash" d="${pathD}" transform="translate(0,0)"/>
+        </svg>
+        <div class="roadmap-items">${items}</div>
+      </div>
+
+      <div class="roadmap-legend">
+        <span><i></i>${total} verified missing skill${total===1?"":"s"} · ordered by learning prerequisites</span>
+        <span>1 = first skill to work on</span>
+        <span>${escapeHTML(targetName)} · ${escapeHTML(targetMatch)} current match</span>
+      </div>
+    </div>`;
+}
+
+function renderGapComparison(skills,req,role){
+  const have=new Set(skills.map(s=>s.toLowerCase()));
+  const gaps=req.filter(x=>!have.has(x.toLowerCase()));
+  const matched=req.length-gaps.length;
+  $("matchedCount").textContent=matched;
+  $("gapCount").textContent=gaps.length;
+  $("coverage").textContent=req.length?Math.round(matched/req.length*100)+"%":"—";
+  $("gapStatus").textContent=`${gaps.length} exact gaps identified`;
+  const evidence=`The selected role requirements returned by the backend include this skill, while it was not found in your detected resume skills.`;
+  $("gaps").innerHTML=gaps.length?gaps.map(g=>renderGapCard(g,role,[],evidence)).join(""):`<div class="empty"><i class="ri-checkbox-circle-line"></i>No missing skills were identified from the available role requirements.</div>`;
+  renderDetailedRoadmap([],gaps,role);
+  renderPersonalGuidance(gaps,role);
+}
+function clearComparison(){
+ $("matchedCount").textContent="—";$("gapCount").textContent="—";$("coverage").textContent="—";
+ window.__skillGapHoverData={
+   ...(window.__skillGapHoverData||{}),
+   matched:[],gaps:[],coverage:"—",role:""
+ };
+ updateMetricHoverDetails();
+ $("gapStatus").textContent="No comparison yet";
+ $("gaps").innerHTML=`<div class="empty"><i class="ri-bar-chart-box-line"></i>Select a role and make sure resume analysis data is available.</div>`;
+ $("roadmap").innerHTML=`<div class="empty"><i class="ri-route-line"></i>Roadmap will appear after real skill gaps are identified.</div>`;
+ $("guidance").innerHTML=`<div class="empty"><i class="ri-user-star-line"></i>Personal guidance will appear after real skill-gap data is available.</div>`;
+}
+const detectedSkillsSection=$("detectedSkillsSection");
+if(detectedSkillsSection){
+  const openDetectedSkills=()=>{ location.href="detectedskill.html"; };
+  detectedSkillsSection.addEventListener("click",openDetectedSkills);
+  detectedSkillsSection.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetectedSkills();}
+  });
+}
+
+(async()=>{
+  renderProfile();
+  await syncAnalysisFromServer();
+  renderSkills();
+  await loadRoles();
+  runComparison();
+})();
+
+
+
+window.addEventListener("focus",()=>renderProfile());
+window.addEventListener("pageshow",()=>renderProfile());
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible") renderProfile();
+});
+
+</script>
+
+
+
+
+<style>
+.recommendation-link-wrap{
+  display:flex;
+  justify-content:center;
+  margin:24px 0 30px;
+}
+
+.recommendation-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:40px;
+  padding:0 16px;
+  background:var(--green);
+  color:#fff;
+  border:1px solid var(--green);
+  border-radius:4px;
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  box-shadow:0 3px 10px rgba(18,52,42,.10);
+}
+
+.recommendation-button:hover{
+  background:var(--green2);
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 5px 14px rgba(18,52,42,.14);
+}
+
+.recommendation-button i{
+  font-size:15px;
+}
+
+
+/* SkillGap CareerAI chat - enhanced chatbot visibility */
+.skill-chat-trigger{
+  margin-left:18px;width:auto;min-width:320px;max-width:440px;height:44px;
+  border:1.5px solid #cce2db;background:#f9fcfb;color:#42524d;
+  display:flex;align-items:center;gap:10px;padding:0 12px;cursor:pointer;
+  box-shadow:0 2px 10px rgba(7,92,76,.06);font-size:13px;text-align:left;border-radius:4px;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease,transform .18s ease;
+}
+.skill-chat-trigger:hover{border-color:var(--green2);background:#fff;box-shadow:0 4px 16px rgba(7,92,76,.12);transform:translateY(-1px)}
+.skill-chat-icon-wrap{width:28px;height:28px;border-radius:4px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:16px;flex:none}
+.skill-chat-info{display:flex;flex-direction:column;min-width:0;flex:1}
+.skill-chat-label{font-size:11.5px;font-weight:700;color:var(--green);line-height:1.2}
+.skill-chat-prompt{font-size:12px;color:#6c7d77;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skill-chat-badge{font-size:10px;font-weight:800;letter-spacing:.3px;padding:3px 7px;border-radius:3px;background:#e6f4ef;color:var(--green);border:1px solid #c2e4d8;white-space:nowrap;text-transform:uppercase;flex:none}
+.skill-chat-backdrop{position:fixed;inset:0;background:rgba(7,33,27,.18);z-index:80;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}
+.skill-chat-backdrop.show{opacity:1;visibility:visible;pointer-events:auto}
+.skill-chat-modal{position:fixed;z-index:90;left:50%;top:50%;width:min(760px,50vw);height:min(650px,70vh);min-width:420px;min-height:430px;transform:translate(-50%,-47%) scale(.98);background:#fff;border:1px solid var(--line);box-shadow:0 22px 70px rgba(18,52,42,.20);display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,transform .18s ease,visibility .18s ease}
+.skill-chat-modal.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.skill-chat-head{min-height:72px;padding:14px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.skill-chat-kicker{font-size:10.5px;letter-spacing:1.8px;color:var(--green2);font-weight:800;margin-bottom:5px}.skill-chat-head h2{font-size:18px;margin:0;color:var(--ink)}
+.skill-chat-close{width:34px;height:34px;border:1px solid var(--line);background:#fff;color:#52605c;display:grid;place-items:center;cursor:pointer}.skill-chat-close:hover{background:#f2f7f5;color:var(--green)}
+.skill-chat-head-actions{display:flex;align-items:center;gap:8px}
+.skill-chat-clear{height:34px;padding:0 11px;border:1px solid var(--line);background:#fff;color:#52605c;display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-size:12.5px;font-weight:600;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.skill-chat-clear:hover{background:#fdefef;color:#c53030;border-color:#f5c6c6}
+.skill-chat-clear i{font-size:14px}
+.skill-chat-messages{flex:1;overflow:auto;padding:18px;background:#f8faf9;display:flex;flex-direction:column;gap:12px}
+.skill-chat-welcome{align-self:flex-start;max-width:84%;padding:14px 16px;border:1px solid var(--line);background:#fff;line-height:1.55}.skill-chat-welcome strong{display:block;font-size:14px;color:var(--green);margin-bottom:5px}.skill-chat-welcome span{display:block;font-size:13px;color:var(--muted)}
+.skill-chat-message{display:flex;width:100%}.skill-chat-message.user{justify-content:flex-end}.skill-chat-message.bot{justify-content:flex-start}.skill-chat-bubble{max-width:84%;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#2c3d37;background:#fff;border:1px solid var(--line);overflow-wrap:anywhere}.skill-chat-message.user .skill-chat-bubble{background:var(--green);color:#fff;border-color:var(--green)}
+.skill-chat-links{margin-top:12px;padding-top:10px;border-top:1px solid #e5ece9;display:grid;gap:6px}.skill-chat-link-title{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--green2);font-weight:800;margin-top:2px}.skill-chat-links a{font-size:12.5px;color:#1264d9;text-decoration:none;font-weight:700}.skill-chat-links a:hover{text-decoration:underline}.skill-chat-links i{font-size:12px}.skill-chat-link-missing{font-size:11.5px;color:var(--muted)}
+.skill-chat-form{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:#fff}.skill-chat-form input{flex:1;height:42px;border:1px solid var(--line);outline:0;padding:0 12px;background:#fff;color:var(--ink);font-size:13.5px}.skill-chat-form input:focus{border-color:#b8d2c9;box-shadow:0 0 0 3px rgba(11,128,105,.07)}.skill-chat-form button{width:42px;height:42px;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer}.skill-chat-form button:hover{background:var(--green2)}.skill-chat-form button:disabled{opacity:.55;cursor:not-allowed}
+.skill-chat-dots{display:inline-flex;gap:4px;align-items:center}.skill-chat-dots i{width:5px;height:5px;border-radius:50%;background:var(--green2);animation:skillChatDot 1s infinite ease-in-out}.skill-chat-dots i:nth-child(2){animation-delay:.12s}.skill-chat-dots i:nth-child(3){animation-delay:.24s}@keyframes skillChatDot{0%,80%,100%{transform:scale(.65);opacity:.45}40%{transform:scale(1);opacity:1}}
+@media(max-width:900px){.skill-chat-trigger{min-width:240px;max-width:300px}.skill-chat-badge{display:none}.skill-chat-modal{width:70vw}}
+@media(max-width:580px){.skill-chat-trigger{min-width:42px;width:42px;height:42px;margin-left:4px;padding:0;justify-content:center}.skill-chat-info,.skill-chat-badge{display:none}.skill-chat-modal{width:calc(100vw - 24px);height:72vh;min-width:0;min-height:0}.skill-chat-bubble,.skill-chat-welcome{max-width:90%}}
+</style>
+
+<!-- SkillGap CareerAI Chat -->
+<div class="skill-chat-backdrop" id="skillChatBackdrop" aria-hidden="true"></div>
+<section class="skill-chat-modal" id="skillChatModal" role="dialog" aria-modal="true" aria-labelledby="skillChatTitle" aria-hidden="true">
+  <div class="skill-chat-head">
+    <div>
+      <div class="skill-chat-kicker">CAREERAI ASSISTANT</div>
+      <h2 id="skillChatTitle">Ask about your career</h2>
+    </div>
+    <div class="skill-chat-head-actions">
+      <button class="skill-chat-clear" id="skillChatClear" type="button" title="Clear chat conversation" aria-label="Clear chat"><i class="ri-delete-bin-line"></i><span>Clear</span></button>
+      <button class="skill-chat-close" id="skillChatClose" type="button" aria-label="Close chat"><i class="ri-close-line"></i></button>
+    </div>
+  </div>
+  <div class="skill-chat-messages" id="skillChatMessages">
+    <div class="skill-chat-welcome">
+      <strong>How can I help?</strong>
+      <span>Ask about your target role, skill gaps, learning path, projects, interviews, or career preparation.</span>
+    </div>
+  </div>
+  <form class="skill-chat-form" id="skillChatForm">
+    <input id="skillChatInput" type="text" autocomplete="off" placeholder="Ask CareerAI Assistant anything..." aria-label="Ask CareerAI Assistant anything" maxlength="2000">
+    <button type="submit" aria-label="Send question"><i class="ri-send-plane-2-line"></i></button>
+  </form>
+</section>
+
+<script>
+(function(){
+  const trigger=document.getElementById('skillChatTrigger');
+  const modal=document.getElementById('skillChatModal');
+  const backdrop=document.getElementById('skillChatBackdrop');
+  const closeBtn=document.getElementById('skillChatClose');
+  const clearBtn=document.getElementById('skillChatClear');
+  const form=document.getElementById('skillChatForm');
+  const input=document.getElementById('skillChatInput');
+  const messages=document.getElementById('skillChatMessages');
+  if(!trigger||!modal||!backdrop||!closeBtn||!form||!input||!messages)return;
+
+  /* Use the same server that serves the page. If the page is opened
+     directly from the filesystem, fall back to the Flask development server. */
+  const API_BASE='http://127.0.0.1:5000';
+  const STORAGE_KEY='careerAI_skillgap_chat_history';
+
+  let busy=false;
+  const chatHistory=[];
+
+  function esc(v){
+    return String(v??'').replace(/[&<>"']/g,c=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  function safeUrl(v){
+    if(!v || typeof v !== 'string') return '';
+    let trimmed = v.trim();
+    if(!trimmed || trimmed === '#' || trimmed.startsWith('javascript:')) return '';
+    if(!/^https?:\/\//i.test(trimmed)){
+      if(/^[\w-]+(\.[\w-]+)+[/#?]?/i.test(trimmed)){
+        trimmed = 'https://' + trimmed;
+      } else {
+        return '';
+      }
+    }
+    try{
+      const u = new URL(trimmed);
+      if(/^https?:$/i.test(u.protocol)){
+        const isCurrentPage = u.href.split('#')[0] === window.location.href.split('#')[0];
+        if(isCurrentPage) return '';
+        if(u.origin === window.location.origin) return '';
+        return u.href;
+      }
+      return '';
+    }catch{
+      return '';
+    }
+  }
+
+  function loadStoredMessages(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      const parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)) return [];
+      return parsed.filter(item => item && typeof item === 'object' && (item.role === 'user' || item.role === 'bot') && typeof item.text === 'string');
+    }catch(e){
+      return [];
+    }
+  }
+
+  function saveStoredMessage(role, text, extra){
+    try{
+      const list = loadStoredMessages();
+      list.push({
+        role: role === 'user' ? 'user' : 'bot',
+        text: String(text || '').slice(0, 4000),
+        extra: extra && typeof extra === 'object' ? {
+          reference_url: extra.reference_url || '',
+          reference_title: extra.reference_title || '',
+          course_url: extra.course_url || '',
+          course_title: extra.course_title || ''
+        } : null,
+        timestamp: Date.now()
+      });
+      const trimmed = list.slice(-50);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+    }catch(e){}
+  }
+
+  function resetChatToWelcome(){
+    messages.innerHTML = `
+      <div class="skill-chat-welcome" id="skillChatWelcome">
+        <strong>How can I help?</strong>
+        <span>Ask about your target role, skill gaps, learning path, projects, interviews, or career preparation.</span>
+      </div>
+    `;
+  }
+
+  function clearChat(){
+    if(busy) return;
+    const confirmed = window.confirm("Are you sure you want to clear your chat history?");
+    if(!confirmed) return;
+
+    try{
+      localStorage.removeItem(STORAGE_KEY);
+    }catch(e){}
+
+    chatHistory.length = 0;
+    resetChatToWelcome();
+    input.value = '';
+    input.focus();
+  }
+
+  function restoreSavedConversation(){
+    const stored = loadStoredMessages();
+    if(!stored.length) return;
+
+    for(const item of stored){
+      addMessage(item.role, item.text, item.extra, false);
+      chatHistory.push({
+        role: item.role === 'user' ? 'user' : 'assistant',
+        content: String(item.text || '').slice(0, 2000)
+      });
+    }
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function openChat(){
+    modal.classList.add('show');
+    backdrop.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    backdrop.setAttribute('aria-hidden','false');
+    setTimeout(()=>input.focus(),80);
+  }
+
+  function closeChat(){
+    if(busy)return;
+    modal.classList.remove('show');
+    backdrop.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+    backdrop.setAttribute('aria-hidden','true');
+  }
+
+  function addMessage(kind,text,extra,persist=true){
+    const row=document.createElement('div');
+    row.className='skill-chat-message '+kind;
+
+    let html='<div class="skill-chat-bubble">'+esc(text).replace(/\n/g,'<br>');
+
+    if(kind==='bot' && extra){
+      const ref=safeUrl(extra.reference_url);
+      const course=safeUrl(extra.course_url);
+      if(ref || course){
+        html+='<div class="skill-chat-links">';
+
+        if(ref){
+          html+='<div class="skill-chat-link-title">Reference</div>';
+          html+='<a href="'+esc(ref)+'" target="_blank" rel="noopener noreferrer">'
+            +esc(extra.reference_title||'Open reference')
+            +' <i class="ri-external-link-line"></i></a>';
+        }
+
+        if(course){
+          html+='<div class="skill-chat-link-title">Course / Learning</div>';
+          html+='<a href="'+esc(course)+'" target="_blank" rel="noopener noreferrer">'
+            +esc(extra.course_title||'Open course')
+            +' <i class="ri-external-link-line"></i></a>';
+        }
+
+        html+='</div>';
+      }
+    }
+
+    html+='</div>';
+    row.innerHTML=html;
+    messages.appendChild(row);
+    messages.scrollTop=messages.scrollHeight;
+
+    if(persist){
+      saveStoredMessage(kind, text, extra);
+    }
+
+    return row;
+  }
+
+
+  function loading(){
+    const row=document.createElement('div');
+    row.className='skill-chat-message bot';
+    row.id='skillChatLoading';
+    row.innerHTML='<div class="skill-chat-bubble"><span class="skill-chat-dots"><i></i><i></i><i></i></span></div>';
+    messages.appendChild(row);
+    messages.scrollTop=messages.scrollHeight;
+    return row;
+  }
+
+  function context(){
+    const roleSelect = document.getElementById('roleSelect');
+    let role = roleSelect?.value?.trim() || '';
+    if(!role && roleSelect && roleSelect.selectedIndex >= 0){
+      role = roleSelect.options[roleSelect.selectedIndex]?.value?.trim() || roleSelect.options[roleSelect.selectedIndex]?.text?.trim() || '';
+    }
+    const hover = window.__skillGapHoverData || {};
+    if(!role && hover.role){
+      role = String(hover.role).trim();
+    }
+    if(!role){
+      role = localStorage.getItem('careerAI_targetRole') || '';
+    }
+
+    const skillsContainer = document.getElementById('skills');
+    let detected = [];
+    if(skillsContainer){
+      detected = Array.from(skillsContainer.querySelectorAll('.tag'))
+        .map(x => x.textContent.trim())
+        .filter(Boolean);
+    }
+    if(!detected.length && Array.isArray(hover.detected) && hover.detected.length){
+      detected = hover.detected;
+    }
+    if(!detected.length){
+      detected = Array.from(document.querySelectorAll('#detectedSkillsSection .tag'))
+        .map(x => x.textContent.trim())
+        .filter(Boolean);
+    }
+
+    let matched = [];
+    if(Array.isArray(hover.matched) && hover.matched.length){
+      matched = hover.matched;
+    } else {
+      const matchedHover = document.getElementById('matchedHover');
+      if(matchedHover){
+        matched = Array.from(matchedHover.querySelectorAll('.metric-hover-skill'))
+          .map(x => x.textContent.trim())
+          .filter(Boolean);
+      }
+    }
+    if(!matched.length){
+      try{
+        const pb = JSON.parse(sessionStorage.getItem('careerAI_percentage_box') || '{}');
+        if(Array.isArray(pb.matchedSkills)) matched = pb.matchedSkills;
+      }catch(e){}
+    }
+
+    let gaps = Array.from(document.querySelectorAll('#gaps .gapname'))
+      .map(x => x.textContent.trim())
+      .filter(Boolean);
+    if(!gaps.length && Array.isArray(hover.gaps) && hover.gaps.length){
+      gaps = hover.gaps;
+    }
+    if(!gaps.length){
+      const gapsHover = document.getElementById('gapsHover');
+      if(gapsHover){
+        gaps = Array.from(gapsHover.querySelectorAll('.metric-hover-skill'))
+          .map(x => x.textContent.trim())
+          .filter(Boolean);
+      }
+    }
+
+    const coverageEl = document.getElementById('coverage');
+    let coverage = coverageEl?.textContent?.trim() || '';
+    if(!coverage || coverage === '-'){
+      coverage = hover.coverage || '—';
+    }
+
+    return {
+      target_role: role,
+      detected_skills: detected.slice(0, 40),
+      matched_skills: matched.slice(0, 30),
+      skill_gaps: gaps.slice(0, 30),
+      coverage: coverage
+    };
+  }
+
+  function sanitizeErrorMessage(msg){
+    if(!msg || typeof msg !== 'string') return 'Chat is unavailable right now. Please try again.';
+    return msg
+      .replace(/(?:sk-[a-zA-Z0-9_\-]{15,}|AIza[a-zA-Z0-9_\-]{25,}|Bearer\s+[a-zA-Z0-9_\-.]+)/gi, '[REDACTED]')
+      .replace(/(?:OPENAI_API_KEY|GEMINI_API_KEY|ADZUNA_APP_KEY|JOOBLE_API_KEY|EVALCV_API_KEY)\s*=\s*[^\s]+/gi, '[REDACTED]');
+  }
+
+  function getErrorMessage(data, status){
+    if(data && typeof data.error === 'string' && data.error.trim()) return sanitizeErrorMessage(data.error.trim());
+    if(data && typeof data.message === 'string' && data.message.trim()) return sanitizeErrorMessage(data.message.trim());
+    if(status === 400) return 'Invalid request. Please enter a valid question.';
+    if(status === 401) return 'The configured AI API key is invalid.';
+    if(status === 403) return 'Access to the AI service was denied.';
+    if(status === 404) return 'Chat endpoint was not found. Please restart the CareerAI Flask server.';
+    if(status === 429) return 'The AI service is temporarily rate-limited or quota is unavailable. Please try again later.';
+    if(status === 500) return 'CareerAI backend encountered an error. Please try again.';
+    if(status === 502) return 'CareerAI could not connect to the AI provider. Please try again.';
+    if(status === 503) return 'CareerAI chat is not configured. Please check the server configuration.';
+    if(status === 504) return 'CareerAI took too long to respond. Please try again.';
+    return 'Chat request failed. Please try again.';
+  }
+
+  trigger.addEventListener('click',openChat);
+  closeBtn.addEventListener('click',closeChat);
+  backdrop.addEventListener('click',closeChat);
+  if(clearBtn) clearBtn.addEventListener('click',clearChat);
+
+  messages.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    const rawHref = a.getAttribute('href') || a.href;
+    const valid = safeUrl(rawHref);
+    if (!valid) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
+    e.stopPropagation();
+  });
+
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && modal.classList.contains('show'))closeChat();
+  });
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(busy)return;
+
+    const question=input.value.trim();
+    if(!question)return;
+
+    addMessage('user',question);
+    input.value='';
+    busy=true;
+    input.disabled=true;
+    const sendButton=form.querySelector('button[type="submit"]');
+    if(sendButton)sendButton.disabled=true;
+    const load=loading();
+
+    try{
+      const chatContext=context();
+
+      const history=chatHistory.slice(-10).map(item=>({
+        role:item.role === 'assistant' ? 'assistant' : 'user',
+        content:String(item.content || '').slice(0, 2000)
+      }));
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 60000);
+
+      let res;
+      try {
+        res = await fetch(API_BASE+'/api/skillgap/chat',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          signal: controller.signal,
+          body:JSON.stringify({
+            message:question,
+            history:history,
+            context:{
+              targetRole:chatContext.target_role,
+              detectedSkills:chatContext.detected_skills,
+              matchedSkills:chatContext.matched_skills,
+              skillGaps:chatContext.skill_gaps,
+              matchCoverage:chatContext.coverage
+            }
+          })
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+
+      const contentType=res.headers.get('content-type')||'';
+      let data={};
+
+      if(contentType.includes('application/json')){
+        try {
+          data=await res.json();
+        } catch {
+          data={error:'Server returned an invalid JSON response.'};
+        }
+      }else{
+        const raw=await res.text();
+        data={error:raw||'Server returned an empty response.'};
+      }
+
+      load.remove();
+
+      if(!res.ok || data.success === false){
+        throw new Error(getErrorMessage(data,res.status));
+      }
+
+      const answer=String(data.answer||'').trim();
+      if(!answer){
+        throw new Error('CareerAI returned an empty answer. Please try again.');
+      }
+
+      addMessage('bot',answer,data);
+
+      chatHistory.push({role:'user',content:question});
+      chatHistory.push({role:'assistant',content:answer});
+
+    }catch(err){
+      if(load && load.parentNode) load.remove();
+      let message = 'Chat is unavailable right now.';
+      if(err && err.name === 'AbortError'){
+        message = 'CareerAI request timed out. Please try again in a moment.';
+      } else if(err instanceof TypeError && String(err.message).toLowerCase().includes('fetch')){
+        message = 'Could not connect to the CareerAI server. Please ensure the backend is running at ' + API_BASE + '.';
+      } else if(err instanceof Error && err.message){
+        message = err.message;
+      }
+      message = sanitizeErrorMessage(message);
+      addMessage('bot',message);
+    }finally{
+      busy=false;
+      input.disabled=false;
+      if(sendButton)sendButton.disabled=false;
+      input.focus();
+    }
+  });
+
+  restoreSavedConversation();
+})();
+
+// Guard against development live-server auto-reloading the page when SQLite (careerai.db) is updated
+(function(){
+  const NativeWS=window.WebSocket;
+  if(!NativeWS||NativeWS.__careerAIGuarded) return;
+  function GuardedWS(url,protocols){
+    const ws=protocols!==undefined?new NativeWS(url,protocols):new NativeWS(url);
+    if(typeof url==='string'&&/\/ws(\?|$)/.test(url)){
+      let handler=null;
+      Object.defineProperty(ws,'onmessage',{
+        configurable:true,enumerable:true,
+        get(){return handler;},
+        set(fn){
+          if(handler) ws.removeEventListener('message',handler);
+          handler=function(ev){
+            if(ev&&ev.data==='reload') return;
+            if(typeof fn==='function') return fn.call(this,ev);
+          };
+          ws.addEventListener('message',handler);
+        }
+      });
+    }
+    return ws;
+  }
+  GuardedWS.prototype=NativeWS.prototype;
+  Object.assign(GuardedWS,NativeWS);
+  GuardedWS.__careerAIGuarded=true;
+  window.WebSocket=GuardedWS;
+})();
+</script>
+
+</body>
+</html>

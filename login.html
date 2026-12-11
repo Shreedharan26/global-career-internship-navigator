@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{
+  --green:#004b3b;
+  --green2:#087f61;
+  --mint:#dff6ec;
+  --ink:#14211e;
+  --muted:#64736e;
+  --line:#e3ebe7
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:var(--font-primary);
+  color:var(--ink);
+  background:#f6faf8
+}
+
+a{
+  text-decoration:none;
+  color:inherit
+}
+
+.page{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.08fr .92fr
+}
+
+/* =========================
+   LEFT IMAGE SECTION
+========================= */
+
+.visual{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+  background:#dfeee8
+}
+
+/* Green overlay removed */
+.visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center
+}
+
+.visual-content{
+  position:absolute;
+  z-index:2;
+  left:8%;
+  right:10%;
+  bottom:9%;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.38)
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:48px
+}
+
+.mark{
+  width:42px;
+  height:42px;
+  border-radius:0;
+  background:#dff6ec;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:21px
+}
+
+.brand b{
+  font-size:24px
+}
+
+.brand small{
+  display:block;
+  font-size:11px;
+  letter-spacing:1px;
+  opacity:.9;
+  margin-top:4px
+}
+
+.visual h1{
+  font-size:56px;
+  line-height:1.03;
+  letter-spacing:-2.7px;
+  max-width:600px;
+  margin:0 0 20px
+}
+
+.visual p{
+  font-size:16px;
+  line-height:1.75;
+  max-width:570px;
+  color:#fff;
+  margin:0
+}
+
+.tag{
+  display:inline-flex;
+  margin-top:25px;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:0;
+  background:rgba(0,0,0,.12);
+  font-size:11px;
+  letter-spacing:1.4px;
+  font-weight:800
+}
+
+/* =========================
+   LOGIN PANEL
+========================= */
+
+.panel{
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:45px 8%
+}
+
+.form-wrap{
+  width:100%;
+  max-width:500px
+}
+
+.top-brand{
+  display:none
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2.3px;
+  color:#078a67;
+  font-weight:900;
+  margin:0 0 14px
+}
+
+.form-wrap h2{
+  font-size:43px;
+  line-height:1.08;
+  letter-spacing:-1.7px;
+  margin:0 0 13px
+}
+
+.intro{
+  font-size:14px;
+  line-height:1.7;
+  color:var(--muted);
+  margin:0 0 31px
+}
+
+.field{
+  margin-bottom:19px
+}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px
+}
+
+.input{
+  position:relative
+}
+
+.input input{
+  width:100%;
+  height:54px;
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:0 55px 0 15px;
+  outline:0;
+  background:#fff;
+  color:var(--ink);
+  font-size:14px;
+  transition:.18s
+}
+
+.input input::placeholder{
+  color:#87948f
+}
+
+.input input:focus{
+  border-color:#74bba7;
+  box-shadow:0 0 0 3px rgba(8,127,97,.08)
+}
+
+.toggle{
+  position:absolute;
+  right:0;
+  top:0;
+  height:54px;
+  min-width:68px;
+  border:0;
+  border-left:1px solid var(--line);
+  background:#fff;
+  color:#5f716b;
+  cursor:pointer;
+  font-size:12.5px;
+  font-weight:800
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:6px 0 23px
+}
+
+.remember{
+  font-size:13px;
+  color:#596a64;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.remember input{
+  accent-color:var(--green);
+  width:15px;
+  height:15px
+}
+
+.forgot{
+  font-size:13px;
+  color:var(--green2);
+  font-weight:800
+}
+
+/* Rectangle Sign In button */
+.submit{
+  width:100%;
+  height:55px;
+  border:0;
+  border-radius:0;
+  background:var(--green);
+  color:#fff;
+  font-weight:850;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 12px 25px rgba(0,75,59,.18)
+}
+
+.submit:hover{
+  background:#00382d
+}
+
+.message{
+  min-height:20px;
+  margin:12px 0 0;
+  font-size:12.5px;
+  text-align:center;
+  color:#b42318
+}
+
+.bottom{
+  text-align:center;
+  margin-top:27px;
+  padding-top:24px;
+  border-top:1px solid #edf1ef;
+  font-size:13px;
+  color:var(--muted)
+}
+
+.bottom a{
+  color:var(--green2);
+  font-weight:850
+}
+
+.legal{
+  font-size:11.5px;
+  line-height:1.6;
+  color:#7a8782;
+  text-align:center;
+  margin-top:25px
+}
+
+.home-link{
+  text-align:center;
+  margin-top:18px
+}
+
+.home-link a{
+  font-size:12.5px;
+  color:#004b3b;
+  font-weight:850
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:850px){
+
+  .page{
+    grid-template-columns:1fr
+  }
+
+  .visual{
+    display:none
+  }
+
+  .panel{
+    min-height:100vh;
+    padding:32px 7%
+  }
+
+  .top-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:48px
+  }
+
+  .top-brand .mark{
+    width:38px;
+    height:38px
+  }
+
+  .top-brand b{
+    font-size:22px
+  }
+
+  .top-brand small{
+    display:block;
+    font-size:11px;
+    color:#788680;
+    margin-top:3px
+  }
+}
+
+@media(max-width:560px){
+
+  .form-wrap h2{
+    font-size:35px
+  }
+
+  .visual h1{
+    font-size:43px
+  }
+
+  .row{
+    align-items:flex-start;
+    gap:15px
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<!-- =========================
+     LEFT SIDE
+========================= -->
+
+<section class="visual">
+
+<img
+src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=90"
+alt="Professional woman working in a modern workspace"
+>
+
+<div class="visual-content">
+
+<div class="brand">
+
+<span class="mark">✦</span>
+
+<span>
+<b>CareerAI</b>
+<small>YOUR CAREER. SMARTER.</small>
+</span>
+
+</div>
+
+<h1>
+Your career journey starts with the right direction.
+</h1>
+
+<p>
+Sign in to continue to your personalized career workspace,
+explore live opportunities, manage your profile, and use
+CareerAI's career tools.
+</p>
+
+<span class="tag">
+LIVE OPPORTUNITIES · AI-POWERED INSIGHTS
+</span>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     LOGIN SIDE
+========================= -->
+
+<section class="panel">
+
+<div class="form-wrap">
+
+<div class="top-brand">
+
+<span class="mark">✦</span>
+
+<span>
+<b>CareerAI</b>
+<small>YOUR CAREER. SMARTER.</small>
+</span>
+
+</div>
+
+<p class="eyebrow">
+WELCOME BACK
+</p>
+
+<h2>
+Sign in to CareerAI
+</h2>
+
+<p class="intro">
+Access your career workspace and continue where you left off.
+</p>
+
+
+<form id="loginForm">
+
+<div class="field">
+
+<label for="email">
+Email address
+</label>
+
+<div class="input">
+
+<input
+id="email"
+type="email"
+autocomplete="email"
+placeholder="you@example.com"
+required
+>
+
+</div>
+
+</div>
+
+
+<div class="field">
+
+<label for="password">
+Password
+</label>
+
+<div class="input">
+
+<input
+id="password"
+type="password"
+autocomplete="current-password"
+placeholder="Enter your password"
+required
+>
+
+<button
+class="toggle"
+type="button"
+onclick="togglePassword()"
+>
+Show
+</button>
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+<label class="remember">
+
+<input
+id="remember"
+type="checkbox"
+>
+
+Remember my email
+
+</label>
+
+<a
+class="forgot"
+href="#"
+onclick="return false;"
+>
+Forgot password?
+</a>
+
+</div>
+
+
+<button
+class="submit"
+type="submit"
+>
+Sign In
+</button>
+
+<div
+class="message"
+id="message"
+></div>
+
+</form>
+
+
+<div class="bottom">
+
+Don't have an account?
+
+<a href="register.html">
+Create your CareerAI profile →
+</a>
+
+</div>
+
+
+<div class="legal">
+
+By signing in, you agree to use CareerAI responsibly
+and keep your account information secure.
+
+</div>
+
+
+<div class="home-link">
+
+<a href="index.html">
+← Back to Home
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+const API_BASE =
+(location.port === '5000' || location.protocol === 'file:')
+? ''
+: 'http://127.0.0.1:5000';
+
+
+async function readApiResponse(response){
+
+const text =
+await response.text();
+
+let data = null;
+
+if(text.trim()){
+
+try{
+
+data = JSON.parse(text);
+
+}catch(e){
+
+throw new Error(
+`Server returned an invalid response (${response.status}). Make sure CareerAI backend is running on port 5000.`
+);
+
+}
+
+}
+
+if(!response.ok){
+
+throw new Error(
+data?.message ||
+`Request failed (${response.status}).`
+);
+
+}
+
+return data || {};
+
+}
+
+
+function togglePassword(){
+
+const p =
+document.getElementById('password');
+
+const b =
+document.querySelector('.toggle');
+
+p.type =
+p.type === 'password'
+? 'text'
+: 'password';
+
+b.textContent =
+p.type === 'password'
+? 'Show'
+: 'Hide';
+
+}
+
+
+const params =
+new URLSearchParams(window.location.search);
+
+
+const registeredEmail =
+localStorage.getItem('careerAIRegisteredEmail');
+
+
+const saved =
+localStorage.getItem('careerAIRememberEmail');
+
+
+if(registeredEmail){
+
+document.getElementById('email').value =
+registeredEmail;
+
+localStorage.removeItem(
+'careerAIRegisteredEmail'
+);
+
+}else if(saved){
+
+document.getElementById('email').value =
+saved;
+
+}
+
+
+if(params.get('registered') === '1'){
+
+const intro =
+document.querySelector('.intro');
+
+intro.textContent =
+'Account created successfully. Sign in with your new email and password to continue.';
+
+intro.style.color =
+'#087f61';
+
+}
+
+
+document
+.getElementById('loginForm')
+.addEventListener('submit',async e=>{
+
+e.preventDefault();
+
+const msg =
+document.getElementById('message');
+
+msg.textContent =
+'Signing in…';
+
+
+const email =
+document.getElementById('email')
+.value
+.trim();
+
+
+const password =
+document.getElementById('password')
+.value;
+
+
+try{
+
+const r =
+await fetch(
+API_BASE + '/api/login',
+{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+email,
+password
+})
+}
+);
+
+
+const d =
+await readApiResponse(r);
+
+
+if(!r.ok || d.success === false){
+
+throw new Error(
+d.message ||
+'Unable to sign in.'
+);
+
+}
+
+
+const u =
+d.user || d;
+
+[
+  'careerAI_resume_analysis',
+  'careerAI_latest_resume_analysis',
+  'careerAI_recentRecommendationCounts',
+  'careerAI_target_role',
+  'careerAI_targetRole',
+  'targetRole',
+  'careerAI_skillgap_role_options',
+  'careerAI_resume_analysis_guest',
+  'careerAI_uploaded_resume_guest',
+  'careerAI_skillgap_analysis_guest',
+  'careerAI_recommendation_state_guest'
+].forEach(k => localStorage.removeItem(k));
+try { sessionStorage.clear(); } catch(e) {}
+
+localStorage.setItem(
+'careerAI_currentUser',
+JSON.stringify(u)
+);
+
+localStorage.setItem(
+'careerAIUser',
+JSON.stringify(u)
+);
+
+localStorage.setItem(
+'user',
+JSON.stringify(u)
+);
+
+
+if(u.id != null){
+
+localStorage.setItem(
+'careerAIUserId',
+String(u.id)
+);
+
+localStorage.setItem(
+'userId',
+String(u.id)
+);
+
+}
+
+
+if(
+document.getElementById('remember').checked
+){
+
+localStorage.setItem(
+'careerAIRememberEmail',
+email
+);
+
+}else{
+
+localStorage.removeItem(
+'careerAIRememberEmail'
+);
+
+}
+
+
+window.location.href =
+'dashboard.html';
+
+
+}catch(err){
+
+msg.textContent =
+err.message ||
+'Sign in failed.';
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Create Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{
+  --green:#004b3b;
+  --green2:#087f61;
+  --mint:#dff6ec;
+  --ink:#14211e;
+  --muted:#64736e;
+  --line:#e3ebe7
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:var(--font-primary);
+  color:var(--ink);
+  background:#f6faf8
+}
+a{text-decoration:none;color:inherit}
+
+.page{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.02fr .98fr
+}
+
+/* LEFT IMAGE - GREEN OVERLAY REMOVED */
+.visual{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+  background:#dfeee8
+}
+.visual img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center
+}
+.visual-content{
+  position:absolute;
+  z-index:2;
+  left:8%;
+  right:10%;
+  bottom:9%;
+  color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.35)
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:45px
+}
+.mark{
+  width:42px;
+  height:42px;
+  border-radius:0;
+  background:#dff6ec;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:21px
+}
+.brand b{font-size:24px}
+.brand small{
+  display:block;
+  font-size:11px;
+  letter-spacing:1px;
+  opacity:.9;
+  margin-top:4px
+}
+.visual h1{
+  font-size:52px;
+  line-height:1.04;
+  letter-spacing:-2.5px;
+  max-width:590px;
+  margin:0 0 20px
+}
+.visual p{
+  font-size:16px;
+  line-height:1.75;
+  max-width:570px;
+  color:#fff;
+  margin:0
+}
+.tag{
+  display:inline-flex;
+  margin-top:24px;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:0;
+  background:rgba(0,0,0,.12);
+  font-size:11px;
+  letter-spacing:1.4px;
+  font-weight:800
+}
+
+/* RIGHT REGISTER PANEL */
+.panel{
+  background:#fff;
+  display:flex;
+  justify-content:center;
+  padding:42px 7%;
+  overflow:auto
+}
+.form-wrap{
+  width:100%;
+  max-width:560px;
+  align-self:center
+}
+.top-brand{display:none}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:2.3px;
+  color:#078a67;
+  font-weight:900;
+  margin:0 0 14px
+}
+.form-wrap h2{
+  font-size:42px;
+  line-height:1.08;
+  letter-spacing:-1.7px;
+  margin:0 0 12px
+}
+.intro{
+  font-size:14px;
+  line-height:1.7;
+  color:var(--muted);
+  margin:0 0 28px
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px
+}
+.field{margin-bottom:17px}
+.field.full{grid-column:1/-1}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:800;
+  margin-bottom:8px
+}
+.input{position:relative}
+.input input,
+.input select{
+  width:100%;
+  height:52px;
+  border:1px solid var(--line);
+  border-radius:0;
+  padding:0 14px;
+  outline:0;
+  background:#fff;
+  color:var(--ink);
+  font-size:13.5px
+}
+.input input::placeholder{color:#8a9792}
+.input input:focus,
+.input select:focus{
+  border-color:#74bba7;
+  box-shadow:0 0 0 3px rgba(8,127,97,.08)
+}
+.password input{padding-right:55px}
+.toggle{
+  position:absolute;
+  right:11px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:none;
+  color:#6f7e79;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:800
+}
+.terms{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:12.5px;
+  line-height:1.55;
+  color:#687771;
+  margin:3px 0 19px
+}
+.terms input{
+  margin-top:3px;
+  accent-color:var(--green);
+  width:15px;
+  height:15px
+}
+.terms a{color:var(--green2);font-weight:800}
+.submit{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:0;
+  background:var(--green);
+  color:#fff;
+  font-weight:850;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 12px 25px rgba(0,75,59,.18)
+}
+.submit:hover{background:#00382d}
+.message{
+  min-height:20px;
+  margin:11px 0 0;
+  font-size:12.5px;
+  text-align:center;
+  color:#b42318
+}
+.bottom{
+  text-align:center;
+  margin-top:23px;
+  padding-top:21px;
+  border-top:1px solid #edf1ef;
+  font-size:13px;
+  color:var(--muted)
+}
+.bottom a{color:var(--green2);font-weight:850}
+.legal{
+  font-size:11.5px;
+  line-height:1.6;
+  color:#7a8782;
+  text-align:center;
+  margin-top:18px
+}
+
+.home-link{
+  text-align:center;
+  margin-top:17px
+}
+.home-link a{
+  font-size:12.5px;
+  color:#004b3b;
+  font-weight:850
+}
+
+@media(max-width:850px){
+  .page{grid-template-columns:1fr}
+  .visual{display:none}
+  .panel{
+    min-height:100vh;
+    padding:30px 7%
+  }
+  .top-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:35px
+  }
+  .top-brand .mark{
+    width:38px;
+    height:38px
+  }
+  .top-brand b{font-size:22px}
+  .top-brand small{
+    display:block;
+    font-size:11px;
+    color:#788680;
+    margin-top:3px
+  }
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .form-wrap h2{font-size:34px}
+  .visual h1{font-size:42px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<section class="visual">
+  <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1800&q=90" alt="Professional team collaborating">
+  <div class="visual-content">
+    <div class="brand">
+      <span class="mark">✦</span>
+      <span>
+        <b>CareerAI</b>
+        <small>YOUR CAREER. SMARTER.</small>
+      </span>
+    </div>
+
+    <h1>Build a profile that moves your career forward.</h1>
+
+    <p>
+      Create your CareerAI account to organize your education, skills,
+      projects, career interests, and opportunities in one professional workspace.
+    </p>
+
+    <span class="tag">PROFILE · OPPORTUNITIES · CAREER TOOLS</span>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="form-wrap">
+
+    <div class="top-brand">
+      <span class="mark">✦</span>
+      <span>
+        <b>CareerAI</b>
+        <small>YOUR CAREER. SMARTER.</small>
+      </span>
+    </div>
+
+    <p class="eyebrow">GET STARTED</p>
+
+    <h2>Create your CareerAI account</h2>
+
+    <p class="intro">
+      Set up your profile once and keep your career information connected
+      as you explore opportunities.
+    </p>
+
+    <form id="registerForm">
+
+      <div class="grid">
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <div class="input">
+            <input id="name" autocomplete="name" placeholder="Your full name" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <div class="input">
+            <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="education">Education</label>
+          <div class="input">
+            <input id="education" placeholder="Degree / college" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="careerInterest">Career interest</label>
+          <div class="input">
+            <input id="careerInterest" placeholder="e.g. Cloud Engineer" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input password">
+            <input id="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
+            <button class="toggle" type="button" onclick="togglePass('password',this)">Show</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="input password">
+            <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter password" required>
+            <button class="toggle" type="button" onclick="togglePass('confirmPassword',this)">Show</button>
+          </div>
+        </div>
+
+      </div>
+
+      <label class="terms">
+        <input id="terms" type="checkbox" required>
+        <span>
+          I agree to the CareerAI terms and understand that opportunity information
+          should be verified on the original source listing.
+        </span>
+      </label>
+
+      <button class="submit" type="submit">Create Account</button>
+
+      <div class="message" id="message"></div>
+    </form>
+
+    <div class="bottom">
+      Already have an account?
+      <a href="login.html">Sign in to CareerAI →</a>
+    </div>
+
+    <div class="legal">
+      Your profile information is used to personalize the CareerAI experience.
+      Keep your account credentials private.
+    </div>
+
+    <div class="home-link">
+      <a href="index.html">← Back to Home</a>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<script>
+const API_BASE =
+  (location.port === '5000' || location.protocol === 'file:')
+    ? ''
+    : 'http://127.0.0.1:5000';
+
+async function readApiResponse(response){
+  const text = await response.text();
+  let data = null;
+
+  if(text.trim()){
+    try{
+      data = JSON.parse(text);
+    }catch(e){
+      throw new Error(
+        `Server returned an invalid response (${response.status}). Make sure CareerAI backend is running on port 5000.`
+      );
+    }
+  }
+
+  if(!response.ok){
+    throw new Error(data?.message || `Request failed (${response.status}).`);
+  }
+
+  return data || {};
+}
+
+function togglePass(id,b){
+  const p = document.getElementById(id);
+  p.type = p.type === 'password' ? 'text' : 'password';
+  b.textContent = p.type === 'password' ? 'Show' : 'Hide';
+}
+
+document.getElementById('registerForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  const msg = document.getElementById('message');
+  msg.textContent = 'Creating your account…';
+
+  const password =
+    document.getElementById('password').value;
+
+  const confirm =
+    document.getElementById('confirmPassword').value;
+
+  if(password !== confirm){
+    msg.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  if(!document.getElementById('terms').checked){
+    msg.textContent = 'Please agree to continue.';
+    return;
+  }
+
+  const payload = {
+    name:document.getElementById('name').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    password,
+    education:document.getElementById('education').value.trim(),
+    careerInterest:document.getElementById('careerInterest').value.trim(),
+    skills:''
+  };
+
+  try{
+    const r = await fetch(API_BASE+'/api/register',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+
+    const d = await readApiResponse(r);
+
+    if(!r.ok || d.success===false){
+      throw new Error(d.message || 'Registration failed.');
+    }
+
+    const u = d.user || d;
+
+    [
+      'careerAI_currentUser',
+      'careerAIUser',
+      'user',
+      'careerAIUserId',
+      'userId',
+      'careerAI_resume_analysis',
+      'careerAI_latest_resume_analysis',
+      'careerAI_recentRecommendationCounts',
+      'careerAI_target_role',
+      'careerAI_targetRole',
+      'targetRole',
+      'careerAI_skillgap_role_options',
+      'careerAI_resume_analysis_guest',
+      'careerAI_uploaded_resume_guest',
+      'careerAI_skillgap_analysis_guest',
+      'careerAI_recommendation_state_guest'
+    ].forEach(k => localStorage.removeItem(k));
+    if(u && u.id != null){
+      [
+        `careerAI_profile_draft_${u.id}`,
+        `careerAI_resume_analysis_${u.id}`,
+        `careerAI_uploaded_resume_${u.id}`,
+        `careerAI_skillgap_analysis_${u.id}`,
+        `careerAI_skillgap_role_options_${u.id}`,
+        `careerAI_target_role_${u.id}`,
+        `careerAI_recommendation_state_${u.id}`
+      ].forEach(k => localStorage.removeItem(k));
+    }
+    try { sessionStorage.clear(); } catch(e) {}
+
+    localStorage.setItem(
+      'careerAIRegisteredEmail',
+      document.getElementById('email').value.trim()
+    );
+
+    window.location.href='login.html?registered=1';
+
+  }catch(err){
+    msg.textContent =
+      err.message || 'Registration failed.';
+  }
+});
+</script>
+
+</body>
+</html>

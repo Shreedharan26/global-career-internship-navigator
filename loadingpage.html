@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Skill Gap Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{--green:#075c4c;--green2:#0b8069;--ink:#17211f;--muted:#66736f;--line:#dfe7e4;--bg:#f6f8f7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-primary);color:var(--ink);background:var(--bg)}body{display:grid;place-items:center;min-height:100vh;padding:20px}.card{width:min(640px,100%);background:#fff;border:1px solid var(--line);box-shadow:0 28px 80px rgba(18,52,42,.14);padding:24px}.resume-scene{position:relative;height:285px;overflow:hidden;border:1px solid #dfe7e4;background:#edf2ef;display:flex;align-items:center;justify-content:center}.resume-paper{position:relative;width:230px;height:275px;background:#fff;border:1px solid #d5ded9;box-shadow:0 12px 28px rgba(20,45,38,.18);padding:22px 20px;transform:rotate(-1.5deg)}.resume-paper .photo{width:42px;height:42px;border-radius:50%;background:#dfe7e4;position:absolute;right:20px;top:20px}.line{height:5px;background:#dce5e1;margin-bottom:9px;border-radius:3px}.line.dark{width:62%;height:9px;background:#075c4c;margin-bottom:6px}.line.short{width:43%}.line.mid{width:78%}.line.long{width:91%}.section{margin-top:17px}.section-title{width:38%;height:6px;background:#0b8069;margin-bottom:8px}.scan{position:absolute;left:0;right:0;top:-3px;height:3px;background:#fff;box-shadow:0 0 18px rgba(255,255,255,.95);animation:scan 2.2s ease-in-out infinite;z-index:4}.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,45,35,.20),rgba(18,107,79,.03),rgba(7,45,35,.20))}.label{position:absolute;left:14px;bottom:14px;z-index:5;background:rgba(255,255,255,.96);padding:8px 12px;font-size:11.5px;font-weight:800;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(7,92,76,.12);animation:pulse 1.2s infinite}.percent{position:absolute;right:15px;bottom:9px;color:#fff;font-size:28px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.45);z-index:5}.brand{margin-top:15px;font-size:11px;letter-spacing:.14em;font-weight:800}.brand span{color:var(--green)}h1{font-size:24px;margin:7px 0 6px;letter-spacing:-.4px}p{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}.progress{height:6px;margin:15px 0 12px;border-radius:5px;background:#edf3f0;overflow:hidden}.progress span{display:block;width:0;height:100%;background:var(--green);transition:width .18s linear}.steps{display:grid;gap:6px}.step{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 11px;background:#f7faf8;border:1px solid #edf1ef;font-size:12.5px;color:#5c6b64}.step.active{background:#edf7f3;border-color:#d8ebe4;color:#24483d;font-weight:600}.step.done{background:#f4faf7;color:#4d665d}.step.error{background:#fff6f6;border-color:#efd3d3;color:#9a4d4d}.step-dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#e8efec;color:#6d7d76;font-size:11px;font-weight:800}.active .step-dot{background:var(--green);color:#fff}.done .step-dot{background:#dceee7;color:#17634f}.error .step-dot{background:#ead1d1;color:#9a4d4d}.status{font-size:11px;font-weight:700;color:#6d7d76}.note{margin-top:12px;padding-top:10px;border-top:1px solid #edf1ef;color:#66736f;font-size:11.5px;line-height:1.5}@keyframes scan{0%{transform:translateY(0)}50%{transform:translateY(285px)}100%{transform:translateY(0)}}@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(7,92,76,0)}}@media(max-width:600px){.card{padding:16px}.resume-scene{height:230px}.resume-paper{transform:scale(.82) rotate(-1.5deg)}h1{font-size:20px}}
+</style></head>
+<body><main class="card"><div class="resume-scene"><div class="resume-paper"><div class="photo"></div><div class="line dark"></div><div class="line short"></div><div class="section"><div class="section-title"></div><div class="line long"></div><div class="line mid"></div><div class="line long"></div></div><div class="section"><div class="section-title"></div><div class="line mid"></div><div class="line long"></div><div class="line short"></div></div><div class="section"><div class="section-title"></div><div class="line long"></div><div class="line mid"></div></div></div><div class="shade"></div><div class="scan"></div><div class="label"><i class="dot"></i><span id="scanText">Searching target role</span></div><div class="percent" id="percent">0%</div></div><div class="brand">CAREER<span>AI</span> · SKILL GAP INTELLIGENCE</div><h1 id="title">Checking your target role</h1><p id="sub">We're checking live job listings for your selected target role and preparing the skill-gap comparison.</p><div class="progress"><span id="bar"></span></div><div class="steps"><div class="step done"><div class="step-dot">✓</div><span>Target role selected</span><span class="status">Done</span></div><div class="step active" id="s2"><div class="step-dot">2</div><span>Checking target role requirements</span><span class="status">Working</span></div><div class="step" id="s3"><div class="step-dot">3</div><span>Preparing skill-gap findings</span><span class="status">Waiting</span></div><div class="step" id="s4"><div class="step-dot">4</div><span>Matching live role skills</span><span class="status">Waiting</span></div></div><div class="note" id="note">Live role data is checked from the CareerAI backend. This screen continues automatically when the comparison is ready.</div></main>
+<script>
+(function preventLiveServerDatabaseReload(){
+  if(!('WebSocket' in window)) return;
+  const NativeWS=window.WebSocket;
+  const origOnMessageDesc=Object.getOwnPropertyDescriptor(NativeWS.prototype,'onmessage');
+  function GuardedWS(url,protocols){
+    const ws=protocols!==undefined ? new NativeWS(url,protocols) : new NativeWS(url);
+    if(typeof url==='string' && url.includes('/ws')){
+      ws.addEventListener('message',function(ev){
+        if(ev && ev.data==='reload'){
+          ev.stopImmediatePropagation();
+        }
+      },true);
+      if(origOnMessageDesc && origOnMessageDesc.set){
+        Object.defineProperty(ws,'onmessage',{
+          configurable:true,
+          enumerable:true,
+          get(){return origOnMessageDesc.get.call(this);},
+          set(fn){
+            if(typeof fn!=='function') return origOnMessageDesc.set.call(this,fn);
+            return origOnMessageDesc.set.call(this,function(ev){
+              if(ev && ev.data==='reload') return;
+              return fn.call(this,ev);
+            });
+          }
+        });
+      }
+    }
+    return ws;
+  }
+  GuardedWS.prototype=NativeWS.prototype;
+  Object.assign(GuardedWS,NativeWS);
+  window.WebSocket=GuardedWS;
+})();
+const API_BASE='http://127.0.0.1:5000';
+const ROLE_KEY='careerAI_target_role';
+const $=id=>document.getElementById(id);
+const safeJSON=(key)=>{try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}};
+let progress=8;
+
+function draw(n){
+  progress=Math.max(0,Math.min(100,n));
+  $('bar').style.width=progress+'%';
+  $('percent').textContent=Math.round(progress)+'%';
+}
+
+function setStep(id,state,text){
+  const e=$(id);
+  if(!e) return;
+  e.className='step '+state;
+  const s=e.querySelector('.status');
+  if(s) s.textContent=text;
+  if(state==='done'){
+    const dot=e.querySelector('.step-dot');
+    if(dot) dot.textContent='✓';
+  }
+}
+
+function getRole(){
+  const p=new URLSearchParams(location.search);
+  return (p.get('role')||localStorage.getItem(ROLE_KEY)||'').trim();
+}
+
+// Keep the loading-page design exactly the same, but repair compact role IDs
+// such as "frontdeveloper" before the live Skill Gap page receives them.
+function canonicalRole(value){
+  const raw=String(value||'').trim();
+  if(!raw) return '';
+  const key=raw.toLowerCase().replace(/[^a-z0-9+#.]+/g,'');
+  const aliases={
+    frontdeveloper:'Frontend Developer', frontenddeveloper:'Frontend Developer',
+    backdeveloper:'Backend Developer', backenddeveloper:'Backend Developer',
+    fulldeveloper:'Full Stack Developer', fullstackdeveloper:'Full Stack Developer',
+    webdeveloper:'Web Developer', mobiledeveloper:'Mobile Developer',
+    softwaredeveloper:'Software Developer', softwareengineer:'Software Engineer',
+    dataanalyst:'Data Analyst', datascientist:'Data Scientist',
+    dataengineer:'Data Engineer', machinelearningengineer:'Machine Learning Engineer',
+    aiengineer:'AI Engineer', cloudengineer:'Cloud Engineer', devopsengineer:'DevOps Engineer', clouddevops:'Cloud DevOps', cloudanddevops:'Cloud DevOps', clouddevopsengineer:'Cloud DevOps Engineer',
+    cybersecurityanalyst:'Cybersecurity Analyst', cybersecurityengineer:'Cybersecurity Engineer',
+    networkengineer:'Network Engineer', securityanalyst:'Security Analyst',
+    uiuxdesigner:'UI/UX Designer', uxdesigner:'UX Designer', uidisigner:'UI Designer',
+    productdesigner:'Product Designer', businessanalyst:'Business Analyst',
+    financialanalyst:'Financial Analyst', hrmanager:'HR Manager', recruiter:'Recruiter',
+    talentacquisition:'Talent Acquisition', projectmanager:'Project Manager',
+    marketingmanager:'Marketing Manager', digitalmarketer:'Digital Marketer',
+    salesexecutive:'Sales Executive', accountant:'Accountant'
+  };
+  return aliases[key] || raw;
+}
+
+async function resolveRole(value){
+  const raw=String(value||'').trim();
+  if(!raw) return '';
+  return canonicalRole(raw);
+}
+
+function storedUser(){
+  const keys=['careerAI_currentUser','careerAI_user','careerAIUser','currentUser','loggedInUser','studentUser','student','user'];
+  for(const k of keys){
+    try{
+      const v=JSON.parse(localStorage.getItem(k)||'null');
+      if(v) return v;
+    }catch(e){}
+  }
+  return null;
+}
+
+function userId(){
+  const u=storedUser();
+  return u?.id||u?.user_id||u?.userId||localStorage.getItem('careerAIUserId')||localStorage.getItem('userId')||'';
+}
+
+function resumeAnalysisKey(){
+  return 'careerAI_resume_analysis_'+(userId()||'guest');
+}
+
+async function getMainCareerRole(){
+  const cached=storedUser();
+  const id=userId();
+  if(id){
+    try{
+      const r=await fetch(`http://127.0.0.1:5000/api/profile/${encodeURIComponent(id)}`,{cache:'no-store'});
+      if(r.ok){
+        const d=await r.json();
+        const u=d?.user;
+        if(u){
+          localStorage.setItem('careerAI_currentUser',JSON.stringify(u));
+          return String(u.career_interest||u.careerInterest||u.careerInterestName||'').trim();
+        }
+      }
+    }catch(e){}
+  }
+  return String(cached?.career_interest||cached?.careerInterest||cached?.careerInterestName||'').trim();
+}
+
+async function preloadLiveData(role){
+  const analysis=safeJSON(resumeAnalysisKey())||{};
+  const user=storedUser();
+  const id=userId();
+  if(!id) return false;
+
+  const skills=Array.isArray(analysis?.detectedSkills)?analysis.detectedSkills:
+               (Array.isArray(analysis?.skills)?analysis.skills:
+               (Array.isArray(analysis?.extractedSkills)?analysis.extractedSkills:[]));
+  try{
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),20000);
+    try{
+      const r=await fetch(`http://127.0.0.1:5000/api/skill-gap-live/${encodeURIComponent(id)}`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({role,detectedSkills:skills,location:user?.location||''}),
+        signal:controller.signal,
+        cache:'no-store'
+      });
+      const data=await r.json().catch(()=>({}));
+      if(r.ok && data?.success){
+        sessionStorage.setItem('careerAI_skillgap_preloaded',JSON.stringify({role,data,createdAt:Date.now()}));
+        return true;
+      }
+    }finally{clearTimeout(timer)}
+  }catch(e){}
+  return false;
+}
+
+async function runSkillGap(){
+  const params=new URLSearchParams(location.search);
+  const initial=params.get('initial')==='1';
+  let rawRole=getRole();
+
+  if(initial){
+    const mainRole=await getMainCareerRole();
+    if(mainRole) rawRole=mainRole;
+  }
+
+  const role=await resolveRole(rawRole);
+
+  if(!role){
+    $('title').textContent='Target role not found';
+    $('sub').textContent='Please return to Skill Gap Analysis and select a target role.';
+    $('scanText').textContent='Waiting';
+    setStep('s2','error','Failed');
+    draw(100);
+    return;
+  }
+
+  const roleKey=role.toLowerCase().replace(/[^a-z0-9]+/g,'');
+  const lastLoadedRole=sessionStorage.getItem('careerAI_skillgap_last_loaded_role');
+  const shouldLoad=!lastLoadedRole || lastLoadedRole!==roleKey;
+
+  if(!shouldLoad){
+    location.replace(`./skillgap.html?role=${encodeURIComponent(role)}&loaded=1`);
+    return;
+  }
+
+  localStorage.setItem(ROLE_KEY,role);
+  sessionStorage.removeItem('careerAI_skillgap_preloaded');
+
+  $('scanText').textContent='Checking live requirements';
+  $('title').textContent=`Checking ${role} requirements`;
+  $('sub').textContent='Checking live role requirements and preparing your skill-gap findings.';
+  draw(10);
+
+  const preloadPromise=preloadLiveData(role);
+
+  setTimeout(()=>{
+    setStep('s2','active','Working');
+    $('scanText').textContent='Checking current live role requirements…';
+    $('sub').textContent='Comparing current role requirements with your detected resume skills.';
+    draw(30);
+  },900);
+
+  setTimeout(()=>{
+    setStep('s2','done','Done');
+    setStep('s3','active','Working');
+    $('scanText').textContent='Preparing skill-gap findings';
+    draw(52);
+  },2100);
+
+  setTimeout(()=>{
+    setStep('s3','done','Done');
+    setStep('s4','active','Working');
+    $('scanText').textContent='Matching live role skills';
+    draw(76);
+  },3400);
+
+  const minimumLoading=new Promise(resolve=>setTimeout(resolve,8500));
+  Promise.all([minimumLoading,preloadPromise]).then(([_,ready])=>{
+    setStep('s4','done',ready?'Ready':'Unavailable');
+    draw(100);
+    $('scanText').textContent=ready?'Analysis ready':'Live analysis unavailable';
+    $('title').textContent=ready?'Skill gap analysis ready':'Skill gap analysis';
+    $('sub').textContent=ready
+      ? 'Your live role comparison is ready.'
+      : 'Live role data could not be prepared.';
+
+    sessionStorage.setItem('careerAI_skillgap_last_loaded_role',roleKey);
+
+    location.replace(`./skillgap.html?role=${encodeURIComponent(role)}&loaded=1`);
+  });
+}
+
+// Resume-analysis mode shares this same loading page so Resume upload never opens the SkillGap loader.
+async function runResumeAnalysis(){
+  const $id=id=>document.getElementById(id);
+  const setResumeStep=(id,state,status)=>{
+    const el=$id(id);
+    if(!el)return;
+    el.className='step '+state;
+    const dot=el.querySelector('.step-dot'), st=el.querySelector('.status');
+    if(dot) dot.textContent=state==='done'?'✓':state==='error'?'!':id==='s2'?'2':id==='s3'?'3':'4';
+    if(st) st.textContent=status;
+  };
+
+  function resumeOwnerKey(){return (userId()||'guest');}
+  function resumeAnalysisKey(){return 'careerAI_resume_analysis_'+resumeOwnerKey();}
+  function resumePendingKey(){return 'careerAI_pending_resume_'+resumeOwnerKey();}
+
+  function openResumeDB(){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('CareerAIResumeTransferDB',1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('resume'))req.result.createObjectStore('resume');};
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+
+  async function getSavedResumeFile(){
+    try{
+      const db=await openResumeDB(), key=resumeOwnerKey();
+      return await new Promise((resolve,reject)=>{
+        const r=db.transaction('resume','readonly').objectStore('resume').get(key);
+        r.onsuccess=()=>{
+          const x=r.result;
+          resolve(x?new File([x.blob],x.name,{type:x.type||x.blob.type,lastModified:x.lastModified||Date.now()}):null);
+        };
+        r.onerror=()=>reject(r.error);
+      });
+    }catch(e){return null;}
+  }
+
+  async function analyzeResume(){
+    const file=await getSavedResumeFile();
+    if(!file)throw new Error('Saved resume could not be found. Please return to Resume and upload it again.');
+    const fname=String(file.name||'').toLowerCase().trim();
+    const isPdf=fname.endsWith('.pdf');
+    const isDocx=fname.endsWith('.docx');
+    const ERR_MSG='Invalid or unsupported resume file format. Please upload a valid PDF or DOCX file.';
+    if(!isPdf && !isDocx){
+      throw new Error(ERR_MSG);
+    }
+    if(file.size < 100){
+      throw new Error(ERR_MSG);
+    }
+    try{
+      if(isPdf){
+        const slice=file.slice(0, 16);
+        const buffer=await slice.arrayBuffer();
+        const bytes=new Uint8Array(buffer);
+        if(bytes.length < 4 || bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46){
+          throw new Error(ERR_MSG);
+        }
+      }else if(isDocx){
+        const buffer=await file.arrayBuffer();
+        const bytes=new Uint8Array(buffer);
+        if(bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4B || bytes[2] !== 0x03 || bytes[3] !== 0x04){
+          throw new Error(ERR_MSG);
+        }
+        let hasEOCD=false;
+        const endSearch=Math.max(0, bytes.length - 65536);
+        for(let i=bytes.length-22; i>=endSearch; i--){
+          if(bytes[i]===0x50 && bytes[i+1]===0x4B && bytes[i+2]===0x05 && bytes[i+3]===0x06){
+            hasEOCD=true;
+            break;
+          }
+        }
+        if(!hasEOCD) throw new Error(ERR_MSG);
+        const text=new TextDecoder('latin1').decode(bytes);
+        if(!text.includes('word/document.xml') && !text.includes('word/')) throw new Error(ERR_MSG);
+        if(!text.includes('[Content_Types].xml')) throw new Error(ERR_MSG);
+      }
+    }catch(err){
+      if(err.message && (err.message.includes('Invalid or unsupported') || err.message.includes('PDF or DOCX'))) throw err;
+      throw new Error(ERR_MSG);
+    }
+    const form=new FormData();
+    form.append('resume',file,file.name||'resume');
+    const id=userId();
+    if(id) form.append('userId',String(id));
+    const response=await fetch(`${API_BASE}/api/resume/analyze`,{method:'POST',body:form,cache:'no-store'});
+    const contentType=response.headers.get('content-type')||'';
+    let data={};
+    if(contentType.includes('application/json')) data=await response.json();
+    else {const body=await response.text();throw new Error(body||`Resume analysis failed (HTTP ${response.status}).`);}
+    if(!response.ok||data.success===false)throw new Error(data.message||data.error||'Resume analysis failed.');
+    const analysis=data.analysis||data.result||data;
+    if(!analysis||typeof analysis!=='object')throw new Error('Resume analysis returned no readable result.');
+    localStorage.setItem(resumeAnalysisKey(),JSON.stringify(analysis));
+    localStorage.setItem('careerAI_uploaded_resume_'+resumeOwnerKey(),JSON.stringify({
+      uploaded:true,
+      fileName:analysis.fileName||file.name||'Resume',
+      analyzed:true,
+      analyzedAt:analysis.analyzedAt||new Date().toISOString()
+    }));
+    localStorage.removeItem('careerAI_skillgap_analysis_'+resumeOwnerKey());
+    sessionStorage.removeItem(resumePendingKey());
+    return analysis;
+  }
+
+  // Reuse the same loading page UI, but switch its labels to Resume Analysis.
+  $id('scanText').textContent='Starting analysis';
+  $id('title').textContent='Analyzing your resume';
+  $id('sub').textContent='We\'re analyzing your uploaded resume and preparing your ATS result, score and detected skills.';
+  $id('note').textContent='Your analysis result will appear on the Resume page after this loading step.';
+  const firstStep=document.querySelector('.steps .step:first-child span:nth-child(2)');
+  const s2Text=document.querySelector('#s2 span:nth-child(2)');
+  const s3Text=document.querySelector('#s3 span:nth-child(2)');
+  const s4Text=document.querySelector('#s4 span:nth-child(2)');
+  if(firstStep)firstStep.textContent='Resume uploaded';
+  if(s2Text)s2Text.textContent='Checking resume structure & ATS readiness';
+  if(s3Text)s3Text.textContent='Preparing analysis findings';
+  if(s4Text)s4Text.textContent='Preparing detected skills';
+  setResumeStep('s2','active','Working');
+
+  try{
+    draw(12);
+    setTimeout(()=>{setResumeStep('s2','active','Working');$id('scanText').textContent='Checking ATS readiness';$id('title').textContent='Checking your resume';draw(35);},250);
+    setTimeout(()=>{setResumeStep('s2','done','Done');setResumeStep('s3','active','Working');$id('scanText').textContent='Preparing analysis findings';draw(65);},600);
+    setTimeout(()=>{setResumeStep('s3','done','Done');setResumeStep('s4','active','Working');$id('scanText').textContent='Preparing detected skills';draw(88);},950);
+    const analysisPromise=analyzeResume();
+    const minimumLoading=new Promise(resolve=>setTimeout(resolve,1100));
+    await Promise.all([analysisPromise,minimumLoading]);
+    setResumeStep('s4','done','Ready');
+    $id('scanText').textContent='Analysis ready';
+    $id('title').textContent='Resume analysis ready';
+    $id('sub').textContent='Your ATS result, score and detected skills are ready.';
+    draw(100);
+    setTimeout(()=>location.replace('./resume.html'),100);
+  }catch(e){
+    console.error('Resume analysis loading error:',e);
+    setResumeStep('s4','error','Failed');
+    $id('scanText').textContent='Analysis stopped';
+    $id('title').textContent='Analysis could not be completed';
+    $id('sub').textContent=e.message||'The resume analysis could not be completed.';
+    $id('note').textContent='Please return to Resume Analysis, upload the resume again, and retry.';
+    draw(38);
+  }
+}
+
+const pageMode=new URLSearchParams(location.search).get('resume');
+if(pageMode==='1') runResumeAnalysis();
+else runSkillGap();
+</script></body></html>

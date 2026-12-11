@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerAI | Your Career. Smarter.</title>
+  <meta name="description" content="CareerAI helps students discover live jobs and internships, understand their skills, and build a stronger career profile.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+    :root{
+      --green:#005744;
+      --green-dark:#003f32;
+      --green-2:#087a60;
+      --green-3:#0b9b76;
+      --mint:#dff5ed;
+      --mint-2:#f2faf7;
+      --ink:#12231f;
+      --muted:#667570;
+      --line:#dfe9e5;
+      --soft:#f5f9f7;
+      --white:#fff;
+      --shadow:0 20px 55px rgba(0,57,45,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{text-decoration:none;color:inherit}
+    button,input{font:inherit}
+
+    /* NAVIGATION */
+    .navbar{height:76px;padding:0 5.2%;display:flex;align-items:center;gap:26px;background:#fff;border-bottom:1px solid #e7eeeb;position:sticky;top:0;z-index:100}
+    .brand{display:flex;align-items:center;gap:11px;min-width:205px}
+    .brand-mark{width:42px;height:42px;border-radius:0;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:900}
+    .brand-name{font-size:21px;font-weight:850;letter-spacing:-.8px;line-height:1;color:#10231e}
+    .brand-tag{display:block;font-size:11px;color:#7b8985;margin-top:5px;letter-spacing:.2px}
+    .nav-links{display:flex;align-items:center;justify-content:center;gap:27px;flex:1;height:100%}
+    .nav-links a{height:100%;display:flex;align-items:center;font-size:13.5px;color:#52615c;position:relative;white-space:nowrap}
+    .nav-links a.active,.nav-links a:hover{color:var(--green);font-weight:750}
+    .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--green-3)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .search-icon{border:0;background:transparent;color:var(--green);font-size:25px;cursor:pointer;padding:7px}
+    .login-btn,.start-btn{height:44px;padding:0 22px;border-radius:0;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+    .login-btn{border:1px solid #bdd6cd;color:var(--green);background:#fff}
+    .start-btn{background:var(--green);color:#fff;border:1px solid var(--green)}
+    .login-btn:hover{background:var(--mint-2)}
+    .start-btn:hover{background:var(--green-dark)}
+
+    /* HERO */
+    .hero-wrap{padding:0}
+    .hero{min-height:625px;position:relative;overflow:hidden;background:#eaf3ef;border-radius:0;display:flex;isolation:isolate}
+    .hero-photo{position:absolute;inset:0 0 0 55%;z-index:0;background-image:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2200&q=94');background-size:cover;background-position:center center}
+    .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,62,48,.12),rgba(0,62,48,.02))}
+    .hero-green{position:relative;z-index:2;width:58%;min-height:625px;padding:88px 4% 55px 7.2%;color:#fff;background:var(--green-dark);clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+    .hero-green::after{content:"";position:absolute;right:0;top:0;width:17%;height:100%;background:linear-gradient(90deg,rgba(0,63,50,0),rgba(0,63,50,.34));pointer-events:none}
+    .hero-content{position:relative;z-index:3;max-width:690px;text-shadow:none}
+    .eyebrow{font-family:var(--font-primary);font-size:11.5px;letter-spacing:3px;color:#76e2bd;font-weight:900;margin:0 0 18px}
+    .hero h1{font-family:var(--font-primary);font-size:57px;line-height:1.02;letter-spacing:-2.8px;margin:0 0 21px;font-weight:900;color:#fff}
+    .hero h1 span{color:#4ce0b0}
+    .hero-copy{font-family:var(--font-primary);font-size:15px;line-height:1.65;color:#e9f8f3;max-width:610px;margin:0 0 28px;font-weight:600}
+    .hero-search{height:61px;max-width:730px;display:grid;grid-template-columns:1fr .72fr 105px;background:#fff;border-radius:0;overflow:hidden;border:1px solid #dbe8e3;box-shadow:0 15px 35px rgba(0,0,0,.13)}
+    .search-field{display:flex;align-items:center;gap:10px;padding:0 16px;color:#71807a;background:#fff}
+    .search-field:first-child{border-right:1px solid #e1e9e6}
+    .search-field span{font-size:19px;color:var(--green)}
+    .search-field input{width:100%;border:0;outline:0;color:var(--ink);font-size:13.5px;background:transparent}
+    .hero-search button{border:0;background:var(--green-3);color:#fff;font-size:13.5px;font-weight:850;cursor:pointer}
+    .hero-search button:hover{background:var(--green)}
+    .filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+    .filters span{border:1px solid rgba(133,230,198,.34);background:rgba(255,255,255,.05);border-radius:0;padding:7px 12px;font-size:11.5px;color:#d8f5ec}
+    .stats{display:flex;gap:0;margin-top:39px}
+    .stat{padding:0 25px;border-left:1px solid rgba(255,255,255,.23)}
+    .stat:first-child{padding-left:0;border-left:0}
+    .stat strong{display:block;font-size:20px;line-height:1.1;color:#fff;font-weight:900}
+    .stat small{display:block;color:#bfe5d9;font-size:12px;margin-top:6px;font-weight:700}
+
+    /* HERO SUPPORT PANELS */
+    .quote-card{position:absolute;z-index:5;right:8.3%;top:73px;width:330px;padding:22px 24px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.8);box-shadow:0 18px 50px rgba(0,0,0,.12);color:var(--ink);text-shadow:none}
+    .quote-mark{font-size:32px;color:var(--green-3);line-height:.7;font-weight:900}
+    .quote-card strong{display:block;font-size:22px;line-height:1.22;letter-spacing:-.5px;margin-top:10px}
+    .quote-card strong span{color:var(--green-3)}
+    .quote-card small{display:block;color:#667570;font-size:11.5px;margin-top:10px;line-height:1.55}
+    .insight-card{position:absolute;z-index:6;right:5.5%;bottom:38px;width:360px;padding:15px 20px;background:rgba(0,63,50,.84);border:1px solid rgba(255,255,255,.30);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 18px 45px rgba(0,0,0,.16);color:#fff}
+    .insight{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+    .insight:last-child{border-bottom:0}
+    .insight-icon{width:38px;height:38px;border-radius:0;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#78e7c0;font-weight:900;border:1px solid rgba(255,255,255,.16);flex:0 0 auto}
+    .insight b{display:block;font-size:12.5px}.insight small{display:block;font-size:11px;color:#d9eee8;margin-top:4px}
+
+    /* COMPANY STRIP */
+    .company-strip{padding:23px 6%;border-bottom:1px solid var(--line);background:#fff;display:grid;grid-template-columns:230px 1fr;gap:34px;align-items:center}
+    .company-heading small{display:block;font-size:11px;letter-spacing:2px;color:#82908b;margin-bottom:7px}.company-heading b{font-size:12.5px;color:#3d4d48}
+    .company-logos{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center;gap:8px}
+    .company{height:62px;border-left:1px solid #edf1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 10px;min-width:0}
+    .company:first-child{border-left:0}.logo-box{height:30px;width:112px;display:flex;align-items:center;justify-content:center;position:relative}.logo-box img{max-width:104px;max-height:27px;width:auto;height:auto;object-fit:contain;display:block}.logo-fallback{display:none;font-size:13px;font-weight:900;letter-spacing:-.4px;color:#33443f;white-space:nowrap}.company-name{font-size:11px;color:#6c7874;white-space:nowrap}
+
+    /* FEATURES */
+    .section{padding:88px 7%;background:#f7faf9}
+    .section-head{text-align:center;max-width:710px;margin:0 auto 42px}.section-head .eyebrow{color:var(--green-2)}
+    .section-head h2{font-size:39px;letter-spacing:-1.9px;line-height:1.08;margin:0 0 12px;color:#10231e}.section-head p:not(.eyebrow){font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1260px;margin:auto}
+    .card{background:#fff;border:1px solid var(--line);border-radius:0;padding:25px;min-height:240px;box-shadow:0 6px 24px rgba(0,60,46,.035);transition:.2s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8ddd5}.card-icon{width:44px;height:44px;border-radius:0;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900;margin-bottom:22px}.card h3{font-size:16px;margin:0 0 9px}.card p{font-size:13px;line-height:1.65;color:var(--muted);min-height:58px}.card a{font-size:12px;color:var(--green-3);font-weight:800}
+
+    /* JOURNEY */
+    .journey{padding:92px 10%;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;background:#fff}.journey .eyebrow{color:var(--green-2)}
+    .journey h2{font-size:39px;line-height:1.08;letter-spacing:-1.9px;margin:0 0 15px}.journey-copy{font-size:14px;line-height:1.7;color:var(--muted);max-width:570px;margin:0 0 27px}.journey-btn{display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#fff;padding:13px 20px;border-radius:0;font-size:12.5px;font-weight:800}.journey-btn:hover{background:var(--green-dark)}
+    .journey-panel{background:#f1f8f5;border:1px solid #dceae4;border-radius:0;padding:14px;box-shadow:0 12px 32px rgba(0,60,46,.05)}.step{display:flex;gap:17px;padding:22px;border-bottom:1px solid #dbe8e2}.step:last-child{border-bottom:0}.step-no{font-size:12.5px;color:#07906a;font-weight:900}.step b{display:block;font-size:14px}.step small{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+
+    /* CONTACT */
+    .contact-section{padding:105px 7%;background:#eef8f4;display:grid;grid-template-columns:1fr 1.05fr;gap:65px;align-items:center}.contact-copy{max-width:650px}.contact-copy .eyebrow{color:var(--green-2)}.contact-copy h2{font-size:40px;letter-spacing:-2px;line-height:1.05;margin:0 0 16px}.contact-copy h2 span{color:var(--green-3)}.contact-copy>p:not(.eyebrow){font-size:14px;line-height:1.75;color:var(--muted)}.contact-detail{margin-top:13px}.contact-note{margin-top:22px;padding:16px 18px;background:#fff;border-left:3px solid var(--green-3);font-size:12.5px;line-height:1.65;color:#667570}.contact-note strong{display:block;color:var(--ink);margin-bottom:4px}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.contact-card{background:#fff;border:1px solid #dce9e4;border-radius:0;padding:20px;display:flex;gap:13px;min-height:125px;box-shadow:0 7px 22px rgba(0,60,46,.035)}.contact-icon{width:35px;height:35px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-weight:900;flex:0 0 auto}.contact-card b{display:block;font-size:13.5px}.contact-card small{display:block;font-size:12px;line-height:1.55;color:var(--muted);margin-top:6px}
+
+    /* CTA + FOOTER */
+    .cta{margin:0 4.7% 55px;padding:48px 6%;border-radius:0;background:linear-gradient(120deg,#003b2e,#087657);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}.cta h2{font-size:31px;letter-spacing:-1.4px;margin:0 0 9px}.cta p{font-size:13.5px;color:#cce4db;max-width:700px;line-height:1.6;margin:0}.cta .eyebrow{margin-bottom:10px}.cta-btn{background:#fff;color:var(--green);padding:13px 20px;border-radius:0;font-size:12.5px;font-weight:800;white-space:nowrap}.cta-btn:hover{background:#e9f6f1}
+    footer{border-top:1px solid #e7eeeb;padding:27px 5.2%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff}.footer-links{display:flex;align-items:center;gap:20px;font-size:12px;color:#65736e}.footer-links a{color:var(--green);font-weight:800}.footer-note{color:#8a9591}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){.nav-links{gap:17px}.hero-green{width:62%;padding-left:6%}.hero-photo{left:48%}.quote-card{right:4%;width:300px}.insight-card{right:3%;width:330px}.cards{grid-template-columns:repeat(2,1fr)}.company-strip{grid-template-columns:1fr}.company-logos{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:800px){.navbar{height:auto;min-height:72px;padding:12px 5%;flex-wrap:wrap}.brand{min-width:0}.nav-links{order:3;width:100%;overflow:auto;justify-content:flex-start;height:42px;gap:22px}.nav-actions{margin-left:auto}.hero{min-height:900px}.hero-photo{left:0;top:53%;bottom:0;background-position:center}.hero-green{width:100%;min-height:570px;padding:65px 6% 45px;clip-path:none}.hero-green::after{display:none}.hero h1{font-size:47px}.hero-search{grid-template-columns:1fr 1fr 88px}.quote-card{right:6%;top:auto;bottom:270px;width:88%}.insight-card{right:6%;bottom:34px;width:88%}.stats{margin-top:30px}.company-logos{grid-template-columns:repeat(2,1fr)}.journey{grid-template-columns:1fr;gap:40px;padding:70px 7%}.contact-section{grid-template-columns:1fr;gap:40px;padding:75px 7%}.cta{margin:0 4% 40px;align-items:flex-start;flex-direction:column}.footer-links{flex-direction:column;align-items:flex-end;gap:7px}}
+    @media(max-width:560px){.nav-actions .search-icon{display:none}.login-btn{padding:0 14px}.start-btn{padding:0 14px}.hero{min-height:980px}.hero-green{min-height:610px}.hero h1{font-size:39px;letter-spacing:-1.7px}.hero-search{height:auto;grid-template-columns:1fr;}.search-field{height:55px}.search-field:first-child{border-right:0;border-bottom:1px solid #e1e9e6}.hero-search button{height:52px}.quote-card{bottom:300px}.insight-card{bottom:25px}.cards,.contact-grid{grid-template-columns:1fr}.section-head h2,.journey h2,.contact-copy h2{font-size:32px}.company-logos{grid-template-columns:1fr 1fr}.company-strip{padding-left:5%;padding-right:5%}.footer{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <a class="brand" href="index.html" aria-label="CareerAI Home">
+    <span class="brand-mark">✦</span>
+    <span><span class="brand-name">CareerAI</span><span class="brand-tag">Your Career. Smarter.</span></span>
+  </a>
+
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a class="active" href="index.html">Home</a>
+    <a href="#resume">Resume Tools</a>
+    <a href="#resources">Career Resources</a>
+    <a href="#about">About</a>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="search-icon" type="button" aria-label="Search" onclick="document.querySelector('.hero-search input[name=q]').focus()">⌕</button>
+    <a class="login-btn" href="login.html">Login</a>
+    <a class="start-btn" href="register.html">Get Started&nbsp; →</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero-wrap">
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+
+      <div class="hero-green">
+        <div class="hero-content">
+          <p class="eyebrow">AI-POWERED CAREER PLATFORM</p>
+          <h1>Find Your Next<br><span>Opportunity</span><br>with Confidence</h1>
+          <p class="hero-copy">Discover live jobs and internships, understand your skills, and build your career with personalized AI-powered insights.</p>
+
+          <form class="hero-search" action="recommendations.html" method="get">
+            <label class="search-field">
+              <span>⌕</span>
+              <input name="q" type="search" placeholder="Search jobs, internships, or companies..." aria-label="Search jobs, internships, or companies">
+            </label>
+            <label class="search-field">
+              <span>⌖</span>
+              <input name="location" type="text" placeholder="Location" aria-label="Location">
+            </label>
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="filters" aria-label="Opportunity filters">
+            <span>Full-time</span><span>Part-time</span><span>Internship</span><span>Remote</span><span>On-site</span><span>⌄ All Filters</span>
+          </div>
+
+          <div class="stats" aria-live="polite">
+            <div class="stat"><strong id="jobsCount">Loading…</strong><small>Live Jobs</small></div>
+            <div class="stat"><strong id="internshipsCount">Loading…</strong><small>Internships</small></div>
+            <div class="stat"><strong id="companiesCount">Loading…</strong><small>Companies</small></div>
+            <div class="stat"><strong>Live</strong><small>Opportunity Sources</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-mark">“</div>
+        <strong>A smarter way to a<br><span>brighter career.</span></strong>
+        <small>— CareerAI</small>
+      </div>
+
+      <div class="insight-card">
+        <div class="insight"><span class="insight-icon">✓</span><div><b>AI Resume Analysis</b><small>Get personalized career insights</small></div></div>
+        <div class="insight"><span class="insight-icon">◇</span><div><b>Skill-Based Recommendations</b><small>Find opportunities relevant to you</small></div></div>
+        <div class="insight"><span class="insight-icon">↗</span><div><b>Real Company Listings</b><small>Continue to the original listing</small></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="company-strip" aria-label="Real companies appearing across opportunity sources">
+    <div class="company-heading">
+      <small>REAL COMPANY OPPORTUNITIES</small>
+      <b>Companies appearing in live listings</b>
+    </div>
+    <div class="company-logos">
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/tcs" alt="Tata Consultancy Services logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">TCS</span></div><span class="company-name">TCS</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/zoho" alt="Zoho logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">ZOHO</span></div><span class="company-name">Zoho</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/wipro" alt="Wipro logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">WIPRO</span></div><span class="company-name">Wipro</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/infosys" alt="Infosys logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">INFOSYS</span></div><span class="company-name">Infosys</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/hcl" alt="HCLTech logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">HCLTech</span></div><span class="company-name">HCLTech</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/accenture" alt="Accenture logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">ACCENTURE</span></div><span class="company-name">Accenture</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/cognizant" alt="Cognizant logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">COGNIZANT</span></div><span class="company-name">Cognizant</span></div>
+      <div class="company"><div class="logo-box"><img src="https://cdn.simpleicons.org/techmahindra" alt="Tech Mahindra logo" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><span class="logo-fallback">TECH MAHINDRA</span></div><span class="company-name">Tech Mahindra</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="resources">
+    <div class="section-head">
+      <p class="eyebrow">EVERYTHING YOU NEED</p>
+      <h2>Build your career in one place</h2>
+      <p>From understanding your skills to discovering current opportunities, CareerAI brings your career journey together.</p>
+    </div>
+    <div class="cards">
+      <article class="card" id="resume"><div class="card-icon">▤</div><h3>AI Resume Analysis</h3><p>Understand your actual resume and identify areas that can be improved.</p><a href="resume.html">Explore Resume Tools&nbsp; →</a></article>
+      <article class="card"><div class="card-icon">▣</div><h3>Live Jobs</h3><p>Explore current job listings from connected legitimate opportunity sources.</p><a href="recommendations.html">Browse Live Jobs&nbsp; →</a></article>
+      <article class="card"><div class="card-icon">◇</div><h3>Live Internships</h3><p>Find current internship opportunities and continue to their source listing.</p><a href="recommendations.html">Browse Internships&nbsp; →</a></article>
+      <article class="card"><div class="card-icon">✦</div><h3>Career Guidance</h3><p>Use your profile and skills to understand possible career directions.</p><a href="skillgap.html">Explore Career Resources&nbsp; →</a></article>
+    </div>
+  </section>
+
+  <section class="journey">
+    <div>
+      <p class="eyebrow">A SMARTER CAREER JOURNEY</p>
+      <h2>Your profile becomes your career workspace.</h2>
+      <p class="journey-copy">Add your real education, skills, projects, career interests, and resume. CareerAI can use that information to personalize your experience.</p>
+      <a class="journey-btn" href="register.html">Create Your Profile&nbsp; →</a>
+    </div>
+    <div class="journey-panel">
+      <div class="step"><span class="step-no">01</span><div><b>Build your profile</b><small>Keep your career information up to date.</small></div></div>
+      <div class="step"><span class="step-no">02</span><div><b>Understand your skills</b><small>Review your strengths and development areas.</small></div></div>
+      <div class="step"><span class="step-no">03</span><div><b>Discover opportunities</b><small>Explore current jobs and internships.</small></div></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-copy">
+      <p class="eyebrow">CONTACT CAREERAI</p>
+      <h2>We're here to <span>help you.</span></h2>
+      <p>CareerAI brings opportunity discovery, profile building, resume insights, skill development, and career guidance together in one focused workspace.</p>
+      <p class="contact-detail">Need help with your CareerAI account, profile, resume tools, job search, internship discovery, or career resources? Use this section to understand where to start. For a specific job or internship, always check the original source listing for the employer's latest requirements, deadlines, and application instructions.</p><p class="contact-detail">CareerAI is designed to keep your career journey in one place: maintain your profile, explore live opportunities when available, review your skills, and use the available career tools to make better-informed decisions.</p>
+      <div class="contact-note"><strong>Before contacting us:</strong><span>Keep your profile details current, mention the CareerAI page or feature you need help with, and include enough context for the issue to be understood clearly. For live opportunities, use the source link shown with the listing.</span></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-icon">?</span>
+        <span><b>Platform Support</b><small>Get guidance with account access, registration, profile setup, navigation, dashboard features, and general CareerAI usage.</small></span>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">↗</span>
+        <span><b>Jobs & Internships</b><small>For role requirements, deadlines, employer details, and applications, continue to the original source linked from the live listing.</small></span>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">✦</span>
+        <span><b>Feedback & Suggestions</b><small>Tell us what could make the search, profile, resume, skills, or career experience clearer and more useful.</small></span>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">✓</span>
+        <span><b>Career Resources</b><small>Explore the tools available across CareerAI, including resume support, career resources, skill development, and live opportunity discovery.</small></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="about">
+    <div><p class="eyebrow">START WITH CAREERAI</p><h2>Make your next career move with better information.</h2><p>Real opportunity data when available. Your profile at the center. A clearer career workflow.</p></div>
+    <a class="cta-btn" href="register.html">Get Started&nbsp; →</a>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><span class="brand-name">CareerAI</span><span class="brand-tag">Your Career. Smarter.</span></span></a>
+  <span class="footer-links"><a href="#contact">Contact Us</a><span class="footer-note">CareerAI · A student-focused career discovery platform.</span></span>
+</footer>
+
+<script>
+  async function fetchJson(url){
+    const res = await fetch(url, {headers:{Accept:'application/json'}});
+    if(!res.ok) throw new Error('Request failed');
+    return res.json();
+  }
+
+  function setText(id, value){ document.getElementById(id).textContent = value; }
+
+  async function loadLiveStats(){
+    try{
+      const [jobs, internships] = await Promise.all([
+        fetchJson('/api/jobs?q=software%20developer&limit=50'),
+        fetchJson('/api/internships?q=intern&limit=50')
+      ]);
+
+      const jobItems = Array.isArray(jobs.jobs) ? jobs.jobs : [];
+      const internshipItems = Array.isArray(internships.internships) ? internships.internships : [];
+      const jobCount = Number(jobs.count ?? jobItems.length);
+      const internshipCount = Number(internships.count ?? internshipItems.length);
+
+      setText('jobsCount', Number.isFinite(jobCount) ? jobCount.toLocaleString() : '—');
+      setText('internshipsCount', Number.isFinite(internshipCount) ? internshipCount.toLocaleString() : '—');
+
+      const names = [...jobItems, ...internshipItems]
+        .map(item => item.company || item.companyName || '')
+        .map(name => String(name).trim().toLowerCase())
+        .filter(Boolean);
+      const uniqueCompanies = new Set(names);
+      setText('companiesCount', uniqueCompanies.size ? uniqueCompanies.size.toLocaleString() : '—');
+    }catch(error){
+      setText('jobsCount','—');
+      setText('internshipsCount','—');
+      setText('companiesCount','—');
+    }
+  }
+
+  loadLiveStats();
+</script>
+</body>
+</html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Detected Skills</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{--green:#087c68;--green2:#008b73;--ink:#17221f;--muted:#62716c;--line:#dbe4e1;--bg:#f5f8f7}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-primary);color:var(--ink);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:15px;position:sticky;top:0;z-index:15}.menu-toggle{width:42px;height:42px;flex:0 0 42px;border:1px solid #d8e1de;background:#fff;border-radius:2px;display:grid;place-items:center;padding:0;cursor:pointer}.menu-bars{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between}.menu-bars i{height:2px;width:21px;background:#20332e;border-radius:1px;display:block}.page-label{font-size:15px;font-weight:700;color:#35423e}.topright{margin-left:auto;display:flex;align-items:center;gap:14px}.topnav-links{display:flex;align-items:stretch;height:76px;gap:0;margin-left:auto}.topnav-links a{min-width:64px;padding:8px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#40504b;font-size:12px;border-bottom:3px solid transparent;text-decoration:none;box-sizing:border-box}.topnav-links a:hover{color:var(--green)}.topnav-links .topnav-icon{font-size:15px;line-height:1;color:#35524a}.topnav-links a.active{color:var(--green);border-bottom-color:var(--green)}.topnav-links a.active .topnav-icon{color:var(--green)}.profile-mini{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--line);background:#fff;min-width:178px;height:56px}.profile-mini strong{font-size:13px;display:block}.profile-mini span{font-size:11px;color:var(--muted)}.avatar{width:42px;height:42px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}.profile{width:42px;height:42px;object-fit:cover;border:1px solid var(--line);display:none}.profileFallback{display:none}
+@media(max-width:900px){.topnav-links a{min-width:58px;padding-left:4px;padding-right:4px}.topnav-links a span:last-child{font-size:11px}}
+@media(max-width:700px){.topnav-links{display:none}.topbar{padding:0 12px}.page-label{font-size:14px}.profile-mini{min-width:160px}}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 50px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:8px}.head{background:#fff;border:1px solid var(--line);padding:24px 26px;margin-bottom:18px}.head h1{margin:0;font-size:30px;letter-spacing:-.7px}.head p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.skills{display:flex;flex-direction:column;gap:14px}.skill-card{background:#fff;border:1px solid var(--line);padding:22px 24px}.skill-title{display:flex;align-items:center;gap:12px;margin-bottom:11px}.skill-number{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e8f5f1;color:var(--green);font-size:13px;font-weight:800;flex:none}.skill-title h2{margin:0;font-size:19px}.skill-card p{margin:0;color:#40514b;font-size:14px;line-height:1.8}.source{margin-top:14px;padding-top:10px;border-top:1px solid #edf2f0;font-size:12px;color:#6d7a75}.source a{color:var(--green);text-decoration:underline}
+.empty{background:#fff;border:1px solid var(--line);padding:30px;text-align:center;color:var(--muted);font-size:14px}.back{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:800;margin-bottom:18px;padding:11px 16px;border:1px solid var(--green);background:var(--green);border-radius:7px;box-shadow:0 4px 12px rgba(8,124,104,.16);transition:background .18s ease,box-shadow .18s ease,transform .18s ease}.back:hover{background:var(--green2);box-shadow:0 6px 16px rgba(8,124,104,.22);transform:translateY(-1px)}.back i{font-size:15px}.back.bottom{margin-top:22px;margin-bottom:0}
+@media(max-width:900px){.profile-box{width:160px}.nav a{min-width:64px}.topbar{padding:0 14px}}@media(max-width:700px){.topbar{padding:0 10px;gap:8px}.menu-btn{width:40px;height:40px}.brand{font-size:14px}.nav{gap:0}.nav a{min-width:54px;padding:8px 4px 6px;font-size:11px}.nav a i{font-size:15px}.profile-box{width:125px;height:52px;padding:5px 7px;gap:6px}.profile-photo{width:38px;height:38px}.profile-role{display:none}.wrap{padding:18px 12px 35px}.head{padding:20px}.head h1{font-size:25px}.skill-card{padding:18px}.skill-card p{font-size:13.5px;line-height:1.75}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ 
+  </button>
+  <div class="page-label">Detected Skills</div>
+  <div class="topright">
+    <nav class="topnav-links" aria-label="Main navigation">
+      <a href="dashboard.html"><span class="topnav-icon">⌂</span><span>Dashboard</span></a>
+      <a href="profile.html"><span class="topnav-icon">♙</span><span>Profile</span></a>
+      <a href="resume.html"><span class="topnav-icon">▤</span><span>Resume</span></a>
+      <a class="active" href="skillgap.html"><span class="topnav-icon">◆</span><span>SkillGap</span></a>
+      <a href="recommendations.html"><span class="topnav-icon">▣</span><span>Recommend</span></a>
+    </nav>
+    <a class="profile-mini" id="profileMini" href="profile.html" aria-label="Open profile">
+      <div class="avatar" id="profileAvatar"><i class="ri-user-line"></i></div>
+      <div><strong id="profileName">CareerAI User</strong><span id="profileRole">Student</span></div>
+    </a>
+    <div class="profileFallback" id="profileFallback"><i class="ri-user-line"></i></div>
+    <img class="profile" id="profilePhoto" alt="Profile photo">
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="head">
+    <div class="eyebrow">Resume Intelligence</div>
+    <h1>Your Detected Skills</h1>
+    <p>These skills were identified from your analyzed resume. Each explanation describes what the skill is, where it is used, and the practical knowledge normally associated with it.</p>
+  </section>
+  <section id="skills" class="skills" aria-live="polite"></section>
+  <a class="back bottom" href="skillgap.html"><i class="ri-arrow-left-line"></i>Back to Skill Gap Analysis</a>
+</main>
+
+<script>
+const safeJSON=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
+function stored(){for(const k of ["careerAI_currentUser","careerAI_user","careerAIUser","currentUser","loggedInUser","studentUser","student","user"]){const x=safeJSON(k);if(x)return x}return null}
+function uid(){const u=stored()||{};return u?.id||u?.user_id||u?.userId||localStorage.getItem("careerAIUserId")||localStorage.getItem("userId")||""}
+function resumeOwnerKey(){return uid()||"guest"}
+function resumeAnalysisKey(){return "careerAI_resume_analysis_"+resumeOwnerKey()}
+function getAnalysis(){
+  const currentId=uid();
+  const upMeta=safeJSON("careerAI_uploaded_resume_"+resumeOwnerKey());
+  if(upMeta&&upMeta.uploaded&&upMeta.analyzed===false)return null;
+  const direct=safeJSON(resumeAnalysisKey());
+  if(direct&&typeof direct==="object"&&direct.analyzed!==false)return direct;
+  const u=stored()||{};
+  const ids=[u.id,u.user_id,u.userId,localStorage.getItem("careerAIUserId"),localStorage.getItem("userId")].map(x=>String(x||"").trim()).filter(Boolean);
+  for(const id of [...new Set(ids)]){
+    const a=safeJSON("careerAI_resume_analysis_"+id);
+    if(a&&typeof a==="object"&&a.analyzed!==false)return a;
+  }
+  if(!currentId){
+    const guest=safeJSON("careerAI_resume_analysis_guest");
+    if(guest&&typeof guest==="object"&&guest.analyzed!==false)return guest;
+  }
+  return null;
+}
+function normaliseSkills(a){const raw=a?.detectedSkills??a?.skills??a?.extractedSkills??[];if(!Array.isArray(raw))return [];return [...new Set(raw.map(x=>typeof x==="string"?x:(x?.name||x?.skill||"")).map(x=>String(x).trim()).filter(Boolean))]}
+function key(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"")}
+function escapeHTML(s){return String(s??"").replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+
+const knowledge = {
+  "java": {
+    "title": "Java",
+    "text": "Java is a class-based, object-oriented, high-level programming language engineered around the principle of 'Write Once, Run Anywhere' via the Java Virtual Machine (JVM). It is widely used for enterprise backend architectures, large-scale financial platforms, Android mobile operating systems, distributed cloud microservices, and big data processing pipelines. Key features include static typing, automatic memory management via garbage collection, multi-threading and concurrency utilities, object-oriented principles (encapsulation, inheritance, polymorphism, interfaces), exception handling, and an extensive standard library. In production, Java programs commonly integrate with enterprise frameworks such as Spring Boot, Hibernate ORM, build systems like Maven and Gradle, and RESTful API ecosystems. For software developers, Java forms the backbone of enterprise applications where reliability, type safety, and scalability are paramount. Beginners should first master primitive data types, control flow, methods, and OOP class design, then advance to collections (List, Set, Map), generics, streams, lambda expressions, and building Spring Boot web services.",
+    "source": "Oracle Java Documentation",
+    "url": "https://docs.oracle.com/en/java/",
+    "course_title": "Dev.java Learning Tutorials",
+    "course_url": "https://dev.java/learn/"
+  },
+  "mysql": {
+    "title": "MySQL",
+    "text": "MySQL is an open-source relational database management system (RDBMS) that stores structured information in tables and utilizes Structured Query Language (SQL) for data querying and transaction management. It is one of the most widely deployed relational database engines in the world, powering web applications, content management platforms, e-commerce systems, and cloud backends. Core features include ACID transaction compliance through the InnoDB engine, primary and foreign key constraints, B-tree indexing, view definitions, stored procedures, and replication for high availability. In modern software engineering, MySQL is used to persist domain models, execute complex multi-table joins, perform aggregations, and optimize query latency using EXPLAIN execution plans. Beginners should start with table schemas, datatypes, and CRUD operations (SELECT, INSERT, UPDATE, DELETE), before learning relational joins, indexing strategies, transaction boundaries (COMMIT/ROLLBACK), and database normalization.",
+    "source": "MySQL 8.4 Reference Manual",
+    "url": "https://dev.mysql.com/doc/refman/8.4/en/",
+    "course_title": "MySQL Tutorial & Getting Started",
+    "course_url": "https://dev.mysql.com/doc/mysql-getting-started/en/"
+  },
+  "html": {
+    "title": "HTML",
+    "text": "HTML (HyperText Markup Language) is the standard markup language used to structure and convey meaning in content displayed on the World Wide Web. It organizes web documents using elements and attributes that define headings, paragraphs, navigation bars, interactive forms, tables, media embeds, and document hierarchies. Semantic HTML elements such as header, nav, main, article, section, and footer are vital for document accessibility, screen readers, search engine optimization (SEO), and maintainable page architectures. Practical HTML authoring involves creating well-formed document trees, ensuring keyboard and screen-reader accessibility, designing input forms with native validation attributes, and organizing content so CSS can style presentation and JavaScript can bind interactive behavior. Beginners should first learn document structure, text tags, links, images, and forms, then advance to semantic markup, accessibility (ARIA), and responsive media integration.",
+    "source": "MDN Web Docs \u2014 HTML",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    "course_title": "MDN Structuring Web Content",
+    "course_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+  },
+  "css": {
+    "title": "CSS",
+    "text": "CSS (Cascading Style Sheets) is the stylesheet language used to specify the visual presentation, formatting, and layout of documents written in HTML. CSS controls typography, color palettes, spacing, borders, shadows, animations, transitions, and multi-device responsive adaptations. Its fundamental design relies on the cascade, inheritance rules, and selector specificity, which determine how competing styles apply to document elements. Modern CSS provides native layout systems including Flexbox for one-dimensional alignment and CSS Grid for two-dimensional grid layouts, alongside media queries and container queries for adaptive viewports. For frontend engineers, CSS is essential for crafting accessible, mobile-responsive interfaces and cohesive design systems. Beginners should master the CSS box model (content, padding, border, margin), display modes, and specificity, before moving to Flexbox, CSS Grid layouts, responsive media queries, and CSS custom properties (variables).",
+    "source": "MDN Web Docs \u2014 CSS",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+    "course_title": "MDN Styling Basics",
+    "course_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
+  },
+  "javascript": {
+    "title": "JavaScript",
+    "text": "JavaScript is a high-level, dynamic, multi-paradigm programming language that drives client-side interactivity across all modern web browsers and serves as a powerful server runtime environment through Node.js. In browser environments, JavaScript interacts with the Document Object Model (DOM) to listen to user events, validate form input, render dynamic content, and fetch asynchronous data from REST APIs without reloading the page. Core language features include first-class functions, closures, prototypal inheritance, lexical scoping, ES6+ syntax (arrow functions, destructuring, modules), and asynchronous concurrency powered by the event loop, Promises, and async/await syntax. JavaScript is a universal requirement for frontend, backend, and full-stack software development roles. Beginners should focus on data types, control structures, functions, array methods (map, filter, reduce), and DOM manipulation, before mastering asynchronous fetch requests, error handling, modular code organization, and modern component frameworks like React.",
+    "source": "MDN Web Docs \u2014 JavaScript",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "course_title": "The Modern JavaScript Tutorial",
+    "course_url": "https://javascript.info/"
+  },
+  "tensorflow": {
+    "title": "TensorFlow",
+    "text": "TensorFlow is an end-to-end open-source machine learning and deep learning platform created by Google for numerical computation and large-scale model training. It uses multidimensional data arrays known as tensors and computational graphs to carry out automatic differentiation and distributed execution across CPUs, GPUs, and TPUs. Core components include Keras for high-level neural network architecture, tf.data for optimized data pipelines, TensorBoard for training visualization, and TensorFlow Serving / TensorFlow Lite for production deployment. In machine learning and data science, TensorFlow is used to develop computer vision models (CNNs), natural language processing pipelines, recommendation systems, and time-series forecasting. Beginners should start with tensor operations, linear regression, and Keras Sequential models, then advance to convolutional layers, transfer learning, model evaluation metrics, and saving models for API deployment.",
+    "source": "TensorFlow Official Documentation",
+    "url": "https://www.tensorflow.org/tutorials",
+    "course_title": "TensorFlow Learn & Guides",
+    "course_url": "https://www.tensorflow.org/learn"
+  },
+  "pytorch": {
+    "title": "PyTorch",
+    "text": "PyTorch is an open-source deep learning framework developed by Meta AI and widely embraced across modern AI research and production engineering. Renowned for its dynamic computational graph (eager execution via autograd) and Pythonic design, PyTorch provides transparent tensor operations accelerated by CUDA GPUs, along with modular neural network abstractions via torch.nn and torch.optim. It offers complete flexibility when implementing custom neural network layers, custom loss functions, and explicit training loops. PyTorch is the predominant framework for state-of-the-art Generative AI, transformer language models (LLMs), computer vision, and reinforcement learning. Beginners should first learn torch.Tensor manipulation, automatic differentiation with requires_grad, and subclassing nn.Module, before progressing to DataLoader pipelines, convolutional networks, transfer learning, and distributed model training.",
+    "source": "PyTorch Official Documentation",
+    "url": "https://pytorch.org/docs/stable/index.html",
+    "course_title": "PyTorch Basics & Tutorials",
+    "course_url": "https://pytorch.org/tutorials/beginner/basics/intro.html"
+  },
+  "firebase": {
+    "title": "Firebase",
+    "text": "Firebase is Google's comprehensive Backend-as-a-Service (BaaS) platform designed to accelerate web and mobile application development by providing fully managed cloud infrastructure. Its suite includes Firebase Authentication for secure user sign-in, Cloud Firestore and Realtime Database for reactive NoSQL document storage, Cloud Storage for user-uploaded files, Cloud Functions for serverless event-driven compute, and Firebase Hosting for fast global delivery. Firebase eliminates the complexity of provisioning and maintaining servers, database backups, and manual WebSocket servers for real-time collaboration. For frontend and full-stack developers, it enables rapid prototyping and production scaling without managing bare-metal infrastructure. Beginners should start by integrating the Firebase SDK, configuring email/password authentication, and performing Firestore CRUD operations, before learning security rules, Cloud Functions, and offline data persistence.",
+    "source": "Firebase Official Documentation",
+    "url": "https://firebase.google.com/docs",
+    "course_title": "Firebase Guides & Codelabs",
+    "course_url": "https://firebase.google.com/learn"
+  },
+  "postgresql": {
+    "title": "PostgreSQL",
+    "text": "PostgreSQL is an advanced, enterprise-grade open-source object-relational database management system (ORDBMS) recognized for reliability, rigorous SQL compliance, data integrity, and extensible architecture. In addition to standard relational tables and ACID transactions, PostgreSQL natively supports JSONB document querying, full-text search, spatial data via PostGIS, window functions, common table expressions (CTEs), and foreign data wrappers. It is the preferred database choice for modern web architectures, enterprise platforms, analytics backends, and microservices requiring high concurrency and complex relational integrity. For backend developers, database knowledge involves schema normalization, table constraints, transaction isolation levels, indexing strategies (B-Tree, GIN, GiST), and query profiling with EXPLAIN ANALYZE. Beginners should master SQL query writing, relational joins, table constraints, and transactions, before advancing to JSONB operators, stored procedures, connection poolers like PgBouncer, and replication clustering.",
+    "source": "PostgreSQL Documentation",
+    "url": "https://www.postgresql.org/docs/current/",
+    "course_title": "PostgreSQL Tutorial",
+    "course_url": "https://www.postgresqltutorial.com/"
+  },
+  "mongodb": {
+    "title": "MongoDB",
+    "text": "MongoDB is a leading open-source NoSQL document database designed for developer flexibility, high availability, and horizontal scalability. Data is stored in flexible, JSON-like BSON documents organized into collections, allowing nested structures, dynamic fields, and complex document hierarchies without rigid schema migration requirements. Key architectural capabilities include flexible document modeling, rich query expressions, secondary indexing, powerful multi-stage aggregation pipelines ($match, $group, $lookup, $project), replica sets for automated failover, and native sharding for horizontal data distribution across clusters. In modern web application development, MongoDB is extensively utilized alongside Node.js, Express, and React (the MERN stack) for real-time web applications, catalog management, IoT event logging, and content systems. Beginners should begin by understanding document structures, collections, and CRUD operations using the Mongo shell and Mongoose ODM, before mastering aggregation frameworks, compound and text indexing, transaction isolation, and schema design best practices.",
+    "source": "MongoDB Official Manual",
+    "url": "https://www.mongodb.com/docs/manual/",
+    "course_title": "MongoDB Learn Portal",
+    "course_url": "https://learn.mongodb.com/"
+  },
+  "flask": {
+    "title": "Flask",
+    "text": "Flask is a lightweight, modular Python microframework for web development built upon the Werkzeug WSGI toolkit and the Jinja2 templating engine. Classified as a microframework, Flask keeps its core simple and extensible, allowing developers the freedom to choose their preferred database ORMs (like SQLAlchemy), validation libraries, authentication mechanisms, and directory structures rather than enforcing rigid conventions. Its feature set encompasses intuitive route decorators (@app.route), request and response objects, URL parameter parsing, Blueprint modular architecture for large applications, session management, and JSON serialization for building RESTful APIs. In software development and data science, Flask is widely chosen for lightweight microservices, internal dashboards, webhook listeners, and deploying machine learning models into accessible HTTP endpoints. Beginners should first build simple routes handling GET and POST requests, template rendering, and form processing, before progressing to Blueprints, database integration with SQLAlchemy, user authentication, CORS configuration, error handlers, and production WSGI deployment via Gunicorn.",
+    "source": "Flask Documentation",
+    "url": "https://flask.palletsprojects.com/",
+    "course_title": "Flask Official Tutorial",
+    "course_url": "https://flask.palletsprojects.com/tutorial/"
+  },
+  "nodejs": {
+    "title": "Node.js",
+    "text": "Node.js is an open-source, cross-platform JavaScript runtime environment built on Google Chrome's V8 engine that allows developers to run JavaScript code server-side outside of web browsers. Node.js operates on an asynchronous, single-threaded, non-blocking event-driven I/O model, making it exceptionally lightweight and efficient for data-intensive, real-time distributed applications, microservices, and network APIs. Core native modules include http, fs (file system), path, stream, events, and crypto, complemented by the vast npm (Node Package Manager) ecosystem with millions of reusable libraries. In modern full-stack development, Node.js is the foundation for building fast REST and GraphQL APIs, real-time WebSocket communication servers, CLI developer tools, and microservice architectures alongside frameworks like Express.js and NestJS. Beginners should first master asynchronous programming concepts (Callbacks, Promises, async/await), module exports, and basic HTTP server creation, before advancing to Express routing, middleware pipelines, streaming, database drivers, and cluster-based process management.",
+    "source": "Node.js Official API Reference",
+    "url": "https://nodejs.org/docs/latest/api/",
+    "course_title": "Node.js Learn Guides",
+    "course_url": "https://nodejs.org/learn"
+  },
+  "msoffice": {
+    "title": "MS Office",
+    "text": "Microsoft Office (MS Office / Microsoft 365) is the global standard productivity software suite encompassing Microsoft Excel, Word, PowerPoint, Outlook, and related collaborative cloud tools. In corporate, engineering, business analysis, and data administration roles, proficiency in MS Office is essential for structured data organization, project documentation, business reporting, executive presentations, and cross-functional communication. Within Excel specifically, critical skills include mathematical and statistical formulas (VLOOKUP, XLOOKUP, INDEX/MATCH, SUMIFS), Pivot Tables, conditional formatting, data cleansing, validation rules, charts, and basic macro automation. Word skills require authoring professional technical specifications, user manuals, and executive proposals using structured styles and version tracking. PowerPoint demands translating technical architectures and key performance indicators into clear, persuasive slide decks. Beginners should first master core spreadsheet formatting, data filtering, and lookup formulas, before advancing to complex multi-sheet analytics, automated reporting, Pivot Table synthesis, and collaborative cloud workflows.",
+    "source": "Microsoft Office Support",
+    "url": "https://support.microsoft.com/en-us/office",
+    "course_title": "Microsoft 365 Training Center",
+    "course_url": "https://support.microsoft.com/en-us/training"
+  },
+  "deeplearning": {
+    "title": "Deep Learning",
+    "text": "Deep Learning is a specialized subfield of machine learning inspired by the structure and function of the human brain, utilizing artificial neural networks with multiple hierarchical layers to learn representations of data with multiple levels of abstraction. Unlike traditional algorithms that require manual feature engineering, deep neural networks automatically extract latent features from high-dimensional, unstructured data such as images, audio, video, sensor streams, and natural language text. Foundational concepts encompass artificial neurons, activation functions (ReLU, Sigmoid, Softmax), forward propagation, loss functions, backpropagation with gradient descent, and regularization techniques (Dropout, Batch Normalization, Weight Decay) to prevent overfitting. Dominant architectures include Convolutional Neural Networks (CNNs) for image recognition, Recurrent Neural Networks (RNNs/LSTMs) and Transformers for sequential language tasks, and Generative Adversarial Networks (GANs) / Diffusion models for synthesis. For machine learning engineers and AI specialists, deep learning is the engine powering modern automated perception and Generative AI. Beginners should first master linear algebra and calculus fundamentals, before building multilayer perceptrons in PyTorch or TensorFlow, training convolutional vision models, and exploring pre-trained transformer pipelines.",
+    "source": "Deep Learning Text & Documentation",
+    "url": "https://www.deeplearningbook.org/",
+    "course_title": "DeepLearning.AI Specializations",
+    "course_url": "https://www.deeplearning.ai/"
+  },
+  "artificialintelligence": {
+    "title": "Artificial Intelligence",
+    "text": "Artificial Intelligence (AI) is the broad discipline of computer science dedicated to engineering intelligent systems capable of performing tasks that traditionally require human intelligence, including visual perception, natural language understanding, logical reasoning, automated decision-making, and pattern recognition. The field encompasses classical symbolic AI, rule-based expert systems, heuristic search algorithms, probability models, Machine Learning (supervised, unsupervised, and reinforcement learning), Deep Learning neural networks, and modern Generative AI / Large Language Models (LLMs). Real-world applications span autonomous vehicles, clinical diagnostics, automated financial trading, fraud detection, recommendation engines, and conversational AI agents. For modern technology and engineering careers, AI knowledge provides the strategic capability to automate workflows, analyze massive datasets, and integrate cognitive features into software products. Beginners should first grasp core concepts of agents, data representation, and algorithmic decision boundaries, before studying statistical machine learning workflows, model evaluation metrics (precision, recall, F1, ROC-AUC), ethical AI considerations, and integrating AI APIs into software applications.",
+    "source": "Google AI Education & Reference",
+    "url": "https://ai.google/education/",
+    "course_title": "Google Cloud AI Foundations",
+    "course_url": "https://cloud.google.com/learn/what-is-artificial-intelligence"
+  },
+  "python": {
+    "title": "Python",
+    "text": "Python is a high-level, general-purpose programming language renowned for its elegant, readable syntax and extensive standard library. Python supports multiple programming paradigms including object-oriented, procedural, and functional programming. Core language features include dynamic typing, expressive data structures (lists, tuples, dictionaries, sets), list comprehensions, exception handling, generators, and modular package architecture. Python is the industry-standard language for machine learning, artificial intelligence, data science, scientific computing, web development (Django, FastAPI, Flask), and DevOps automation scripting. For software engineers and data scientists, Python proficiency enables rapid prototyping, algorithm implementation, and seamless integration with C/C++ backends and cloud APIs. Beginners should first learn variables, conditional logic, loops, functions, and file I/O, before progressing to object-oriented class design, virtual environment management, packaging, unit testing, and web frameworks.",
+    "source": "Python Documentation",
+    "url": "https://docs.python.org/3/tutorial/index.html",
+    "course_title": "Python Tutorial",
+    "course_url": "https://docs.python.org/3/tutorial/"
+  },
+  "sql": {
+    "title": "SQL",
+    "text": "SQL (Structured Query Language) is the domain-specific language used to manage, query, and manipulate structured data stored in relational database management systems. SQL provides commands for Data Query Language (SELECT), Data Definition Language (CREATE, ALTER, DROP), Data Manipulation Language (INSERT, UPDATE, DELETE), and Data Control Language (GRANT, REVOKE). Key concepts include filtering (WHERE), sorting (ORDER BY), grouping and aggregations (GROUP BY, HAVING), multi-table joins (INNER, LEFT, RIGHT, FULL OUTER), subqueries, window functions (ROW_NUMBER, RANK, OVER), and transactions (COMMIT, ROLLBACK). In software engineering and data analytics, SQL is indispensable for retrieving accurate business metrics, designing relational schemas, ensuring referential integrity, and optimizing query throughput. Beginners should start by writing basic SELECT queries, filtering rows, and aggregating data, before advancing to relational joins, index optimization, execution plans, and ACID transaction boundaries.",
+    "source": "MySQL 8.4 Reference Manual",
+    "url": "https://dev.mysql.com/doc/refman/8.4/en/",
+    "course_title": "SQL Tutorial & Guides",
+    "course_url": "https://www.postgresqltutorial.com/"
+  },
+  "git": {
+    "title": "Git",
+    "text": "Git is a distributed version control system designed to track changes in source code during software development, coordinate collaborative work among teams, and ensure data integrity through cryptographic hashing. Key concepts include commits, the staging area (index), branches, merging, rebasing, remote repositories (GitHub, GitLab), and merge conflict resolution. In engineering teams, Git enables non-linear development, automated code review via Pull Requests, and integration into continuous integration/continuous deployment (CI/CD) pipelines. Beginners should first master repository initialization, staging changes with git add, committing with git commit, branching with git checkout/switch, pushing/pulling to remote repositories, and resolving merge conflicts cleanly.",
+    "source": "Git Official Documentation",
+    "url": "https://git-scm.com/doc",
+    "course_title": "Git Official Guides & Book",
+    "course_url": "https://git-scm.com/book/en/v2"
+  },
+  "docker": {
+    "title": "Docker",
+    "text": "Docker is an open-source platform that enables developers to build, package, and run applications in lightweight, portable containers using OS-level virtualization. Containers package code together with its runtime, system libraries, configuration, and dependencies, guaranteeing consistent execution across local development machines, staging environments, and production cloud infrastructure. Core concepts include Dockerfiles, container images, running containers, port mapping, volume storage persistence, Docker networking, and Docker Compose for orchestrating multi-container local environments. For DevOps and backend engineers, Docker is essential for containerizing microservices, building immutable deployment artifacts, and simplifying local development. Beginners should learn Dockerfile authoring, image building, container execution, port forwarding, and multi-service orchestration with Docker Compose.",
+    "source": "Docker Documentation",
+    "url": "https://docs.docker.com/",
+    "course_title": "Docker Getting Started Guide",
+    "course_url": "https://docs.docker.com/get-started/"
+  },
+  "aws": {
+    "title": "AWS",
+    "text": "Amazon Web Services (AWS) is the world's most comprehensive and broadly adopted cloud computing platform, offering over 200 fully featured services from data centers globally. Key service categories include Compute (EC2, Lambda, ECS, EKS), Storage (S3, EBS), Databases (RDS, DynamoDB, Aurora), Networking (VPC, CloudFront, Route 53), and Security/Identity (IAM). Cloud engineering on AWS involves architecting secure, scalable, highly available, and fault-tolerant architectures following the Well-Architected Framework. For cloud developers and DevOps engineers, AWS knowledge allows deploying resilient distributed applications and automating infrastructure. Beginners should first understand cloud fundamentals, IAM roles and permissions, virtual private clouds (VPCs), EC2 compute instances, and S3 object storage before mastering serverless Lambda functions and managed container orchestration.",
+    "source": "AWS Official Documentation",
+    "url": "https://docs.aws.amazon.com/",
+    "course_title": "AWS Cloud Foundations",
+    "course_url": "https://aws.amazon.com/training/"
+  },
+  "linux": {
+    "title": "Linux",
+    "text": "Linux is an open-source Unix-like operating system kernel that serves as the predominant operating system for cloud servers, containerized workloads, supercomputers, Android devices, and embedded systems. Key competencies include the command-line interface (Bash shell), file system hierarchy, file permissions and ownership (chmod, chown), process management (ps, top, kill), package managers (apt, yum, dnf), systemd service management, environment variables, text processing (grep, sed, awk), and networking utilities (curl, netstat, ssh). For backend developers, DevOps engineers, and system administrators, Linux is the environment in which production services execute and run. Beginners should start with terminal navigation, file manipulation, permission management, and shell scripting, before moving to daemon service configuration, user security, and server performance monitoring.",
+    "source": "Linux Kernel Documentation",
+    "url": "https://docs.kernel.org/",
+    "course_title": "Introduction to Linux",
+    "course_url": "https://training.linuxfoundation.org/training/introduction-to-linux/"
+  },
+  "kubernetes": {
+    "title": "Kubernetes",
+    "text": "Kubernetes (K8s) is an open-source container orchestration platform designed to automate the deployment, scaling, load balancing, and management of containerized applications across distributed clusters of compute nodes. Core abstractions include Pods, Deployments, ReplicaSets, Services (ClusterIP, NodePort, LoadBalancer), Ingress controllers, ConfigMaps, Secrets, Namespaces, and PersistentVolumes. Kubernetes continuously reconciles actual cluster state against declared configuration, self-healing failing containers and autoscaling workloads based on resource utilization. For cloud-native and DevOps engineers, Kubernetes is the industry-standard foundation for orchestrating enterprise microservices. Beginners should first master Docker containerization, then learn kubectl commands, Pod and Deployment manifests, Service networking, and configuration management.",
+    "source": "Kubernetes Documentation",
+    "url": "https://kubernetes.io/docs/home/",
+    "course_title": "Kubernetes Concepts & Tutorials",
+    "course_url": "https://kubernetes.io/docs/tutorials/"
+  },
+  "terraform": {
+    "title": "Terraform",
+    "text": "Terraform is an open-source infrastructure-as-code (IaC) software tool created by HashiCorp that enables cloud architects and DevOps engineers to provision, manage, and version cloud resources declaratively using HashiCorp Configuration Language (HCL). Terraform uses providers to interact with cloud platforms (AWS, Azure, GCP) and manages state to track the mapping between declared configuration and real-world infrastructure. Core commands include terraform init, plan, apply, and destroy. Important practices include modularization, input/output variables, remote state locking with S3 and DynamoDB, and automated plan reviews in CI/CD pipelines. Beginners should first learn HCL syntax, provider configuration, resource declarations, and running plan/apply workflows, before advancing to reusable modules and remote state management.",
+    "source": "Terraform Documentation",
+    "url": "https://developer.hashicorp.com/terraform/docs",
+    "course_title": "Terraform Tutorials & Getting Started",
+    "course_url": "https://developer.hashicorp.com/terraform/tutorials"
+  },
+  "react": {
+    "title": "React",
+    "text": "React is an open-source JavaScript library developed by Meta for building dynamic, component-driven user interfaces. React uses a declarative component model and an in-memory Virtual DOM to reconcile UI updates efficiently with minimal real DOM mutations. Key features include JSX syntax, reusable functional components, unidirectional data flow via props, and React Hooks (useState, useEffect, useMemo, useCallback, useRef) for state and lifecycle management. In modern web engineering, React is the most widely adopted frontend library, powering web applications, single-page applications (SPAs), and mobile apps via React Native. Beginners should first master modern JavaScript (ES6+), then learn JSX, component rendering, props, state management with useState, effect hooks with useEffect, and forms, before progressing to global state (Context/Redux) and routing.",
+    "source": "React Official Documentation",
+    "url": "https://react.dev/learn",
+    "course_title": "React Official Tutorial & Learn",
+    "course_url": "https://react.dev/learn"
+  },
+  "springboot": {
+    "title": "Spring Boot",
+    "text": "Spring Boot is an open-source Java-based framework used to build stand-alone, production-grade Spring applications with minimal manual configuration. It simplifies enterprise Java development through convention-over-configuration, embedded application servers (Tomcat), starter dependencies, and automatic configuration. Key architectural concepts include Dependency Injection (DI) and Inversion of Control (IoC), Spring MVC for REST controllers, Spring Data JPA / Hibernate for object-relational database mapping, and Spring Security for authentication and authorization. For backend software engineers, Spring Boot is the primary enterprise framework for architecting scalable REST APIs and microservices. Beginners should first master core Java and OOP, then learn Spring annotations (@RestController, @Service, @Autowired), building CRUD endpoints, connecting to relational databases with JPA, and writing automated unit/integration tests.",
+    "source": "Spring Boot Reference Documentation",
+    "url": "https://docs.spring.io/spring-boot/index.html",
+    "course_title": "Spring Boot Learning Guides",
+    "course_url": "https://spring.io/guides"
+  },
+  "restapi": {
+    "title": "REST API",
+    "text": "A REST (Representational State Transfer) API is an architectural style for network communication that uses HTTP requests to access and manipulate resources identified by URIs. RESTful architectures leverage standard HTTP methods: GET to retrieve resources, POST to create resources, PUT/PATCH to update resources, and DELETE to remove resources. Communication is stateless, typically exchanging data in JSON format, and conveys operation results via standard HTTP status codes (200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Internal Error). In modern full-stack and backend software development, REST APIs serve as the primary communication bridge between client interfaces and server services. Beginners should learn HTTP methods, URI design principles, JSON serialization, headers, status codes, and input validation, before mastering token-based authentication (JWT), pagination, rate limiting, and API documentation with OpenAPI/Swagger.",
+    "source": "MDN HTTP Overview",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+    "course_title": "MDN Client-Server Overview",
+    "course_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side"
+  },
+  "oopsconcepts": {
+    "title": "OOP Concepts",
+    "text": "Object-Oriented Programming (OOP) is a foundational programming paradigm based on the concept of 'objects', which contain data in the form of fields (attributes) and code in the form of procedures (methods). The four core pillars are Encapsulation (bundling data and methods while restricting direct access to internal state), Abstraction (hiding complex implementation details behind simplified public interfaces), Inheritance (enabling classes to inherit properties and behaviors from existing parent classes), and Polymorphism (allowing entities to take on different forms through method overriding and interface implementation). OOP principles promote modularity, code reusability, testability, and maintainability across large software codebases. Beginners should first practice designing clear class hierarchies, applying access modifiers (private, protected, public), and implementing interfaces, before studying SOLID design principles, design patterns (Factory, Singleton, Strategy), and composition over inheritance.",
+    "source": "Oracle OOP Concepts",
+    "url": "https://docs.oracle.com/javase/tutorial/java/concepts/",
+    "course_title": "Object-Oriented Programming Principles",
+    "course_url": "https://docs.oracle.com/javase/tutorial/java/concepts/"
+  },
+  "dsabasics": {
+    "title": "DSA Basics",
+    "text": "Data Structures and Algorithms (DSA) represents the fundamental science of organizing data efficiently in memory and designing step-by-step procedures to solve computational problems. Essential data structures include linear structures (arrays, linked lists, stacks, queues) and non-linear structures (trees, binary search trees, heaps, hash tables, graphs). Core algorithms include sorting (QuickSort, MergeSort), searching (binary search), tree/graph traversals (BFS, DFS), and algorithmic techniques like two pointers, recursion, and dynamic programming. A critical element of DSA is asymptotic analysis using Big-O notation to evaluate time complexity and space complexity as input size scales. For software engineering interviews and real-world system architecture, DSA proficiency enables developers to write optimized, high-performance code and make sound engineering trade-offs. Beginners should first learn array and string manipulation, Big-O analysis, and linked lists, before progressing to hash maps, stacks/queues, recursion, binary trees, and sorting algorithms.",
+    "source": "Python Data Structures Documentation",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "course_title": "Data Structures & Algorithms Basics",
+    "course_url": "https://docs.python.org/3/tutorial/datastructures.html"
+  },
+  "machinelearning": {
+    "title": "Machine Learning",
+    "text": "Machine Learning (ML) is a branch of artificial intelligence focused on building algorithms that learn patterns from empirical data and make decisions or predictions without being explicitly programmed for every rule. The three primary learning paradigms are Supervised Learning (classification, regression), Unsupervised Learning (clustering, dimensionality reduction), and Reinforcement Learning (agent-reward optimization). Core concepts encompass data preprocessing, feature engineering, train/test validation splits, cross-validation, loss functions, bias-variance tradeoff, and evaluation metrics (accuracy, precision, recall, F1-score, ROC-AUC). Common algorithms include Linear/Logistic Regression, Decision Trees, Random Forests, Gradient Boosted Trees (XGBoost, LightGBM), and Support Vector Machines. In modern industries, ML powers recommendation engines, fraud detection, predictive maintenance, and customer segmentation. Beginners should first master Python, NumPy, Pandas, and Scikit-Learn, understanding model training pipelines, metric evaluation, and hyperparameter tuning.",
+    "source": "Scikit-Learn Machine Learning Documentation",
+    "url": "https://scikit-learn.org/stable/",
+    "course_title": "Machine Learning Tutorials",
+    "course_url": "https://scikit-learn.org/stable/tutorial/index.html"
+  },
+  "dataanalysis": {
+    "title": "Data Analysis",
+    "text": "Data Analysis is the systematic process of inspecting, cleaning, transforming, and modeling data to discover actionable insights, support decision-making, and validate business hypotheses. The data analysis lifecycle includes data extraction (SQL, APIs), data wrangling/cleaning (handling missing values, data type normalization, outlier detection), exploratory data analysis (EDA), statistical aggregation, and data visualization. Common technologies include Python (Pandas, NumPy, Matplotlib, Seaborn), SQL, and business intelligence platforms like Power BI, Tableau, and Excel. For data analysts and business analysts, strong analytical skills allow translating ambiguous business queries into structured quantitative answers. Beginners should first learn data manipulation with SQL and Pandas, summarizing key statistics (mean, median, standard deviation), and creating communicative charts, before advancing to hypothesis testing, correlation analysis, and automated reporting.",
+    "source": "Pandas Data Analysis Documentation",
+    "url": "https://pandas.pydata.org/docs/",
+    "course_title": "Pandas Getting Started",
+    "course_url": "https://pandas.pydata.org/docs/getting_started/index.html"
+  },
+  "pandas": {
+    "title": "Pandas",
+    "text": "Pandas is an essential open-source Python library offering high-performance, easy-to-use data structures and data analysis tools for tabular data. Its core abstractions are the Series (one-dimensional indexed array) and the DataFrame (two-dimensional indexed tabular structure). Key capabilities include reading and writing datasets across diverse formats (CSV, Excel, SQL, JSON, Parquet), handling missing data (NaN), filtering, grouping and aggregation (groupby), merging and joining datasets, pivoting, and time-series manipulation. In data engineering, data science, and business analytics, Pandas is the foundational tool for data munging, exploratory data analysis, and feature preparation for machine learning models. Beginners should start by creating Series and DataFrames, indexing with loc and iloc, and performing column transformations, before moving to groupby aggregations, merge/join operations, and performance optimization with vectorization.",
+    "source": "Pandas Documentation",
+    "url": "https://pandas.pydata.org/docs/",
+    "course_title": "Pandas Official Tutorials",
+    "course_url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/"
+  },
+  "numpy": {
+    "title": "NumPy",
+    "text": "NumPy (Numerical Python) is the foundational package for scientific computing in Python, providing support for large, multidimensional arrays and matrices, along with a comprehensive collection of high-level mathematical functions to operate on these arrays efficiently. At its core is the ndarray object, an n-dimensional homogeneous array backed by optimized C memory structures. Key features include vectorized element-wise arithmetic, broadcasting across differently shaped arrays, linear algebra operations, Fourier transforms, and random number generation. NumPy serves as the fundamental building block underlying virtually all modern Python data science and machine learning libraries including SciPy, Pandas, Scikit-Learn, and PyTorch. Beginners should first learn ndarray creation, indexing and slicing, reshaping, broadcasting rules, and vectorized mathematical operations, before progressing to linear algebra submodules (numpy.linalg) and performance profiling.",
+    "source": "NumPy Documentation",
+    "url": "https://numpy.org/doc/stable/",
+    "course_title": "NumPy Absolute Beginner Guide",
+    "course_url": "https://numpy.org/doc/stable/user/absolute_beginners.html"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "text": "Statistics is the mathematical discipline concerning the collection, analysis, interpretation, presentation, and organization of numerical data. Descriptive statistics summarizes sample data through measures of central tendency (mean, median, mode) and dispersion (variance, standard deviation, interquartile range), alongside frequency distributions. Inferential statistics allows researchers and analysts to deduce properties of an underlying population through probability distributions, hypothesis testing (z-test, t-test, ANOVA, chi-square), p-values, confidence intervals, and regression modeling. In data science, machine learning, and business intelligence, statistical rigor ensures that data patterns represent authentic phenomena rather than random noise. Beginners should first understand probability basics, distributions (Normal, Binomial), and descriptive metrics, before advancing to hypothesis testing, correlation versus causation, Bayesian probability, and statistical experiment design (A/B testing).",
+    "source": "Scipy Statistical Functions Documentation",
+    "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+    "course_title": "Statistics & Probability Guides",
+    "course_url": "https://docs.scipy.org/doc/scipy/tutorial/stats.html"
+  },
+  "powerbi": {
+    "title": "Power BI",
+    "text": "Microsoft Power BI is a premier enterprise business intelligence and data visualization platform that empowers organizations to connect to disparate data sources, transform raw data into relational data models, and author interactive dashboards and operational reports. Key capabilities include Power Query for data extraction, transformation, and loading (ETL), the DAX (Data Analysis Expressions) modeling language for dynamic aggregations and calculated measures, interactive visual filtering, and secure cloud sharing via Power BI Service. In business analysis, finance, and corporate strategy, Power BI bridges the gap between raw database records and executive decision-making. Beginners should first practice connecting to Excel and SQL databases, cleaning tables with Power Query, and creating basic bar, line, and KPI card visualizations, before mastering DAX measures (CALCULATE, RELATED, SUMX), star schema data modeling, and row-level security.",
+    "source": "Microsoft Power BI Documentation",
+    "url": "https://learn.microsoft.com/en-us/power-bi/",
+    "course_title": "Microsoft Power BI Learning Modules",
+    "course_url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+  },
+  "tableau": {
+    "title": "Tableau",
+    "text": "Tableau is an industry-leading visual analytics and business intelligence platform designed to transform complex relational and unstructured data into intuitive, interactive dashboards, charts, and visual stories. Driven by VizQL technology, Tableau translates drag-and-drop user actions into optimized database queries in real time. Core features include connecting to diverse live and extracted data sources, calculated fields, Level of Detail (LOD) expressions, parameters, table calculations, and dynamic dashboard actions. For business analysts, data scientists, and reporting engineers, Tableau provides the ability to communicate nuanced trends and patterns compellingly to stakeholders. Beginners should first learn dimension and measure distinctions, building basic worksheets (scatter plots, heat maps, geographic maps), and assembling interactive dashboards, before advancing to LOD expressions (FIXED, INCLUDE, EXCLUDE), advanced calculated fields, and dashboard performance optimization.",
+    "source": "Tableau Official Documentation",
+    "url": "https://www.tableau.com/support/help",
+    "course_title": "Tableau Starter Guides & Training",
+    "course_url": "https://www.tableau.com/learn/training"
+  },
+  "excel": {
+    "title": "Excel",
+    "text": "Microsoft Excel is the world's most pervasive spreadsheet application, widely used in business, finance, accounting, data analysis, and administration for tabular calculation, data visualization, and financial modeling. Key features include an extensive library of mathematical, statistical, logical, and lookup formulas (XLOOKUP, VLOOKUP, INDEX/MATCH, SUMIFS, COUNTIFS, IF/IFS), Pivot Tables and Pivot Charts for dynamic aggregation, Conditional Formatting, Data Validation, Power Query for automated data extraction, and VBA macros for repetitive task automation. For data analysts and corporate professionals, Excel serves as an indispensable tool for fast exploratory analysis, financial statements, and business summaries. Beginners should first master cell referencing, sorting, filtering, and standard formulas, then advance to Pivot Tables, multi-condition lookups, charting, Power Query transformations, and dashboard assembly.",
+    "source": "Microsoft Excel Support & Functions",
+    "url": "https://support.microsoft.com/en-us/excel",
+    "course_title": "Microsoft Excel Video Training",
+    "course_url": "https://support.microsoft.com/en-us/office/excel-video-training-9bc05390-e94c-46af-a5b3-d7c22f6990bb"
+  },
+  "networking": {
+    "title": "Networking",
+    "text": "Computer Networking is the discipline governing the interconnection of computing devices to exchange data, resources, and services over wired and wireless communication channels. Core architectural concepts encompass the OSI 7-layer and TCP/IP 4-layer network models, IP addressing (IPv4, IPv6), subnetting, routing protocols (BGP, OSPF), domain name resolution (DNS), Dynamic Host Configuration Protocol (DHCP), transport protocols (TCP reliable transmission vs. UDP low-latency datagrams), and secure application protocols (HTTP/HTTPS, SSH, TLS/SSL). In software engineering, cloud architecture, and cybersecurity, networking fundamentals are crucial for designing low-latency distributed APIs, configuring Virtual Private Clouds (VPCs), and implementing firewalls. Beginners should first understand IP address structure, MAC addresses, switches vs. routers, and TCP handshakes, before advancing to subnet calculation, firewall rules, network packet analysis with Wireshark, and cloud VPC peering.",
+    "source": "Cloudflare Network Learning Center",
+    "url": "https://www.cloudflare.com/learning/network-layer/what-is-networking/",
+    "course_title": "Computer Networking Fundamentals",
+    "course_url": "https://www.cloudflare.com/learning/"
+  },
+  "tcpip": {
+    "title": "TCP/IP",
+    "text": "The TCP/IP (Transmission Control Protocol / Internet Protocol) suite is the foundational communication protocol architecture powering the global Internet and modern computer networks. Organized into four functional layers (Network Interface, Internet, Transport, and Application), it specifies how data should be packetized, addressed, transmitted, routed, and received across interconnected networks. IP handles logical host addressing and packet routing across boundaries, while TCP provides reliable, connection-oriented, ordered byte-stream delivery with flow control and congestion avoidance through three-way handshakes (SYN, SYN-ACK, ACK). In systems engineering, DevOps, and cybersecurity, understanding TCP/IP allows developers to diagnose socket connection leaks, optimize network throughput, and configure secure firewall routing. Beginners should first study the four-layer stack, IP packet anatomy, port numbers, and the TCP handshake, before learning socket programming, TCP windowing, and diagnosing packet drops.",
+    "source": "IETF TCP/IP Standards & Documentation",
+    "url": "https://www.ietf.org/",
+    "course_title": "TCP/IP Protocol Suite Overview",
+    "course_url": "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/"
+  },
+  "siem": {
+    "title": "SIEM",
+    "text": "Security Information and Event Management (SIEM) is a centralized cybersecurity architecture that aggregates, normalizes, analyzes, and correlates security event logs generated across enterprise IT environments (firewalls, servers, endpoints, identity providers, and cloud services). Key features include real-time security event correlation, automated threat detection, incident alerting, security compliance reporting, and security forensics. Modern SIEM platforms like Splunk, Microsoft Sentinel, and Elastic Security integrate machine learning for User and Entity Behavior Analytics (UEBA) to identify anomalies indicative of cyber threats, credential misuse, or malware. For cybersecurity analysts and SOC (Security Operations Center) engineers, SIEM proficiency is vital for identifying, triaging, and responding to cyber incidents promptly. Beginners should first understand syslog protocols, event log formats (Windows Event Logs, Linux auth.log), and basic query syntax, before moving to correlation rule authoring, alert triage, and incident response playbooks.",
+    "source": "NIST Computer Security Incident Handling Guide",
+    "url": "https://csrc.nist.gov/publications/detail/sp/800-61/rev-2/final",
+    "course_title": "SIEM & SOC Fundamentals",
+    "course_url": "https://learn.microsoft.com/en-us/training/modules/intro-to-azure-sentinel/"
+  },
+  "iam": {
+    "title": "IAM",
+    "text": "Identity and Access Management (IAM) is the foundational security discipline and technology framework ensuring that the right digital identities have appropriate access to authorized technology resources under specified conditions. Key concepts encompass Identification, Authentication (passwords, Multi-Factor Authentication / MFA), Authorization (Role-Based Access Control / RBAC, Attribute-Based Access Control / ABAC), identity federation (SAML 2.0, OpenID Connect, OAuth 2.0), and the Principle of Least Privilege. In cloud platforms such as AWS IAM and Azure Active Directory (Entra ID), IAM governs policies, roles, service principals, and granular permission boundaries for applications and human operators. For cloud engineers and cybersecurity professionals, rigorous IAM design is the frontline defense against unauthorized privilege escalation and data breaches. Beginners should first learn user/group/role distinctions, password security, and RBAC, before progressing to JSON policy authoring, OAuth 2.0 flows, token exchange, and automated identity governance.",
+    "source": "AWS IAM Documentation",
+    "url": "https://docs.aws.amazon.com/iam/",
+    "course_title": "AWS Identity & Access Management Guides",
+    "course_url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+  },
+  "owasp": {
+    "title": "OWASP",
+    "text": "The Open Web Application Security Project (OWASP) is an international non-profit foundation dedicated to improving the security of software applications. OWASP is globally renowned for authoring the 'OWASP Top 10', an authoritative consensus ranking of the most critical security risks facing web applications today (including Broken Access Control, Cryptographic Failures, Injection flaws such as SQLi and XSS, Insecure Design, and Security Misconfiguration). For software engineers, security auditors, and penetration testers, OWASP standards guide secure coding practices, automated security testing (SAST/DAST), code reviews, and vulnerability remediation. Beginners should first study the OWASP Top 10 vulnerabilities, understand how attacks like SQL injection and cross-site scripting occur, and practice implementing secure coding countermeasures such as parameterized queries, input sanitization, and output encoding.",
+    "source": "OWASP Official Foundation",
+    "url": "https://owasp.org/www-project-top-ten/",
+    "course_title": "OWASP Top 10 Guides & Remediation",
+    "course_url": "https://owasp.org/www-project-top-ten/"
+  },
+  "activedirectory": {
+    "title": "Active Directory",
+    "text": "Active Directory (AD) is Microsoft's directory service for Windows domain networks, providing centralized identity management, user authentication, authorization, and computer resource configuration across enterprise networks. Key concepts include Domain Controllers, Forests, Trees, Domains, Organizational Units (OUs), Group Policy Objects (GPOs), Kerberos authentication, and LDAP (Lightweight Directory Access Protocol). Active Directory enables systems administrators to enforce security baselines, deploy software, manage credentials, and control access permissions across thousands of client workstations and servers from a central management console. In systems administration, corporate IT, and enterprise cybersecurity, AD administration is central to workplace infrastructure. Beginners should first learn domains, user accounts, security groups, and OU hierarchies, before mastering Group Policy configuration, Kerberos authentication troubleshooting, and Azure Active Directory (Microsoft Entra ID) cloud hybrid synchronization.",
+    "source": "Microsoft Active Directory Documentation",
+    "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services",
+    "course_title": "Active Directory Fundamentals",
+    "course_url": "https://learn.microsoft.com/en-us/training/modules/introduction-to-ad-ds/"
+  },
+  "figma": {
+    "title": "Figma",
+    "text": "Figma is an industry-leading collaborative, cloud-based interface design, wireframing, and prototyping tool used by UI/UX designers, product managers, and frontend developers worldwide. Operating entirely in the browser and across desktop clients, Figma enables real-time synchronous design collaboration. Key features include vector graphic editing, reusable Component systems with Variants, Auto Layout for responsive layout emulation, Design Tokens, styles (typography, color, elevation), interactive clickable prototyping, and Dev Mode for inspecting CSS properties and design tokens. For frontend engineers and UI/UX designers, Figma proficiency ensures seamless developer handoff and cohesive design system execution. Beginners should first learn frames, shapes, typography, and constraints, before advancing to Auto Layout, component variant architecture, interactive state prototypes, and design system governance.",
+    "source": "Figma Official Help & Documentation",
+    "url": "https://help.figma.com/hc/en-us",
+    "course_title": "Figma Learn & Tutorials",
+    "course_url": "https://help.figma.com/hc/en-us/categories/360002051613-Get-started"
+  },
+  "uiux": {
+    "title": "UI/UX",
+    "text": "UI/UX Design represents the dual disciplines of User Experience (UX) design and User Interface (UI) design, focused on creating digital products that are intuitive, accessible, efficient, and visually compelling. UX design encompasses the underlying research, user personas, information architecture, journey mapping, wireframing, and usability testing to solve user problems effectively. UI design focuses on the visual and interactive surface of the product: typography, color theory, component hierarchy, iconography, micro-interactions, responsive behavior, and accessibility compliance (WCAG). Together, UI/UX ensures that software is both functional and delightful to operate. Beginners should first study design heuristics, information hierarchy, and user research methodologies, then practice creating low-fidelity wireframes, translating them into high-fidelity UI prototypes in Figma, and conducting iterative usability evaluations with real users.",
+    "source": "Nielsen Norman Group UX Research",
+    "url": "https://www.nngroup.com/articles/",
+    "course_title": "UX Design Fundamentals",
+    "course_url": "https://www.interaction-design.org/literature/topics/ux-design"
+  },
+  "cicd": {
+    "title": "CI/CD",
+    "text": "CI/CD (Continuous Integration and Continuous Delivery / Continuous Deployment) is a foundational DevOps engineering methodology that automates the building, testing, validation, and deployment of software changes into production environments. Continuous Integration ensures that developers merge code changes frequently into a shared repository, triggering automated builds and unit test suites to detect regressions early. Continuous Delivery automates the release pipeline so that tested artifacts can be deployed to staging or production with minimal manual intervention. Common CI/CD tools include GitHub Actions, GitLab CI, Jenkins, and AWS CodePipeline. For software engineers and DevOps specialists, CI/CD pipelines guarantee software quality, reduce release risk, and accelerate delivery velocity. Beginners should first learn automated testing and GitHub Actions workflow syntax (.github/workflows), authoring pipelines to run linting and unit tests on every Pull Request, before learning automated container builds and zero-downtime deployment strategies.",
+    "source": "GitHub Actions Documentation",
+    "url": "https://docs.github.com/en/actions",
+    "course_title": "CI/CD Concepts with GitHub Actions",
+    "course_url": "https://docs.github.com/en/actions/learn-github-actions/understanding-github-actions"
+  },
+  "csharp": {
+    "title": "C#",
+    "text": "C# (C-Sharp) is a modern, object-oriented, strongly typed programming language developed by Microsoft as part of the open-source, cross-platform .NET ecosystem. C# combines the power of C++ with the productivity of managed runtime environments, featuring garbage collection, type safety, LINQ (Language Integrated Query) for native data querying, asynchronous programming via async/await, pattern matching, records, and memory management via spans. C# is widely used to develop enterprise backend web services (ASP.NET Core), cloud applications on Azure, desktop applications, and cross-platform video games via Unity. For software engineers, C# offers enterprise-grade performance and clean architecture. Beginners should first learn C# syntax, object-oriented principles, collections, and LINQ, before advancing to building ASP.NET Core Web APIs, entity modeling with Entity Framework Core, and dependency injection.",
+    "source": "Microsoft C# Documentation",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "course_title": "C# Official Tutorials",
+    "course_url": "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/"
+  },
+  "cpp": {
+    "title": "C++",
+    "text": "C++ is a high-performance, general-purpose systems programming language that extends C with object-oriented, generic, and functional programming features. Renowned for its zero-cost abstractions, deterministic resource management via RAII (Resource Acquisition Is Initialization), direct memory management via pointers, and native hardware access, C++ is the language of choice for performance-critical software including game engines (Unreal Engine), operating systems, database storage engines, financial high-frequency trading platforms, and embedded robotics. Key features include templates, the Standard Template Library (STL: vectors, maps, algorithms), smart pointers (unique_ptr, shared_ptr), move semantics, and multithreading. Beginners should first master basic syntax, memory addresses, pointers, and references, before learning RAII, custom class constructors/destructors, STL data structures, and modern C++ features (C++17/20).",
+    "source": "C++ Reference Documentation",
+    "url": "https://en.cppreference.com/w/",
+    "course_title": "Learn C++ Tutorials",
+    "course_url": "https://www.learncpp.com/"
+  },
+  "typescript": {
+    "title": "TypeScript",
+    "text": "TypeScript is an open-source, strongly typed superset of JavaScript developed by Microsoft that compiles down to clean, standards-compliant JavaScript. By introducing static typing, TypeScript enables compile-time type verification, rich code autocompletion, refactoring safety, and self-documenting codebases across frontend and backend applications. Key capabilities include type annotations, interfaces, custom type aliases, generics, union and intersection types, enums, utility types (Partial, Pick, Omit), and strict null checking. In modern software engineering, TypeScript has become the standard for large-scale web applications, adopted across major frameworks including React, Angular, Vue, and Node.js backends. Beginners should first master modern JavaScript, then learn basic type primitives, interfaces, function signatures, and union types, before progressing to generics, utility types, and integrating TypeScript with React or Node.js.",
+    "source": "TypeScript Official Documentation",
+    "url": "https://www.typescriptlang.org/docs/",
+    "course_title": "TypeScript Handbook & Getting Started",
+    "course_url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+  },
+  "django": {
+    "title": "Django",
+    "text": "Django is a high-level, 'batteries-included' open-source Python web framework designed to encourage rapid development and clean, pragmatic design. Built around the Model-View-Template (MVT) architecture, Django provides a robust suite of native tools including an Object-Relational Mapper (ORM), automated database migrations, a secure authentication system, an automatically generated admin dashboard, and cross-site request forgery (CSRF) protection. Extended with Django REST Framework (DRF), it is widely utilized to build scalable, secure RESTful web APIs for web and mobile frontends. Beginners should first learn Django project structure, defining models, running migrations, URL routing, and view functions, before advancing to building REST APIs with Django REST Framework, authentication, and database query optimization.",
+    "source": "Django Official Documentation",
+    "url": "https://docs.djangoproject.com/",
+    "course_title": "Django Official Getting Started Tutorial",
+    "course_url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/"
+  },
+  "fastapi": {
+    "title": "FastAPI",
+    "text": "FastAPI is a modern, high-performance web framework for building APIs with Python 3.8+ based on standard Python type hints and the Starlette / Pydantic ecosystem. Known for its speed, FastAPI achieves performance on par with NodeJS and Go through native asynchronous programming (async/await). Key features include automatic interactive API documentation generation (Swagger UI and ReDoc), automatic request validation and serialization via Pydantic models, dependency injection, and native OAuth2/JWT security utilities. In modern software and AI engineering, FastAPI is the top framework for serving machine learning models, microservices, and asynchronous web backends. Beginners should first learn Python type hints and async/await syntax, then practice creating route endpoints, Pydantic schemas, path/query parameters, and dependency injection, before deploying production applications with Uvicorn.",
+    "source": "FastAPI Documentation",
+    "url": "https://fastapi.tiangolo.com/",
+    "course_title": "FastAPI Official Tutorial",
+    "course_url": "https://fastapi.tiangolo.com/tutorial/"
+  },
+  "problemsolving": {
+    "title": "Problem Solving",
+    "text": "Problem Solving in software engineering is the methodical ability to take ambiguous requirements, algorithmic hurdles, or software bugs and break them down into structured, testable components to reach optimal solutions. The engineering problem-solving process begins with understanding problem constraints and edge cases, abstracting domain concepts, formulating step-by-step algorithms, evaluating time and space tradeoffs, and methodically debugging unexpected states using log traces and debugger tools. This fundamental capability transcends specific programming languages and tooling, forming the primary determinant of software engineering competency. Beginners should practice decomposing word problems into pseudocode, writing unit test cases to capture edge cases, and methodically isolating bugs through evidence-based debugging rather than guesswork.",
+    "source": "Software Engineering Problem Solving Principles",
+    "url": "https://docs.python.org/3/tutorial/index.html",
+    "course_title": "Algorithmic Problem Solving",
+    "course_url": "https://docs.python.org/3/tutorial/"
+  },
+  "communication": {
+    "title": "Communication",
+    "text": "Technical Communication is the essential professional capability to explain complex engineering concepts, design decisions, trade-offs, and project updates clearly and concisely to diverse stakeholders (fellow developers, product managers, executive leaders, and non-technical clients). Key modalities include writing comprehensive README files, authoring detailed architectural decision records (ADRs), conducting constructive pull request code reviews, documenting REST APIs, presenting sprint demos, and asking precise technical questions. Strong communication ensures that engineering teams collaborate effectively, eliminate misunderstandings, and align technical implementations with business objectives. Beginners should practice writing clear commit messages, explaining their code's architecture out loud to peers, and authoring clean technical documentation for every project they build.",
+    "source": "Technical Writing & Communication Guidelines",
+    "url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines",
+    "course_title": "Google Technical Writing Courses",
+    "course_url": "https://developers.google.com/tech-writing"
+  }
+};
+
+const aliases = {
+  "java": "java",
+  "mysql": "mysql",
+  "html": "html",
+  "html5": "html",
+  "css": "css",
+  "css3": "css",
+  "javascript": "javascript",
+  "js": "javascript",
+  "tensorflow": "tensorflow",
+  "tf": "tensorflow",
+  "pytorch": "pytorch",
+  "firebase": "firebase",
+  "postgresql": "postgresql",
+  "postgres": "postgresql",
+  "mongodb": "mongodb",
+  "mongo": "mongodb",
+  "flask": "flask",
+  "nodejs": "nodejs",
+  "node.js": "nodejs",
+  "node": "nodejs",
+  "msoffice": "msoffice",
+  "ms office": "msoffice",
+  "microsoft office": "msoffice",
+  "office": "msoffice",
+  "deeplearning": "deeplearning",
+  "deep learning": "deeplearning",
+  "dl": "deeplearning",
+  "artificialintelligence": "artificialintelligence",
+  "artificial intelligence": "artificialintelligence",
+  "ai": "artificialintelligence",
+  "python": "python",
+  "python3": "python",
+  "sql": "sql",
+  "git": "git",
+  "github": "git",
+  "docker": "docker",
+  "aws": "aws",
+  "linux": "linux",
+  "kubernetes": "kubernetes",
+  "k8s": "kubernetes",
+  "terraform": "terraform",
+  "react": "react",
+  "reactjs": "react",
+  "react.js": "react",
+  "springboot": "springboot",
+  "spring boot": "springboot",
+  "restapi": "restapi",
+  "rest api": "restapi",
+  "rest": "restapi",
+  "oopsconcepts": "oopsconcepts",
+  "oops": "oopsconcepts",
+  "oop": "oopsconcepts",
+  "oop concepts": "oopsconcepts",
+  "object oriented programming": "oopsconcepts",
+  "dsabasics": "dsabasics",
+  "dsa": "dsabasics",
+  "dsa basics": "dsabasics",
+  "data structures": "dsabasics",
+  "data structures and algorithms": "dsabasics",
+  "machinelearning": "machinelearning",
+  "machine learning": "machinelearning",
+  "ml": "machinelearning",
+  "dataanalysis": "dataanalysis",
+  "data analysis": "dataanalysis",
+  "pandas": "pandas",
+  "numpy": "numpy",
+  "statistics": "statistics",
+  "powerbi": "powerbi",
+  "power bi": "powerbi",
+  "tableau": "tableau",
+  "excel": "excel",
+  "microsoft excel": "excel",
+  "networking": "networking",
+  "tcpip": "tcpip",
+  "tcp/ip": "tcpip",
+  "siem": "siem",
+  "iam": "iam",
+  "owasp": "owasp",
+  "activedirectory": "activedirectory",
+  "active directory": "activedirectory",
+  "figma": "figma",
+  "uiux": "uiux",
+  "ui/ux": "uiux",
+  "cicd": "cicd",
+  "ci/cd": "cicd",
+  "csharp": "csharp",
+  "c#": "csharp",
+  "cpp": "cpp",
+  "c++": "cpp",
+  "typescript": "typescript",
+  "ts": "typescript",
+  "django": "django",
+  "fastapi": "fastapi",
+  "problemsolving": "problemsolving",
+  "problem solving": "problemsolving",
+  "communication": "communication"
+};
+
+function getSkillKnowledge(rawName){
+  const clean = String(rawName || '').trim();
+  if (!clean) {
+    return {
+      title: 'Skill',
+      text: 'Detailed technical overview for this skill.',
+      source: 'Technical Documentation',
+      url: 'https://devdocs.io/',
+      course_title: 'Learning Tutorials',
+      course_url: 'https://www.freecodecamp.org/'
+    };
+  }
+  const cleanKey = clean.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const canonical = aliases[cleanKey] || aliases[clean.toLowerCase()] || cleanKey;
+  if (knowledge[canonical]) {
+    return knowledge[canonical];
+  }
+  const capTitle = clean.split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return {
+    title: capTitle,
+    text: `${capTitle} is an important technical competency identified in your professional skill profile and career development requirements. It is widely applied across modern software engineering, systems architecture, and industry workflows to solve specialized domain challenges, improve workflow efficiency, and implement reliable system functionality. Key features of ${capTitle} include its specialized syntax or operating standards, standard libraries, integration APIs, and ecosystem utilities. In practical development, working with ${capTitle} involves understanding its core conventions, configuring development environments, handling edge cases, and connecting it with related databases, backend services, or frontend interfaces. For beginners, the recommended starting path is mastering core fundamentals, practical setup, and hands-on sample exercises before advancing to real-world project implementation, performance optimization, and testing.`,
+    source: `${capTitle} Documentation`,
+    url: 'https://devdocs.io/#q=' + encodeURIComponent(clean),
+    course_title: `${capTitle} Tutorials & Learning`,
+    course_url: 'https://www.freecodecamp.org/news/search/?query=' + encodeURIComponent(clean)
+  };
+}
+
+function render(){
+  const analysis=getAnalysis();
+  const skills=normaliseSkills(analysis);
+  const root=document.getElementById("skills");
+  if(!skills.length){
+    root.innerHTML='<div class="empty">No analyzed resume skills are available for this account yet. Complete Resume Analysis first.</div>';
+    return;
+  }
+  root.innerHTML=skills.map((skill,i)=>{
+    const info = getSkillKnowledge(skill);
+    const cleanId = key(info.title || skill);
+    return `<article class="skill-card" id="skill-${cleanId}">
+      <div class="skill-title">
+        <div class="skill-number">${i+1}</div>
+        <h2>${escapeHTML(info.title)}</h2>
+      </div>
+      <p>${escapeHTML(info.text)}</p>
+      <div class="source">
+        <div style="margin-bottom:6px">
+          <strong style="color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:0.5px">Reference: </strong>
+          <a href="${escapeHTML(info.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">Open reference ↗ <span style="font-weight:normal;color:#62716c">(${escapeHTML(info.source)})</span></a>
+        </div>
+        ${info.course_url ? `<div>
+          <strong style="color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:0.5px">Course / Learning: </strong>
+          <a href="${escapeHTML(info.course_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">Open course ↗ <span style="font-weight:normal;color:#62716c">(${escapeHTML(info.course_title)})</span></a>
+        </div>` : ''}
+      </div>
+    </article>`;
+  }).join("");
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetSkill = urlParams.get('skill') || window.location.hash.replace('#skill-', '');
+    if (targetSkill) {
+      const targetId = 'skill-' + key(targetSkill);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.style.outline = '2px solid var(--green)';
+          targetEl.style.transition = 'outline 0.3s ease';
+          setTimeout(() => { targetEl.style.outline = ''; }, 2500);
+        }, 120);
+      }
+    }
+  } catch(e) {}
+}
+
+function profile(){
+  const keys=["careerAI_currentUser","careerAI_user","careerAIUser","currentUser","loggedInUser","studentUser","student","user"];
+  for(const k of keys){const v=safeJSON(k);if(v)return v}
+  return null;
+}
+async function renderProfile(){
+  const u=profile()||{};
+  const name=u.name||u.fullName||u.full_name||u.username||u.email||"CareerAI User";
+  const role=u.role||u.careerGoal||u.careerInterest||u.targetRole||u.jobRole||"Student";
+  if(document.getElementById("profileName"))document.getElementById("profileName").textContent=name;
+  if(document.getElementById("profileRole"))document.getElementById("profileRole").textContent=role;
+
+  const userId=u.id||u.user_id||u.userId||localStorage.getItem("careerAIUserId")||localStorage.getItem("userId")||"guest";
+  const photoKey="careerAI_profile_photo_"+userId;
+  let photo="";
+
+  try{
+    const db=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open("careerAIProfileDB",1);
+      req.onupgradeneeded=()=>{
+        if(!req.result.objectStoreNames.contains("profilePhotos"))req.result.createObjectStore("profilePhotos");
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    photo=await new Promise((resolve,reject)=>{
+      const tx=db.transaction("profilePhotos","readonly");
+      const req=tx.objectStore("profilePhotos").get(photoKey);
+      req.onsuccess=()=>resolve(req.result||"");
+      req.onerror=()=>reject(req.error);
+    });
+    db.close();
+  }catch(e){}
+
+  if(!photo)photo=localStorage.getItem(photoKey)||u.profilePhoto||u.profile_photo||u.photo||u.image||"";
+
+  const avatar=document.getElementById("profileAvatar");
+  if(avatar){
+    if(photo)avatar.innerHTML=`<img src="${escapeHTML(photo)}" alt="Profile photo">`;
+    else avatar.innerHTML='<i class="ri-user-line"></i>';
+  }
+}
+renderProfile();
+
+render();
+</script>
+</body>
+</html>

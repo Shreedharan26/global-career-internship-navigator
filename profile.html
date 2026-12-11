@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerAI | Profile</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{
+  --green:#075c4c;--green2:#0b8069;--green3:#dff3ed;--green4:#eff9f5;
+  --ink:#17211f;--muted:#66736f;--line:#dfe7e4;--bg:#f6f8f7;
+  --blue:#1264d9;--white:#fff;--danger:#b42318;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:var(--font-primary);color:var(--ink);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+body{overflow-x:hidden}
+.app{min-height:100vh;display:flex}
+
+/* EXACT DASHBOARD SIDEBAR */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:224px;background:#fff;
+  border-right:1px solid var(--line);z-index:20;display:flex;flex-direction:column;
+  transition:width .22s ease
+}
+.brand{
+  height:82px;border-bottom:1px solid var(--line);padding:17px 20px;
+  display:flex;align-items:center;gap:10px
+}
+.brand-mark{width:37px;height:37px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand-copy strong{font-size:22px;letter-spacing:-1px;display:block}
+.brand-copy span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.nav{padding:14px 15px;display:flex;flex-direction:column;gap:3px}
+.nav a{
+  height:44px;flex:0 0 44px;padding:0 12px;display:flex;align-items:center;gap:13px;
+  font-size:13px;color:#35423e;border-left:3px solid transparent
+}
+.nav a:hover{background:#f2f7f5}
+.nav a.active{background:var(--green);color:#fff;border-left-color:#0b8069}
+.nav-icon{width:18px;text-align:center;font-size:16px}
+.nav-divider{display:none}
+.side-bottom{margin-top:auto;padding:0 14px 18px}
+.side-bottom a{
+  height:40px;padding:0 12px;display:flex;align-items:center;gap:12px;
+  font-size:13px;color:#52605b
+}
+.side-bottom a:hover{background:#f2f7f5}
+.side-bottom .logout{color:#9a3c3c}
+
+/* EXACT DASHBOARD TOPBAR */
+.main{margin-left:224px;width:calc(100% - 224px);min-width:0;transition:margin-left .22s ease,width .22s ease;padding:0 0 70px}
+.topbar{
+  height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;padding:0 22px;gap:15px;position:sticky;top:0;z-index:15
+}
+.menu-toggle{
+  width:42px;height:42px;flex:0 0 42px;border:1px solid #d8e1de;background:#fff;
+  border-radius:2px;display:grid;place-items:center;padding:0;cursor:pointer
+}
+.menu-bars{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between}
+.menu-bars i{height:2px;width:21px;background:#20332e;border-radius:1px;display:block;transition:.2s}
+.search{
+  height:43px;flex:1;max-width:560px;min-width:220px;border:1px solid #ccd8d4;
+  background:#fff;display:flex;align-items:center
+}
+.search-icon{width:43px;text-align:center;font-size:19px;color:#55645f}
+.search input{border:0;outline:0;width:100%;font-size:14px;color:var(--ink)}
+.search input::placeholder{color:#7b8884}
+.topnav{margin-left:auto;display:flex;align-items:center;height:100%;gap:20px;white-space:nowrap}
+.topnav a{
+  height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:4px;font-size:12px;color:#52605c;border-bottom:3px solid transparent
+}
+.topnav a.active{color:var(--green);border-bottom-color:var(--green)}
+.topnav .ico{font-size:17px;line-height:1}
+.profile-mini{
+  display:flex;align-items:center;gap:10px;padding:6px 9px;width:190px;min-width:190px;
+  height:56px;border:1px solid #d8e2de;border-radius:2px;background:#fff;overflow:hidden
+}
+.profile-mini .avatar{
+  width:42px;height:42px;min-width:42px;border-radius:2px;background:var(--green);
+  color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden
+}
+.profile-mini .avatar img{width:100%;height:100%;object-fit:cover;border-radius:2px;display:block}
+.profile-mini strong{display:block;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-mini span{display:block;font-size:11px;line-height:1.2;margin-top:4px;color:#687570;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* PROFILE CONTENT — same font sizing scale as dashboard */
+.content{padding:18px 24px 30px;width:100%;max-width:none;margin:0 auto}
+.wrap{width:min(1180px,92%);margin:0 auto}
+.page-head{padding:8px 0 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.page-head h1{margin:0;font-size:29px;letter-spacing:-1.2px}
+.page-head p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);box-shadow:0 3px 12px rgba(0,55,43,.025)}
+.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-head h2{margin:0;font-size:17px}
+.panel-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+.panel-body{padding:19px}
+.photo-panel{padding:18px}.photo-row{display:flex;align-items:center;gap:15px}
+.photo{width:92px;height:92px;border:1px solid var(--line);background:#edf4f1;display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.photo .placeholder{font-size:30px;color:var(--green);font-weight:900}
+.photo-info h3{font-size:16px;margin:0 0 5px}
+.photo-info p{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 0 11px}
+.photo-actions{display:flex;gap:7px}
+.btn-small{border:1px solid var(--line);background:#fff;padding:9px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.btn-small.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-small.danger{color:var(--danger)}
+.section{margin-bottom:16px}.section:last-child{margin-bottom:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:#44544e;text-transform:uppercase;letter-spacing:.35px}
+.field label span{font-weight:600;text-transform:none;letter-spacing:0;color:#8a9691}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid #d5dfdb;background:#fff;color:#1b2824;padding:11px 12px;
+  outline:none;border-radius:0;font-size:13.5px;transition:border-color .15s,box-shadow .15s
+}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 2px rgba(8,125,98,.08)}
+.hint{font-size:11.5px;color:#7a8782;margin-top:2px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{
+  display:grid;grid-template-columns:20px 1fr;align-items:center;gap:10px;border:1px solid var(--line);
+  padding:14px 16px;background:#fff;font-size:13px;font-weight:700;line-height:1.3;min-height:52px;cursor:pointer
+}
+.check:hover{background:#f6faf8;border-color:#c8d8d2}
+.check input{width:17px;height:17px;margin:0;accent-color:var(--green)}
+.interest-box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.interest-message{font-size:12.5px;color:#52605c;line-height:1.55;margin-bottom:11px}
+.interest-input-row{display:flex;gap:8px}
+.interest-input-row input{flex:1;min-width:0;border:1px solid #d5dfdb;background:#fff;color:#1b2824;padding:11px 12px;outline:none;border-radius:0;font-size:13.5px}
+.interest-input-row input:focus{border-color:var(--green2);box-shadow:0 0 0 2px rgba(8,125,98,.08)}
+.interest-input-row .btn-small{min-width:66px}
+.interest-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;min-height:0}
+.interest-tag{display:inline-flex;align-items:center;gap:8px;background:var(--green3);border:1px solid #c7e3da;color:var(--green);padding:7px 10px;font-size:12px;font-weight:800}
+.interest-tag button{border:0;background:transparent;color:var(--green);font-size:15px;line-height:1;padding:0;cursor:pointer}
+
+.right{display:flex;flex-direction:column;gap:16px}
+.completion{padding:18px}.completion-title{display:flex;justify-content:space-between;align-items:center}
+.completion-title b{font-size:14px}.percent{font-size:22px;font-weight:900;color:var(--green)}
+.bar{height:7px;background:#e7eeeb;margin:12px 0}.bar i{display:block;height:100%;background:var(--green);width:0}
+.complete-list{display:grid;gap:8px;margin-top:12px}.complete-list div{font-size:12px;line-height:1.45;color:#5c6a64;display:flex;gap:8px}.complete-list b{color:var(--green)}
+.side-note{padding:17px}.side-note h3{font-size:14px;margin:0 0 8px}
+.side-note p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
+.side-note ul{padding-left:18px;margin:9px 0 0;color:#5c6a64;font-size:12px;line-height:1.75}
+.actions{
+  position:sticky;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  padding:12px 4%;display:flex;justify-content:flex-end;gap:8px;z-index:20
+}
+.action{min-width:118px;height:42px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:800;cursor:pointer}
+.action.save{background:var(--green);border-color:var(--green);color:#fff}.action.reset{color:#56645e}
+.status{position:fixed;right:22px;bottom:70px;background:#173b32;color:#fff;padding:11px 16px;font-size:12.5px;display:none;z-index:30;box-shadow:0 8px 25px rgba(0,0,0,.15)}
+.status.show{display:block}.required{color:#b42318}.error{color:var(--danger)!important}
+
+/* CLOSED = full page; OPEN = sidebar + X */
+.app.sidebar-closed .sidebar{width:0;min-width:0;overflow:hidden;border-right:0}
+.app.sidebar-closed .main{margin-left:0;width:100%;max-width:none}
+.app.sidebar-closed .menu-bars i:nth-child(1),
+.app.sidebar-closed .menu-bars i:nth-child(2),
+.app.sidebar-closed .menu-bars i:nth-child(3){transform:none;opacity:1}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(2){opacity:0}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+@media(max-width:1100px){
+  .topnav{gap:15px}.layout{grid-template-columns:minmax(0,1fr) 280px}
+}
+@media(max-width:820px){
+  .sidebar{width:224px}
+  .main{margin-left:224px;width:calc(100% - 224px)}
+  .topbar{padding:0 15px}.topnav a span:last-child{display:none}.topnav{gap:13px}
+  .profile-mini{min-width:48px;width:48px;padding:3px;justify-content:center}
+  .profile-mini>div:last-child{display:none}
+  .profile-mini .avatar{width:40px;height:40px}
+  .layout{grid-template-columns:1fr}.right{display:grid;grid-template-columns:1fr 1fr}
+}
+/* Resume Analysis connection — top right */
+.resume-analysis-top-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  height:38px;
+  padding:0 15px;
+  background:var(--green);
+  color:#fff;
+  border:1px solid var(--green);
+  border-radius:4px;
+  font-size:12.5px;
+  line-height:20px;
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+  margin-top:5px;margin-right:35px;
+  transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  box-shadow:0 3px 10px rgba(18,52,42,.10);
+}
+.resume-analysis-top-link:hover{
+  background:var(--green2);
+  color:#fff;
+  text-decoration:none;
+  transform:translateY(-1px);
+  box-shadow:0 5px 14px rgba(18,52,42,.14);
+}
+
+@media(max-width:700px){
+  .page-head{display:block}
+  .resume-analysis-top-link{display:inline-block;margin-top:10px}
+  .topnav{display:none}.search{max-width:none}.content{padding:13px}
+  .grid,.check-grid,.right{grid-template-columns:1fr}.field.full{grid-column:auto}
+  .wrap{width:94%}.page-head{padding:8px 0 15px}.page-head h1{font-size:24px}
+  .actions{position:sticky;bottom:0;padding:10px 3%;justify-content:stretch}.action{flex:1}
+}
+
+/* FINAL PROFILE ACTIONS */
+.actions .action{border-radius:0;cursor:pointer}
+.actions .action.save{min-width:135px}
+.actions .action.reset{min-width:100px}
+
+html{scroll-behavior:auto;overflow-anchor:auto}
+body{min-height:100vh;overflow-x:hidden;overflow-y:auto}
+.main{min-height:100vh}
+</style>
+
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div class="brand-copy"><strong>CareerAI</strong><span>Your Career, Smarter</span></div>
+  </div>
+  <nav class="nav">
+    <a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+    <a class="active" href="profile.html"><span class="nav-icon">♙</span><span>Profile</span></a>
+    <a href="resume.html"><span class="nav-icon">▤</span><span>Resume Analysis</span></a>
+    <a href="skillgap.html"><span class="nav-icon">◆</span><span>Skill Gap</span></a>
+    <a href="recommendations.html"><span class="nav-icon">▣</span><span>Recommendations</span></a>
+  </nav>
+  <div class="side-bottom">
+    <a href="index.html"><span class="nav-icon">←</span><span>Back to Home</span></a>
+    <a href="login.html" class="logout" onclick="logout();return false"><span class="nav-icon">↪</span><span>Logout</span></a>
+  </div>
+</aside>
+
+<main class="main" id="top">
+
+<header class="topbar">
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open sidebar" title="Open sidebar">
+    <span class="menu-bars"><i></i><i></i><i></i></span>
+  </button>
+  <div class="search">
+    <span class="search-icon">⌕</span>
+    <input id="topSearch" placeholder="Search for jobs, companies, or keywords..." onkeydown="if(event.key==='Enter')searchJobs()">
+  </div>
+  <nav class="topnav">
+    <a href="dashboard.html"><span class="ico">⌂</span><span>Dashboard</span></a>
+    <a class="active" href="profile.html"><span class="ico">♙</span><span>Profile</span></a>
+    <a href="resume.html"><span class="ico">▤</span><span>Resume</span></a>
+    <a href="skillgap.html"><span class="ico">◆</span><span>SkillGap</span></a>
+    <a href="recommendations.html"><span class="ico">▣</span><span>Recommend</span></a>
+  </nav>
+  <div class="profile-mini">
+    <div class="avatar" id="topAvatar">C</div>
+    <div><strong id="topName">CareerAI</strong><span id="topRole">Career profile</span></div>
+  </div>
+</header>
+
+<div class="content">
+<div class="wrap">
+<div class="page-head">
+  <div>
+    <h1>Build your professional profile</h1>
+    <p>Add more details to help CareerAI personalize your live job and internship opportunities.</p>
+  </div>
+</div>
+<div class="layout">
+<div>
+<section class="panel section"><div class="panel-head"><div><h2>Profile photo</h2><p>Use a clear professional photo. Your image stays in this browser unless you upload it elsewhere.</p></div></div><div class="photo-panel"><div class="photo-row"><div class="photo" id="photoBox"><div class="placeholder" id="photoPlaceholder">AS</div><img id="profilePhoto" alt="Profile photo"></div><div class="photo-info"><h3>Add a profile photo</h3><p>JPG, PNG or WEBP. Keep the image square for the best result.</p><div class="photo-actions"><label class="btn-small primary" for="photoInput">Upload photo</label><input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" hidden><button class="btn-small danger" type="button" id="deletePhoto">Delete</button></div></div></div></div></section>
+<form id="profileForm" novalidate>
+<section class="panel section"><div class="panel-head"><div><h2>Personal information</h2><p>Basic details recruiters and employers may use to identify you.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="name">Full name <span class="required">*</span></label><input id="name" autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label for="email">Email address <span class="required">*</span></label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label for="phone">Phone number</label><input id="phone" autocomplete="tel" placeholder="+91 98765 43210"></div>
+<div class="field"><label for="location">Current / preferred location</label><input id="location" autocomplete="address-level2" placeholder="City, State, Country"></div>
+<div class="field"><label for="linkedin">LinkedIn profile</label><input id="linkedin" type="url" placeholder="https://linkedin.com/in/your-name"></div>
+<div class="field"><label for="portfolio">Portfolio / website</label><input id="portfolio" type="url" placeholder="https://yourportfolio.com"></div>
+</div></div></section>
+
+<section class="panel section"><div class="panel-head"><div><h2>Professional profile</h2><p>Tell CareerAI what kind of opportunity you are looking for.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="careerGoal">Career interest / target role</label><input id="careerGoal" placeholder="e.g. Frontend Developer"></div>
+<div class="field"><label for="experience">Experience level</label><select id="experience"><option value="">Select experience level</option><option>Fresher</option><option>Student</option><option>Intern</option><option>0–1 years</option><option>1–2 years</option><option>2–5 years</option><option>5+ years</option></select></div>
+<div class="field full"><label for="summary">Professional summary</label><textarea id="summary" placeholder="Write a short summary about your background, strengths and career direction..."></textarea><div class="hint">A concise summary helps you present your profile clearly.</div></div>
+<div class="field full"><label for="skills">Skills <span>comma separated</span></label><textarea id="skills" placeholder="JavaScript, Python, SQL, React, Communication..."></textarea></div>
+</div></div></section>
+
+<section class="panel section"><div class="panel-head"><div><h2>Education</h2><p>Add your academic background and qualifications.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="education">Institution / university</label><input id="education" placeholder="College or university name"></div>
+<div class="field"><label for="degree">Degree / qualification</label><input id="degree" placeholder="B.E. Computer Science"></div>
+<div class="field"><label for="fieldOfStudy">Field of study</label><input id="fieldOfStudy" placeholder="Computer Science and Engineering"></div>
+<div class="field"><label for="graduationYear">Graduation year</label><input id="graduationYear" placeholder="2027"></div>
+<div class="field full"><label for="educationDetails">Education details</label><textarea id="educationDetails" placeholder="CGPA / percentage, relevant coursework, academic achievements..."></textarea></div>
+</div></div></section>
+
+<section class="panel section"><div class="panel-head"><div><h2>Experience</h2><p>Include internships, part-time work, volunteering or professional experience.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="jobTitle">Most recent job title</label><input id="jobTitle" placeholder="Software Intern"></div>
+<div class="field"><label for="company">Company / organization</label><input id="company" placeholder="Company name"></div>
+<div class="field"><label for="startDate">Start date</label><input id="startDate" type="month"></div>
+<div class="field"><label for="endDate">End date</label><input id="endDate" type="month"></div>
+<div class="field full"><label for="experienceDetails">Experience details</label><textarea id="experienceDetails" placeholder="Describe your responsibilities, contributions, tools and measurable outcomes..."></textarea></div>
+</div></div></section>
+
+<section class="panel section"><div class="panel-head"><div><h2>Projects</h2><p>Showcase practical work that demonstrates your skills.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="projectName">Featured project</label><input id="projectName" placeholder="Project name"></div>
+<div class="field"><label for="projectLink">Project link</label><input id="projectLink" type="url" placeholder="https://github.com/..."></div>
+<div class="field full"><label for="projects">Project details</label><textarea id="projects" placeholder="Project description, technologies used, your contribution and outcome..."></textarea></div>
+</div></div></section>
+
+<section class="panel section"><div class="panel-head"><div><h2>Certifications & achievements</h2><p>Add relevant certifications, awards and accomplishments.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field full"><label for="certifications">Certifications</label><textarea id="certifications" placeholder="Certification name — issuing organization — year..."></textarea></div>
+<div class="field full"><label for="achievements">Achievements</label><textarea id="achievements" placeholder="Awards, hackathons, competitions, publications or other achievements..."></textarea></div>
+</div></div></section>
+
+<section class="panel section" id="preferences"><div class="panel-head"><div><h2>Career preferences</h2><p>These preferences help organize your opportunity search.</p></div></div><div class="panel-body"><div class="grid">
+<div class="field"><label for="workMode">Preferred work mode</label><select id="workMode"><option value="">Select preference</option><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Open to all</option></select></div>
+<div class="field"><label for="jobType">Preferred opportunity type</label><select id="jobType"><option value="">Select type</option><option>Full-time</option><option>Part-time</option><option>Internship</option><option>Contract</option><option>Open to all</option></select></div>
+<div class="field full"><label for="mainCareerInterest">Career Interest</label>
+<input id="mainCareerInterest" type="text" placeholder="Enter your main career role, e.g. Frontend Developer">
+</div>
+<div class="field full"><label>Optional Career Interests</label>
+<div class="interest-box">
+  <div class="interest-message">Change your career interests to the roles you are interested in.</div>
+  <div class="interest-input-row">
+    <input id="interestInput" type="text" placeholder="Type a role, e.g. Frontend Developer">
+    <button class="btn-small primary" type="button" id="addInterestBtn">Add</button>
+  </div>
+  <div class="interest-tags" id="interestTags"></div>
+  <div class="hint">Add as many roles as you want. Click × to remove a role.</div>
+</div>
+</div>
+</div></div></section>
+</form>
+</div>
+<aside class="right">
+<div class="panel completion"><div class="completion-title"><b>Profile completeness</b><span class="percent" id="percent">0%</span></div><div class="bar"><i id="bar"></i></div><div class="complete-list" id="completeList"></div></div>
+<div class="panel side-note"><h3>Why complete your profile?</h3><p>A detailed profile gives CareerAI more information to personalize your career experience.</p><ul><li>Improve job matching</li><li>Personalize internship discovery</li><li>Build stronger career recommendations</li><li>Keep your professional details organized</li></ul></div>
+<div class="panel side-note"><h3>Profile privacy</h3><p>Your profile information is sent to the CareerAI server when you choose <b>Save Profile</b>. The profile photo in this version is stored locally in your browser.</p></div>
+</aside>
+</div>
+</div>
+
+<div class="actions">
+  <button class="action reset" type="button" id="resetBtn">Reset</button>
+  <button class="action save" type="button" id="saveBtn">Save Profile →</button>
+</div>
+</main>
+</div>
+
+<script>
+/* CareerAI Profile — stable save version */
+const API='http://127.0.0.1:5000';
+const userId=localStorage.getItem('careerAIUserId')||localStorage.getItem('userId');
+const PHOTO_KEY='careerAI_profile_photo_'+(userId||'guest');
+const PROFILE_DRAFT_KEY='careerAI_profile_draft_'+(userId||'guest');
+const $=id=>document.getElementById(id);
+
+/* Never let a successful save reload or navigate this page. */
+history.scrollRestoration='manual';
+
+/* Create the status element if the HTML does not already contain one. */
+let status=$('status');
+if(!status){
+  status=document.createElement('div');
+  status.id='status';
+  status.className='status';
+  document.body.appendChild(status);
+}
+
+const fieldIds=[
+  'name','email','phone','location','linkedin','portfolio','careerGoal','experience',
+  'summary','skills','education','degree','fieldOfStudy','graduationYear','educationDetails',
+  'jobTitle','company','startDate','endDate','experienceDetails','projectName','projectLink',
+  'projects','certifications','achievements','workMode','jobType'
+];
+
+function showStatus(message,isError=false){
+  const el=$('status');
+  if(!el)return;
+  el.textContent=message;
+  el.classList.add('show');
+  el.classList.toggle('error',!!isError);
+  clearTimeout(window.__statusTimer);
+  window.__statusTimer=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+function initials(name){
+  return (name||'AS').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'AS';
+}
+
+function setPhoto(src){
+  const img=$('profilePhoto');
+  const ph=$('photoPlaceholder');
+  const top=$('topAvatar');
+  if(src){
+    img.src=src;
+    img.style.display='block';
+    ph.style.display='none';
+    top.innerHTML='';
+    const topImg=document.createElement('img');
+    topImg.src=src;
+    topImg.alt='Profile photo';
+    top.appendChild(topImg);
+  }else{
+    img.removeAttribute('src');
+    img.style.display='none';
+    ph.textContent=initials($('name')?.value);
+    ph.style.display='block';
+    top.textContent=initials($('name')?.value);
+  }
+}
+
+let careerInterests=[];
+
+function normalizeInterest(value){
+  return String(value||'').trim().replace(/\s+/g,' ');
+}
+
+function readInterests(){
+  return careerInterests.map(normalizeInterest).filter(Boolean);
+}
+
+function renderInterests(){
+  const wrap=$('interestTags');
+  if(!wrap)return;
+  wrap.innerHTML='';
+  careerInterests.forEach((role,index)=>{
+    const tag=document.createElement('span');
+    tag.className='interest-tag';
+    const label=document.createElement('span');
+    label.textContent=role;
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.textContent='×';
+    remove.setAttribute('aria-label','Remove '+role);
+    remove.addEventListener('click',()=>{
+      careerInterests.splice(index,1);
+      renderInterests();
+      updateCompleteness();
+    });
+    tag.append(label,remove);
+    wrap.appendChild(tag);
+  });
+}
+
+function addInterest(){
+  const input=$('interestInput');
+  if(!input)return;
+  const role=normalizeInterest(input.value);
+  if(!role)return;
+  if(careerInterests.some(x=>x.toLowerCase()===role.toLowerCase())){
+    showStatus('This career interest is already added.',true);
+    input.focus();
+    return;
+  }
+  careerInterests.push(role);
+  input.value='';
+  renderInterests();
+  updateCompleteness();
+  input.focus();
+}
+
+function collectForm(){
+  const data={};
+  fieldIds.forEach(id=>{ if($(id)) data[id]=$(id).value; });
+  data.mainCareerInterest=normalizeInterest($('mainCareerInterest')?.value);
+  data.careerGoal=data.mainCareerInterest || data.careerGoal || '';
+  data.interests=readInterests();
+  return data;
+}
+
+function applyData(data,onlyIfEmpty=false){
+  if(!data)return;
+  fieldIds.forEach(id=>{
+    const el=$(id);
+    if(!el || data[id]===undefined || data[id]===null)return;
+    if(onlyIfEmpty && String(el.value||'').trim())return;
+    el.value=String(data[id]);
+  });
+  if($('mainCareerInterest') && data.mainCareerInterest!==undefined){
+    $('mainCareerInterest').value=normalizeInterest(data.mainCareerInterest);
+  }else if($('mainCareerInterest') && data.careerGoal!==undefined){
+    $('mainCareerInterest').value=normalizeInterest(data.careerGoal);
+  }
+  if(Array.isArray(data.interests)){
+    careerInterests=[...new Set(data.interests.map(normalizeInterest).filter(Boolean))];
+    renderInterests();
+  }
+}
+
+function saveDraftLocally(savedObj){
+  try{localStorage.setItem(PROFILE_DRAFT_KEY,JSON.stringify(savedObj||collectForm()));}catch(e){}
+}
+
+function loadDraftLocally(){
+  try{
+    const raw=localStorage.getItem(PROFILE_DRAFT_KEY);
+    return raw?JSON.parse(raw):null;
+  }catch(e){return null}
+}
+
+function syncUserStorage(userObj){
+  if(!userObj)return;
+  try{
+    let existing={};
+    try{existing=JSON.parse(localStorage.getItem('careerAI_currentUser')||localStorage.getItem('careerAIUser')||localStorage.getItem('user')||'{}')||{};}catch(e){}
+    const merged={...existing,...userObj};
+    ['careerAI_currentUser','careerAIUser','user'].forEach(k=>{
+      localStorage.setItem(k,JSON.stringify(merged));
+    });
+  }catch(e){}
+}
+
+function updateHeader(){
+  const name=$('name')?.value.trim()||'CareerAI';
+  const goal=$('careerGoal')?.value.trim()||'Career profile';
+  if($('topName'))$('topName').textContent=name;
+  if($('topRole'))$('topRole').textContent=goal;
+}
+
+function updateCompleteness(){
+  const checks=[
+    ['name','Name'],['email','Email'],['phone','Phone'],['location','Location'],
+    ['careerGoal','Career goal'],['experience','Experience'],['summary','Summary'],
+    ['skills','Skills'],['education','Education'],['degree','Degree'],
+    ['educationDetails','Education details'],['experienceDetails','Experience details'],
+    ['projects','Projects'],['certifications','Certifications']
+  ];
+  let done=0;
+  const list=$('completeList');
+  if(!list)return;
+  list.innerHTML='';
+  checks.forEach(([id,label])=>{
+    const ok=!!($(id)?.value||'').trim();
+    if(ok)done++;
+    if(ok||done<5){
+      const row=document.createElement('div');
+      const b=document.createElement('b');
+      b.textContent=ok?'✓':'○';
+      const span=document.createElement('span');
+      span.textContent=label;
+      row.append(b,span);
+      list.appendChild(row);
+    }
+  });
+  const pct=Math.round(done/checks.length*100);
+  $('percent').textContent=pct+'%';
+  $('bar').style.width=pct+'%';
+}
+
+const PHOTO_DB='careerAIProfileDB';
+const PHOTO_STORE='profilePhotos';
+
+function photoDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open(PHOTO_DB,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore(PHOTO_STORE);
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function savePhotoToStorage(src){
+  const db=await photoDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(PHOTO_STORE,'readwrite');
+    tx.objectStore(PHOTO_STORE).put(src,PHOTO_KEY);
+    tx.oncomplete=()=>{db.close();resolve()};
+    tx.onerror=()=>{db.close();reject(tx.error)};
+  });
+}
+async function getPhotoFromStorage(){
+  const db=await photoDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(PHOTO_STORE,'readonly');
+    const req=tx.objectStore(PHOTO_STORE).get(PHOTO_KEY);
+    req.onsuccess=()=>{db.close();resolve(req.result||'')};
+    req.onerror=()=>{db.close();reject(req.error)};
+  });
+}
+async function removePhotoFromStorage(){
+  const db=await photoDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(PHOTO_STORE,'readwrite');
+    tx.objectStore(PHOTO_STORE).delete(PHOTO_KEY);
+    tx.oncomplete=()=>{db.close();resolve()};
+    tx.onerror=()=>{db.close();reject(tx.error)};
+  });
+}
+async function updatePhotoFromStorage(){
+  try{setPhoto(await getPhotoFromStorage())}catch(e){setPhoto('')}
+}
+
+async function loadProfile(){
+  if(!userId){
+    location.href='login.html';
+    return;
+  }
+
+  updatePhotoFromStorage();
+
+  /* Load authoritative saved profile from server first */
+  try{
+    const response=await fetch(API+'/api/profile/'+encodeURIComponent(userId),{
+      method:'GET',
+      cache:'no-store'
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||'Unable to load profile');
+    const u=data.user||{};
+
+    const serverData={
+      name:u.name||'',
+      email:u.email||'',
+      phone:u.phone||'',
+      location:u.location||'',
+      linkedin:u.linkedin||'',
+      portfolio:u.portfolio||'',
+      careerGoal:u.careerGoal||u.careerInterest||'',
+      mainCareerInterest:u.mainCareerInterest||u.careerInterest||u.careerGoal||'',
+      experience:u.experience||'',
+      summary:u.summary||'',
+      skills:u.skills||'',
+      education:u.education||'',
+      degree:u.degree||'',
+      fieldOfStudy:u.fieldOfStudy||'',
+      graduationYear:u.graduationYear||'',
+      educationDetails:u.educationDetails||'',
+      jobTitle:u.jobTitle||'',
+      company:u.company||'',
+      startDate:u.startDate||'',
+      endDate:u.endDate||'',
+      experienceDetails:u.experienceDetails||'',
+      projectName:u.projectName||'',
+      projectLink:u.projectLink||'',
+      projects:u.projects||'',
+      certifications:u.certifications||'',
+      achievements:u.achievements||'',
+      workMode:u.workMode||'',
+      jobType:u.jobType||'',
+      interests:Array.isArray(u.interests)?u.interests:[]
+    };
+
+    applyData(serverData,false);
+
+    if($('mainCareerInterest') && !$('mainCareerInterest').value.trim() && $('careerGoal')){
+      $('mainCareerInterest').value=normalizeInterest($('careerGoal').value);
+    }
+    saveDraftLocally(serverData);
+    syncUserStorage({...u,...serverData});
+    updateHeader();
+    updateCompleteness();
+  }catch(error){
+    const draft=loadDraftLocally();
+    if(draft){
+      applyData(draft,false);
+      updateHeader();
+      updateCompleteness();
+    }else{
+      showStatus(error.message||'Unable to load profile.',true);
+    }
+  }
+}
+
+/* Update completeness preview in real-time while typing, but only persist when Save Profile is clicked. */
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  el.addEventListener('input',()=>{
+    if(el.id==='mainCareerInterest' && $('careerGoal'))$('careerGoal').value=el.value;
+    if(el.id==='careerGoal' && $('mainCareerInterest'))$('mainCareerInterest').value=el.value;
+    updateCompleteness();
+    updateHeader();
+  });
+  el.addEventListener('change',()=>{
+    updateCompleteness();
+  });
+});
+
+$('addInterestBtn').addEventListener('click',addInterest);
+$('interestInput').addEventListener('keydown',event=>{
+  if(event.key==='Enter'){
+    event.preventDefault();
+    addInterest();
+  }
+});
+
+$('photoInput').addEventListener('change',event=>{
+  const file=event.target.files?.[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){showStatus('Please choose an image file.',true);return;}
+  if(file.size>4*1024*1024){showStatus('Photo must be 4 MB or smaller.',true);return;}
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    try{await savePhotoToStorage(reader.result);}catch(e){}
+    setPhoto(reader.result);
+    showStatus('Profile photo added.');
+  };
+  reader.readAsDataURL(file);
+});
+
+$('deletePhoto').addEventListener('click',async()=>{
+  try{await removePhotoFromStorage()}catch(e){}
+  $('photoInput').value='';
+  setPhoto('');
+  showStatus('Profile photo deleted.');
+});
+
+async function saveProfile(event){
+  if(event)event.preventDefault();
+  if(!userId){location.href='login.html';return false;}
+
+  const formData=collectForm();
+  const name=formData.name.trim();
+  const email=formData.email.trim();
+
+  if(!name||!email){
+    showStatus('Name and email are required.',true);
+    return false;
+  }
+
+  let previousCareerGoal='';
+  try{
+    const prevDraft=loadDraftLocally();
+    previousCareerGoal=(prevDraft?.careerGoal||prevDraft?.mainCareerInterest||'').trim();
+  }catch(e){}
+
+  const button=$('saveBtn');
+  const previousText=button.textContent;
+  button.disabled=true;
+  button.textContent='Saving…';
+
+  const serverBody={
+    ...formData,
+    name,
+    email,
+    phone:formData.phone.trim(),
+    education:formData.education.trim(),
+    degree:formData.degree.trim(),
+    careerGoal:formData.careerGoal.trim(),
+    mainCareerInterest:formData.mainCareerInterest.trim()||formData.careerGoal.trim(),
+    location:formData.location.trim(),
+    experience:formData.experience,
+    skills:formData.skills.trim(),
+    interests:formData.interests,
+    projects:formData.projects.trim(),
+    certifications:formData.certifications.trim()
+  };
+
+  try{
+    const response=await fetch(API+'/api/profile/'+encodeURIComponent(userId),{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(serverBody),
+      cache:'no-store',
+      keepalive:false
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok || data.success===false){
+      throw new Error(data.message||'Profile could not be saved.');
+    }
+
+    const savedUser = data.user || {};
+    const mergedSaved = {...serverBody, ...savedUser};
+    saveDraftLocally(mergedSaved);
+    syncUserStorage(mergedSaved);
+
+    const newGoal = serverBody.careerGoal;
+    if(newGoal){
+      localStorage.setItem('careerAI_target_role_' + userId, newGoal);
+    }
+    if(previousCareerGoal && newGoal && previousCareerGoal.toLowerCase() !== newGoal.toLowerCase()){
+      localStorage.removeItem('careerAI_skillgap_analysis_' + userId);
+    }
+
+    /* IMPORTANT: no reload, no loadProfile(), no scroll. */
+    updateHeader();
+    updateCompleteness();
+    showStatus('Profile saved successfully.');
+    button.textContent='Saved ✓';
+
+    setTimeout(()=>{
+      button.disabled=false;
+      button.textContent=previousText||'Save Profile →';
+    },1600);
+  }catch(error){
+    button.disabled=false;
+    button.textContent=previousText||'Save Profile →';
+    showStatus('Server save failed: '+(error.message||'connection error'),true);
+  }
+
+  return false;
+}
+
+/* Only the explicit button click performs a save. Form submission is blocked. */
+$('saveBtn').addEventListener('click',saveProfile);
+$('profileForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  return false;
+});
+
+$('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Clear all profile details?'))return;
+  $('profileForm').reset();
+  if($('mainCareerInterest'))$('mainCareerInterest').value='';
+  careerInterests=[];
+  renderInterests();
+  try{
+    removePhotoFromStorage().catch(()=>{});
+  }catch(e){}
+  $('photoInput').value='';
+  setPhoto('');
+  updateHeader();
+  updateCompleteness();
+  showStatus('Profile details cleared. Click Save Profile to save changes.');
+});
+
+function logout(){
+  [
+    'careerAI_currentUser','careerAIUser','user','careerAIUserId','userId',
+    'careerAI_resume_analysis','careerAI_latest_resume_analysis',
+    'careerAI_recentRecommendationCounts','careerAI_target_role',
+    'careerAI_targetRole','targetRole','careerAI_skillgap_role_options'
+  ].forEach(k=>localStorage.removeItem(k));
+  try{sessionStorage.clear();}catch(e){}
+  location.href='index.html';
+}
+
+function searchJobs(){
+  const q=$('topSearch')?.value.trim();
+ if(q)location.href='recommendations.html?q='+encodeURIComponent(q);
+}
+
+/* Sidebar: closed by default; 3 lines -> X -> 3 lines. */
+const appShell=document.querySelector('.app');
+const menuToggle=$('menuToggle');
+appShell.classList.add('sidebar-closed');
+function syncSidebarButton(){
+  const closed=appShell.classList.contains('sidebar-closed');
+  menuToggle.setAttribute('aria-label',closed?'Open sidebar':'Close sidebar');
+  menuToggle.setAttribute('title',closed?'Open sidebar':'Close sidebar');
+}
+syncSidebarButton();
+menuToggle.addEventListener('click',()=>{
+  appShell.classList.toggle('sidebar-closed');
+  syncSidebarButton();
+});
+
+/* Initialize without changing the current scroll position. */
+updatePhotoFromStorage();
+updateCompleteness();
+loadProfile();
+</script>
+<script>
+(function preventLiveServerDatabaseReload(){
+  if(!('WebSocket' in window)) return;
+  const NativeWS=window.WebSocket;
+  const origOnMessageDesc=Object.getOwnPropertyDescriptor(NativeWS.prototype,'onmessage');
+  function GuardedWS(url,protocols){
+    const ws=protocols!==undefined ? new NativeWS(url,protocols) : new NativeWS(url);
+    if(typeof url==='string' && url.includes('/ws')){
+      ws.addEventListener('message',function(ev){
+        if(ev && ev.data==='reload'){
+          ev.stopImmediatePropagation();
+        }
+      },true);
+      if(origOnMessageDesc && origOnMessageDesc.set){
+        Object.defineProperty(ws,'onmessage',{
+          configurable:true,
+          enumerable:true,
+          get(){return origOnMessageDesc.get.call(this);},
+          set(fn){
+            if(typeof fn!=='function') return origOnMessageDesc.set.call(this,fn);
+            return origOnMessageDesc.set.call(this,function(ev){
+              if(ev && ev.data==='reload') return;
+              return fn.call(this,ev);
+            });
+          }
+        });
+      }
+    }
+    return ws;
+  }
+  GuardedWS.prototype=NativeWS.prototype;
+  Object.assign(GuardedWS,NativeWS);
+  window.WebSocket=GuardedWS;
+})();
+</script>
+</body>
+</html>

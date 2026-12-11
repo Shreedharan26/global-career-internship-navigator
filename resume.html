@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CareerAI | Resume Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+
+:root{
+  --green:#075c4c;--green2:#0b8069;--green3:#dff3ed;--green4:#eff9f5;
+  --ink:#17211f;--muted:#66736f;--line:#dfe7e4;--bg:#f6f8f7;
+  --blue:#1264d9;--white:#fff;--gold:#c99322;--green-2:#0b8069;--green-dark:#064b3e;--orange:#c87822;--shadow:0 4px 18px rgba(18,52,42,.06);
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--font-primary);color:var(--ink);background:var(--bg)}
+a{text-decoration:none;color:inherit}button,input{font:inherit}
+.app{min-height:100vh;display:flex}
+body{overflow-x:hidden}
+
+/* LEFT NAV — deliberately square/rectangular like the reference */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:224px;background:#fff;border-right:1px solid var(--line);z-index:20;display:flex;flex-direction:column}
+.brand{height:82px;border-bottom:1px solid var(--line);padding:17px 20px;display:flex;align-items:center;gap:10px}
+.brand-mark{width:37px;height:37px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}
+.brand-copy strong{font-size:20px;letter-spacing:-1px;display:block}.brand-copy span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.nav{padding:16px 14px;display:flex;flex-direction:column;gap:2px}.nav a{height:42px;padding:0 12px;display:flex;align-items:center;gap:13px;font-size:13.5px;color:#35423e;border-left:3px solid transparent}.nav a:hover{background:#f2f7f5}.nav a.active{background:var(--green);color:#fff;border-left-color:#0b8069}.nav a,.side-bottom a{font-size:13.5px}.brand-copy strong{font-size:22px}.brand-copy span{font-size:11px}.nav-icon{width:18px;text-align:center;font-size:16px}.nav-divider{height:1px;background:var(--line);margin:13px 10px}
+.side-bottom{margin-top:auto;padding:0 14px 18px}.side-bottom a{height:40px;padding:0 12px;display:flex;align-items:center;gap:12px;font-size:13px;color:#52605b}.side-bottom a:hover{background:#f2f7f5}.side-bottom .logout{color:#9a3c3c}
+/* MAIN */
+.main{margin-left:224px;width:calc(100% - 224px);min-width:0;transition:margin-left .22s ease,width .22s ease}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:15px;position:sticky;top:0;z-index:15}
+.search{height:43px;flex:1;max-width:560px;min-width:220px;border:1px solid #ccd8d4;background:#fff;display:flex;align-items:center}.search-icon{width:43px;text-align:center;font-size:19px;color:#55645f}.search input{border:0;outline:0;width:100%;font-size:14px;color:var(--ink)}.search input::placeholder{color:#7b8884}
+.topnav{margin-left:auto;display:flex;align-items:center;height:100%;gap:20px;white-space:nowrap}.topnav a{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:12.5px;color:#52605c;border-bottom:3px solid transparent}.topnav a.active{color:var(--green);border-bottom-color:var(--green)}.topnav .ico{font-size:17px;line-height:1}.profile-mini{
+  display:flex;align-items:center;gap:10px;padding:7px 10px;
+  border:1px solid var(--line);background:#fff;border-radius:2px;
+  min-width:178px;height:56px
+}.avatar{width:42px;height:42px;border-radius:2px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}.profile-mini strong{font-size:13px;display:block}.profile-mini span{font-size:11px;color:var(--muted)}
+.content{padding:18px 24px 30px;width:100%;max-width:none;margin:0 auto}
+/* HERO */
+.hero{height:300px;background:#dfe7e4;position:relative;overflow:hidden;border:1px solid #d4dfdb}.hero-photo{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=92') center/cover}.hero-photo:after{content:"";position:absolute;inset:0;background:transparent}
+.hero-content{position:absolute;left:38px;top:34px;color:#fff;z-index:2;
+  padding:15px 19px;background:rgba(12,31,28,.38);backdrop-filter:blur(2px);max-width:690px}.eyebrow{font-size:11px;letter-spacing:3.5px;font-weight:700;color:#79d7bd;margin:0 0 11px}.hero h1{font-size:38px;letter-spacing:-1.4px;line-height:1.05;margin:0 0 9px}.hero p{font-size:14px;color:#dbece7;margin:0;line-height:1.5}
+.hero-search{position:absolute;left:40px;bottom:36px;width:min(720px,70%);height:58px;background:#fff;display:grid;grid-template-columns:1fr 205px 125px;border:1px solid #d5dfdc;z-index:3}.hero-search .field{display:flex;align-items:center;padding:0 16px;gap:10px;border-right:1px solid #d5dfdc;color:#66746f}.hero-search .field span{font-size:18px}.hero-search input{width:100%;border:0;outline:0;font-size:14px}.hero-search button{border:0;background:var(--green);color:#fff;font-weight:700;font-size:13px;cursor:pointer}.hero-side{position:absolute;right:30px;top:40px;z-index:2;color:#fff;width:230px;
+  padding:14px 16px;background:rgba(12,31,28,.30);backdrop-filter:blur(2px)}.hero-side h3{font-size:20px;line-height:1.2;margin:0 0 9px}.hero-side p{font-size:12px;line-height:1.5;color:#dcece8;margin:0}.hero-side i{display:block;width:44px;height:3px;background:#65d7ba;margin-top:18px}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}.stat{min-height:88px;background:#fff;border:1px solid var(--line);padding:16px 17px;display:flex;align-items:center;gap:14px}.stat-icon{width:36px;height:36px;background:var(--green3);color:var(--green);display:grid;place-items:center;font-size:16px;flex:0 0 36px}.stat-icon.blue{background:#eaf2ff;color:var(--blue)}.stat strong{font-size:23px;line-height:1;display:block}.stat label{font-size:12px;color:var(--muted);display:block;margin-top:5px}.stat small{font-size:11px;color:#17735f;display:block;margin-top:5px}
+/* CONTENT GRID */
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,.8fr);gap:13px;margin-top:13px}.panel{background:#fff;border:1px solid var(--line);overflow:hidden}.panel-head{min-height:58px;padding:0 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:18px;margin:0;letter-spacing:-.3px}.panel-head p{font-size:12.5px;color:var(--muted);margin:5px 0 0}.view{font-size:12.5px;color:var(--blue);font-weight:700}
+/* RECOMMENDED */
+.recommended{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:13px}.rec-card{border:1px solid var(--line);min-height:151px;padding:14px;display:flex;flex-direction:column}.company-row{display:flex;gap:10px;align-items:flex-start}.logo{width:42px;height:42px;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 42px;background:#fff;overflow:hidden}.logo img{max-width:30px;max-height:30px;object-fit:contain}.logo span{font-size:17px;font-weight:800;color:var(--green)}.rec-card h3{font-size:14px;margin:1px 0 4px;line-height:1.25}.company{font-size:12.5px;color:#485650}.place{font-size:11.5px;color:#788580;margin-top:4px;line-height:1.4}.rec-foot{margin-top:auto;border-top:1px solid #edf1ef;padding-top:9px;display:flex;justify-content:space-between;align-items:center}.posted{font-size:11px;color:#6c7a75}.easy{font-size:11.5px;color:var(--blue);font-weight:700}.empty{padding:28px 16px;text-align:center;color:#687671;font-size:13px;line-height:1.5}.empty strong{display:block;color:#3e4d48;margin-bottom:4px}
+/* PROGRESS */
+.progress-panel{padding-bottom:16px}.progress-body{padding:18px;display:flex;align-items:center;gap:22px}.ring{width:128px;height:128px;border:12px solid #dce7e3;border-top-color:var(--green2);border-right-color:var(--green2);display:grid;place-items:center;flex:0 0 128px}.ring strong{font-size:23px}.progress-copy h3{font-size:15px;margin:0 0 8px}.progress-copy p{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0 0 9px}.check{display:flex;align-items:center;gap:7px;font-size:12.5px;margin:7px 0;color:#34443f}.check b{width:17px;height:17px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:10px}.complete-btn{display:inline-block;margin-top:7px;background:var(--green);color:#fff;padding:9px 13px;font-size:12px;font-weight:700}
+/* PROFILE + RESUME INSIGHTS */
+.insight-chip{
+  border:1px solid var(--line);background:#f7faf9;padding:7px 10px;
+  font-size:12px;color:#33433e
+}
+.insight-chip.gap{background:#fff8eb;border-color:#ead8b5;color:#735719}
+
+/* LOWER */
+.lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.8fr);gap:13px;margin-top:13px}.job-list{padding:0 16px}.job-row{min-height:91px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.job-row:last-child{border-bottom:0}.job-info{min-width:0;flex:1}.job-info h3{font-size:14px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.job-info p{font-size:12.5px;color:#4c5b56;margin:0}.job-info small{font-size:11.5px;color:#7a8782;display:block;margin-top:4px}.save{width:70px;height:34px;background:#fff;border:1px solid #7ba6e8;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer}.tools{display:grid;grid-template-columns:1fr;gap:13px}.tool{padding:17px;border:1px solid var(--line);background:#fff}.tool.gold{background:#fff8eb}.tool.green{background:var(--green4)}.tool h3{font-size:16px;margin:0 0 7px}.tool p{font-size:12.5px;color:#63716c;line-height:1.5;margin:0 0 12px}.tool a{display:inline-block;background:var(--green);color:#fff;padding:9px 13px;font-size:12px;font-weight:700}.resource{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #e7eeeb}.resource:last-child{border-bottom:0}.resource-icon{width:29px;height:29px;background:#e8f4f0;display:grid;place-items:center;color:var(--green);font-size:12px}.resource strong{font-size:13px;display:block}.resource span{font-size:11.5px;color:#74817c;display:block;margin-top:3px}
+.footer{text-align:right;font-size:11px;color:#7c8882;margin-top:10px}
+@media(max-width:1100px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px)}.topnav{gap:15px}.hero-side{display:none}.recommended{grid-template-columns:1fr 1fr}.hero-search{width:75%}}
+@media(max-width:820px){.sidebar{width:224px}.brand{height:72px;padding:15px 20px;justify-content:flex-start}.brand-copy{display:block}.brand-mark{width:38px}.nav{padding:12px 14px}.nav a{justify-content:flex-start;padding:0 12px}.nav a span:not(.nav-icon){display:inline}.nav-divider{margin:10px}.side-bottom{padding:0 14px 12px}.side-bottom a{justify-content:flex-start;padding:0 12px}.side-bottom a span:not(.nav-icon){display:inline}.main{margin-left:224px;width:calc(100% - 224px)}.topbar{padding:0 15px}.topnav a span:last-child{display:none}.topnav{gap:13px}.profile-mini div:not(.avatar){display:none}.content{padding:13px}.grid,.lower{grid-template-columns:1fr}.hero{height:270px}.hero-search{left:22px;bottom:22px;width:calc(100% - 44px);grid-template-columns:1fr 1fr 90px}.hero-content{left:22px;top:30px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.topbar{height:65px}.global-hide{display:none}.search{max-width:none}.topnav{display:none}.recommended{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat{min-height:76px}.hero h1{font-size:28px}.hero p{font-size:12px}.hero-search{height:auto;grid-template-columns:1fr;bottom:15px}.hero-search .field{height:42px;border-right:0;border-bottom:1px solid var(--line)}.hero-search button{height:42px}.progress-body{flex-direction:column;align-items:flex-start}.job-row{padding:11px 0}.grid,.lower{gap:10px}}
+
+/* COLLAPSIBLE SIDEBAR */
+.menu-toggle{
+  width:42px;height:42px;flex:0 0 42px;border:1px solid #d8e1de;
+  background:#fff;border-radius:2px;display:grid;place-items:center;
+  padding:0;cursor:pointer
+}
+.menu-bars{width:21px;height:17px;display:flex;flex-direction:column;justify-content:space-between}
+.menu-bars i{height:2px;width:21px;background:#20332e;border-radius:1px;display:block;transition:.2s}
+.app.sidebar-closed .sidebar{width:0;overflow:hidden;border-right:0}
+.app.sidebar-closed .main{margin-left:0;width:100%;max-width:none}
+.app.sidebar-closed .menu-bars i:nth-child(1),
+.app.sidebar-closed .menu-bars i:nth-child(2),
+.app.sidebar-closed .menu-bars i:nth-child(3){transform:none;opacity:1}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(2){opacity:0}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:820px){
+  .sidebar{width:224px}
+  .main{margin-left:0;width:100%}
+  .app:not(.sidebar-closed) .main{margin-left:224px;width:calc(100% - 224px)}
+}
+
+
+/* FINAL TOP-RIGHT PROFILE BOX */
+.topbar .profile-mini{
+  min-width:178px;
+  height:56px;
+  padding:6px 9px;
+  border:1px solid #dfe7e4;
+  border-radius:2px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.topbar .profile-mini .avatar,
+.topbar .profile-mini .avatar img,
+.topbar .profile-mini img{
+  width:42px;height:42px;border-radius:2px;object-fit:cover;
+}
+.topbar .profile-mini .profile-text,
+.topbar .profile-mini div:last-child{
+  min-width:0;
+}
+.topbar .profile-mini b,
+.topbar .profile-mini strong{
+  display:block;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.topbar .profile-mini small,
+.topbar .profile-mini span{
+  display:block;font-size:11px;color:#6c7a75;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+
+@media(max-width:820px){
+  .topbar .profile-mini{min-width:48px;width:48px;padding:3px;justify-content:center}
+  .topbar .profile-mini .profile-text,
+  .topbar .profile-mini div:last-child{display:none}
+  .topbar .profile-mini .avatar,
+  .topbar .profile-mini img{width:40px;height:40px}
+}
+
+
+/* TOP-RIGHT PROFILE — RECTANGULAR PHOTO */
+.topbar .profile-mini{
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  width:190px !important;
+  min-width:190px !important;
+  height:56px !important;
+  padding:6px 9px !important;
+  border:1px solid #d8e2de !important;
+  border-radius:2px !important;
+  background:#fff !important;
+  overflow:hidden !important;
+}
+.topbar .profile-mini .avatar,
+.topbar .profile-mini .avatar img{
+  width:42px !important;
+  height:42px !important;
+  min-width:42px !important;
+  border-radius:2px !important;
+  object-fit:cover !important;
+  display:block !important;
+}
+.topbar .profile-mini > div:last-child{
+  min-width:0 !important;
+  overflow:hidden !important;
+}
+.topbar .profile-mini strong{
+  display:block !important;
+  font-size:13px !important;
+  line-height:1.2 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+.topbar .profile-mini span{
+  display:block !important;
+  font-size:11px !important;
+  line-height:1.2 !important;
+  margin-top:4px !important;
+  color:#687570 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+
+
+/* FINAL SIDEBAR STATE */
+.app.sidebar-closed .sidebar{width:0 !important;min-width:0 !important;overflow:hidden !important;border-right:0 !important}
+.app.sidebar-closed .main{margin-left:0 !important;width:100% !important}
+.app.sidebar-closed .menu-bars i:nth-child(1),
+.app.sidebar-closed .menu-bars i:nth-child(2),
+.app.sidebar-closed .menu-bars i:nth-child(3){transform:none !important;opacity:1 !important}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(1){transform:translateY(7.5px) rotate(45deg) !important}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(2){opacity:0 !important}
+.app:not(.sidebar-closed) .menu-bars i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg) !important}
+
+
+/* FINAL SIDEBAR FLOW */
+.sidebar .nav{
+  padding:14px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.sidebar .nav a{
+  height:44px;
+  margin:0;
+  flex:0 0 44px;
+}
+.sidebar .nav-divider{display:none}
+.sidebar .side-bottom{
+  margin-top:auto;
+}
+
+
+
+/* RESUME ANALYSIS CONTENT — same Dashboard design system */
+.page-title{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:11px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green-2);font-weight:900;margin:0 0 7px;text-transform:uppercase}.page-title h1{font-size:28px;line-height:1.08;letter-spacing:-.9px;margin:0}.page-title p{font-size:13.5px;color:#5a6963;margin:5px 0 0;line-height:1.55;max-width:760px}.provider{border:1px solid #d5e8e1;background:#eff8f4;color:var(--green);border-radius:5px;padding:8px 11px;font-size:11.5px;font-weight:850;white-space:nowrap}
+.upload-card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:14px;margin-bottom:11px}.upload-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.upload-head h2{font-size:16px;margin:0}.upload-head p{font-size:12.5px;color:var(--muted);margin:3px 0 0}.upload-row{display:flex;align-items:center;gap:8px;margin-top:10px}.file-wrap{flex:1;min-width:0;border:1px dashed #c8d8d1;border-radius:5px;background:#fbfdfc;height:42px;display:flex;align-items:center;padding:0 11px}.file-wrap input{width:100%;font-size:12.5px;color:#42524c}.primary{border:0;background:var(--green);color:#fff;height:42px;padding:0 16px;border-radius:5px;font-size:13px;font-weight:850;cursor:pointer}.primary:hover{background:var(--green-dark)}.primary:disabled{opacity:.6;cursor:wait}.status{margin-top:8px;font-size:12.5px;color:var(--muted)}.status.ok{color:#08734f}.status.error{color:#b53d48}
+.report{display:none}.report.visible{display:block}.top-report{display:grid;grid-template-columns:255px minmax(0,1fr);gap:11px}.panel,.score-card,.report-card{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow)}.score-card{padding:14px}.score-title{font-size:16px;font-weight:850}.score-sub{font-size:12px;color:var(--muted);margin-top:3px}.gauge{width:178px;height:178px;margin:14px auto 8px;position:relative;display:grid;place-items:center;overflow:visible}
+.gauge-fill{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,var(--score-color,var(--green)) calc(var(--score,0) * 1%),#e4ece9 0);transition:background .5s ease}
+.gauge-fill::after{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+.gauge-center{position:absolute;z-index:2;inset:12px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;text-align:center}
+.gauge-center span{font-size:12px;font-weight:900;letter-spacing:.5px;color:#52645d}
+.gauge-center strong{font-size:25px;line-height:1.1;color:#52645d;letter-spacing:-1px}
+.gauge-center strong span{font-size:25px;color:#52645d;letter-spacing:-1px}
+.gauge-center small{font-size:11px;font-weight:900;color:var(--green);margin-top:5px}
+.score-number{text-align:center;font-size:27px;font-weight:900;letter-spacing:-1px}.score-number span{font-size:12px;color:#87938e;font-weight:750}.score-label{text-align:center;font-size:12px;color:var(--muted);margin-top:2px}.mini-metrics{display:grid;gap:6px;margin-top:13px}.metric{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border:1px solid #e8eeeb;border-radius:5px}.metric b{font-size:11.5px}.metric span{font-size:12px;color:var(--green);font-weight:850}.source-box{margin-top:9px;padding:9px 10px;border-radius:5px;background:#f7faf8;border:1px solid #e7efeb}.source-box strong{display:block;font-size:11.5px}.source-box small{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}.score-breakdown{margin-top:10px;border-top:1px solid #edf1ef;padding-top:9px}.score-breakdown-title{font-size:12.5px;font-weight:850;margin-bottom:6px}.breakdown-list{display:grid;gap:7px}.breakdown-row{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:11.5px;color:#5d6c65}.breakdown-points{font-weight:800;color:var(--green)}.breakdown-track{grid-column:1/-1;height:5px;background:#edf2ef;border-radius:4px;overflow:hidden}.breakdown-fill{height:100%;background:var(--green);border-radius:4px}.empty-note{font-size:12px;color:var(--muted);line-height:1.5}
+.report-card{overflow:hidden}.report-header{padding:13px 15px;border-bottom:1px solid #edf1ef}.report-header-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.report-header h2{font-size:16px;margin:0}.analyzed-time{font-size:11.5px;color:var(--muted);white-space:nowrap}.progress-area{margin-top:11px}.progress-track{height:8px;background:#edf2ef;border-radius:8px;overflow:hidden}.progress-fill{height:100%;border-radius:8px;background:var(--green)}.progress-meta{display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--muted)}.progress-meta strong{color:var(--green)}
+.resume-review{padding:13px 15px}.review-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center}.review-toolbar h3{font-size:14px;margin:0}.review-toolbar p{font-size:12px;color:var(--muted);margin:3px 0 0}.review-legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#697771}.legend-dot{width:6px;height:6px;border-radius:50%;background:var(--green-2);display:inline-block;margin-right:3px}.review-provider{padding:4px 7px;background:#edf7f3;color:var(--green);border-radius:4px;font-weight:800}.review-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}.review-document,.review-findings{min-width:0}.document-label{display:flex;justify-content:space-between;font-size:11.5px;color:#64736c;margin-bottom:5px}.preview-frame{height:410px;border:1px solid var(--line);border-radius:5px;background:#f5f7f6;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview-frame iframe{width:100%;height:100%;border:0;background:#fff}.preview-empty{text-align:center;padding:30px;color:var(--muted);font-size:13px;line-height:1.55}.findings-heading{display:flex;justify-content:space-between;gap:8px}.findings-heading h3{font-size:14px;margin:0}.findings-heading p{font-size:12px;line-height:1.5;color:var(--muted);margin:3px 0 0}.finding-count{width:26px;height:26px;display:grid;place-items:center;border-radius:5px;background:#edf7f3;color:var(--green);font-size:11.5px;font-weight:900;flex:0 0 26px}.finding-list{display:grid;gap:6px;margin-top:8px}.finding-card{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px;border:1px solid var(--line);border-radius:5px}.finding-number{width:28px;height:28px;border-radius:4px;background:#f0f6f3;color:var(--green);display:grid;place-items:center;font-size:11.5px;font-weight:900}.finding-card b{font-size:13px}.finding-card p{font-size:12px;line-height:1.5;color:var(--muted);margin:3px 0 5px}.finding-tag{display:inline-block;padding:3px 6px;border-radius:4px;background:#f3f6f4;color:#68766f;font-size:10.5px;font-weight:850}.finding-empty{padding:14px;border:1px dashed #dce6e1;border-radius:5px;color:var(--muted);font-size:12.5px;line-height:1.55}.review-note{margin-top:8px;padding:10px;border-radius:5px;background:#f4faf7;border:1px solid #dceee7}.review-note b{display:block;font-size:11.5px}.review-note span{display:block;font-size:11.5px;line-height:1.5;color:var(--muted);margin-top:3px}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.panel{padding:14px}.panel h3{margin:0;font-size:14px}.panel .sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.chip{border:1px solid #dce7e2;background:#fbfdfc;border-radius:10px;padding:5px 9px;font-size:11.5px;color:#51615a}.jobs-panel{margin-top:11px}.jobs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.jobs-head h3{margin:0;font-size:14px}.jobs-head p{margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}.jobs-source{padding:5px 8px;border-radius:4px;background:#edf7f3;color:var(--green);font-size:11px;font-weight:850;white-space:nowrap}.job-match-meta{margin-top:8px;padding:9px 10px;border-radius:5px;background:#f7faf8;color:#64736c;font-size:11.5px}.job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.job-card{border:1px solid #e3ebe7;border-radius:5px;padding:10px;background:#fff;display:flex;flex-direction:column;min-height:125px}.job-card h4{margin:0;font-size:12.5px;line-height:1.35}.job-company{margin-top:4px;font-size:11.5px;font-weight:800;color:#496059}.job-location{margin-top:3px;font-size:11px;color:#78857f}.job-type{display:inline-block;margin-top:6px;width:max-content;padding:3px 6px;border-radius:8px;background:#f4f7f5;color:#66746d;font-size:10.5px;font-weight:800}.job-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}.job-salary{font-size:10.5px;color:#7a8781}.job-apply{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border-radius:4px;background:var(--green);color:#fff;font-size:11px;font-weight:850}.job-empty{padding:14px;border:1px dashed #dce6e1;border-radius:5px;background:#fbfcfb;color:#68756e;font-size:12px;line-height:1.5;grid-column:1/-1}.disclaimer{text-align:right;font-size:11px;line-height:1.45;color:#788680;margin:6px 2px}.analysis-loader{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(246,249,247,.97);backdrop-filter:blur(12px)}.analysis-loader.show{display:flex}.loader-card-modern{width:min(500px,100%);padding:30px;background:#fff;border:1px solid #dfe9e4;border-radius:10px;box-shadow:0 28px 80px rgba(18,52,42,.14)}.loader-orbit{width:48px;height:48px;border:1px solid #cfe2da;border-radius:50%;display:grid;place-items:center;margin-bottom:17px;position:relative}.loader-orbit:before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid #e4eee9;border-top-color:#00664f;animation:spin .9s linear infinite}.loader-orbit span{width:6px;height:6px;border-radius:50%;background:#00664f}.loader-brand{font-size:11px;letter-spacing:.14em;font-weight:900;color:#17342b}.loader-brand span{color:#00664f}.loader-card-modern h2{margin:6px 0 5px;font-size:21px}.loader-card-modern>p{margin:0;font-size:12.5px;line-height:1.55;color:#617069}.loader-progress-indeterminate{height:4px;margin:18px 0 14px;border-radius:5px;background:#edf3f0;overflow:hidden}.loader-progress-indeterminate span{display:block;width:38%;height:100%;border-radius:5px;background:#00664f;animation:slide 1.35s ease-in-out infinite}@keyframes slide{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}@keyframes spin{to{transform:rotate(360deg)}}.loader-steps{display:grid;gap:6px}.loader-step{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:9px 10px;border-radius:5px;background:#f7faf8;font-size:11.5px;color:#6d7b74}.loader-step.active{background:#edf7f3;color:#24483d;font-weight:800}.loader-step.done{color:#4d665d}.step-dot{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#e8efec;color:#6f7e77;font-size:10.5px;font-weight:900}.loader-step.active .step-dot{background:#00664f;color:#fff}.loader-step.done .step-dot{background:#dceee7;color:#17634f}.loader-status{font-size:11px;color:#7a8781}.loader-real-note{margin-top:12px;padding-top:10px;border-top:1px solid #edf1ef;color:#6d7b74;font-size:11px}
+@media(max-width:900px){.top-report{grid-template-columns:1fr}.review-grid{grid-template-columns:1fr}.job-grid{grid-template-columns:1fr 1fr}}
+
+
+/* Resume page readability, using the Dashboard type scale. */
+.page-title h1{font-size:28px;line-height:1.08;letter-spacing:-1px;margin:0 0 6px}
+.page-title p{font-size:13.5px;line-height:1.55;max-width:760px}
+.page-title .eyebrow{font-size:11px;letter-spacing:2px}
+.page-title .provider{font-size:11.5px}
+.upload-card{padding:15px}
+.upload-card h2{font-size:16px}.upload-card p{font-size:12.5px;line-height:1.55}
+.upload-card .status{font-size:12.5px}.upload-card .primary{font-size:13px}
+.report h2,.report h3,.panel h3{font-size:16px}.report p,.panel .sub{font-size:12.5px;line-height:1.55}
+
+/* Resume page uses the same Dashboard visual scale */
+.page-title h1{font-size:38px!important;line-height:1.05!important;letter-spacing:-1.4px!important;margin:0 0 9px!important}
+.page-title p{font-size:13.5px!important;line-height:1.55!important;color:var(--muted)!important}
+.page-title .eyebrow{font-size:11px!important;letter-spacing:3.5px!important;color:var(--green2)!important;margin:0 0 11px!important}
+.upload-card{padding:18px!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+.upload-card h2{font-size:20px!important;margin:0 0 7px!important}
+.upload-card p,.upload-card .status{font-size:13px!important;line-height:1.55!important}
+.upload-card .primary{font-size:13px!important}
+.upload-row{min-height:58px!important}
+.file-wrap{min-height:58px!important}
+.report-card,.score-card,.panel{border-radius:0!important}
+.report h2,.report h3,.panel h3{font-size:17px!important}
+.report p,.panel .sub{font-size:12.5px!important;line-height:1.55!important}
+
+
+/* ONLY requested behavior fixes: default full view + working 3-line/X toggle */
+.main{transition:margin-left .22s ease,width .22s ease}
+.app.sidebar-closed .sidebar{
+  width:0 !important;
+  min-width:0 !important;
+  overflow:hidden !important;
+  border-right:0 !important;
+}
+.app.sidebar-closed .main{
+  margin-left:0 !important;
+  width:100% !important;
+}
+.app.sidebar-closed .menu-bars i{
+  transform:none !important;
+  opacity:1 !important;
+}
+.app.sidebar-open .sidebar{
+  width:224px !important;
+}
+.app.sidebar-open .main{
+  margin-left:224px !important;
+  width:calc(100% - 224px) !important;
+}
+@media(max-width:820px){
+  .app.sidebar-open .sidebar{width:224px !important}
+  .app.sidebar-open .main{margin-left:224px !important;width:calc(100% - 224px) !important}
+}
+
+
+.topbar .profile-mini .avatar img{
+  width:42px;height:42px;min-width:42px;border-radius:2px;
+  object-fit:cover;display:block;
+}
+
+
+.topbar .profile-mini .avatar img{
+  width:42px !important;
+  height:42px !important;
+  min-width:42px !important;
+  border-radius:2px !important;
+  object-fit:cover !important;
+  display:block !important;
+}
+
+ .danger-btn{border:1px solid #e5c9c9;background:#fff;color:#a54848;padding:9px 13px;font-size:12.5px;font-weight:800;cursor:pointer}.danger-btn:hover{background:#fff5f5;border-color:#d9aaaa}
+
+
+
+
+/* ===== LINKED ANALYSIS SECTIONS — requested navigation only ===== */
+.detail-panel-link{display:block;color:inherit;text-decoration:none;height:100%}
+.detail-panel-link:hover .detail-heading h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.detail-open{font-size:11.5px;font-weight:800;color:var(--blue);white-space:nowrap}
+.preview-section-link{display:block;color:inherit;text-decoration:none}
+.preview-section-link:hover .panel-head h3{text-decoration:underline;text-underline-offset:3px}
+.internships-panel{margin-top:11px}
+
+/* ===== REQUESTED LOWER-SECTIONS DETAIL ONLY ===== */
+.detailed-lower-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
+@media(max-width:900px){.detailed-lower-grid{grid-template-columns:1fr!important}}
+.detailed-panel{min-height:135px!important;padding:18px!important}
+.detail-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #e8efec;padding-bottom:12px}
+.detail-heading h3{font-size:20px!important;line-height:1.25!important;margin:0!important}
+.detail-heading .sub{font-size:13px!important;line-height:1.55!important;margin-top:5px!important}
+.detail-count{min-width:34px;height:30px;padding:0 9px;border-radius:7px;background:#edf7f3;color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:900}
+.live-detail-badge{padding:6px 10px;border-radius:6px;background:#edf7f3;color:var(--green);font-size:11px;font-weight:900;white-space:nowrap}
+.detail-content{padding-top:13px}
+.detail-skill-grid{display:flex;flex-wrap:wrap;gap:8px}
+.detail-skill{display:flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #d9e6e1;border-radius:7px;background:#fbfdfc;font-size:12.5px;font-weight:700;color:#2f403a}
+.detail-skill i{width:7px;height:7px;border-radius:50%;background:var(--green2);display:block}
+.detail-gap-list{display:grid;gap:9px}
+.detail-gap{padding:11px 12px;border:1px solid #ead8b5;border-radius:7px;background:#fffaf0}
+.detail-gap b{font-size:13.5px;color:#634f25;display:block}
+.detail-gap span{font-size:12px;line-height:1.5;color:#6f5f3c;display:block;margin-top:4px}
+.career-detail{padding-top:14px}
+.career-main{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #d7e9e2;background:#f4faf7;border-radius:8px}
+.career-icon{width:46px;height:46px;flex:0 0 46px;border-radius:8px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:900}
+.career-main strong{font-size:17px;line-height:1.25;display:block}
+.career-main span{font-size:12.5px;color:#5c6c65;display:block;margin-top:4px;line-height:1.5}
+.career-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.career-meta div{padding:9px 10px;border:1px solid #e3ebe7;border-radius:6px;background:#fff}
+.career-meta b{font-size:11px;display:block;color:#5f6d67}
+.career-meta span{font-size:12.5px;display:block;margin-top:3px;color:#283a33}
+.summary-detail{padding-top:14px}
+.summary-box{padding:14px;border:1px solid #e0e9e5;border-radius:8px;background:#fbfdfc;font-size:13px;line-height:1.7;color:#3d4d47;white-space:pre-line}
+.summary-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.summary-fact{padding:10px;border:1px solid #e3ebe7;border-radius:6px;background:#fff}
+.summary-fact b{display:block;font-size:11px;color:#5f6d67}
+.summary-fact span{display:block;font-size:13px;font-weight:800;color:var(--green);margin-top:4px}
+.skill-gap-action{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin-top:4px!important;margin-bottom:2px!important}.skill-gap-action a{display:inline-block!important;width:auto!important;height:auto!important;padding:0!important;background:transparent!important;color:#075c4c!important;border:0!important;border-radius:0!important;font-size:13px!important;font-weight:700!important;line-height:1.2!important;text-decoration:none!important;box-sizing:border-box!important;cursor:pointer!important}.skill-gap-action a:hover{background:#e8f6f1}.skill-gap-action .skill-gap-icon{width:11px;height:11px;background:#075c4c;transform:rotate(45deg);display:block;flex:0 0 11px}.jobs-detailed-panel{padding:18px!important}
+.jobs-detailed-panel .jobs-head h3{font-size:20px!important;line-height:1.25!important}
+.jobs-detailed-panel .jobs-head p{font-size:13px!important;line-height:1.55!important}
+.jobs-detailed-panel .jobs-source{font-size:11.5px!important;padding:7px 10px!important}
+.detailed-job-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin-top:12px!important}
+.detailed-job-card{border:1px solid #dce7e2;border-radius:9px;padding:14px;background:#fff;display:flex;flex-direction:column;min-height:205px;box-shadow:0 4px 14px rgba(18,52,42,.045)}
+.job-company-row{display:flex;gap:11px;align-items:flex-start}
+.job-logo{width:48px;height:48px;flex:0 0 48px;border:1px solid #dce7e2;border-radius:8px;background:#f8fbfa;display:grid;place-items:center;overflow:hidden}
+.job-logo img{width:34px;height:34px;object-fit:contain}
+.job-logo-fallback{font-size:18px;font-weight:900;color:var(--green)}
+.detailed-job-card h4{font-size:15px!important;line-height:1.35!important;margin:0!important}
+.detailed-job-card .job-company{font-size:12.5px!important;margin-top:4px!important}
+.detailed-job-card .job-location{font-size:12px!important;margin-top:4px!important;line-height:1.4}
+.job-details-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.job-detail-pill{padding:5px 8px;border-radius:6px;background:#f3f7f5;color:#51625b;font-size:11.5px;font-weight:700}
+.job-match-score{margin-top:11px;padding:8px 10px;border-radius:6px;background:#f4faf7;color:var(--green);font-size:12px;font-weight:800}
+.detailed-job-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px}
+.detailed-job-bottom small{font-size:11.5px;color:#6c7973;line-height:1.35}
+.detailed-job-apply{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:6px;background:var(--green);color:#fff;font-size:12px;font-weight:900}
+.detailed-job-apply:hover{background:var(--green-dark)}
+.live-source-note{margin-top:10px;font-size:11.5px;color:#66756e;line-height:1.5}
+@media(max-width:1000px){.detailed-job-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:900px){.summary-facts,.career-meta{grid-template-columns:1fr}.detailed-job-grid{grid-template-columns:1fr!important}}
+
+/* ===== READABILITY + DETAILED SCORE DESIGN ===== */
+/* Increase only the visual typography/readability; functionality and content stay unchanged. */
+.report{font-size:14px!important}
+.report-card,.score-card,.panel{font-size:14px!important}
+.report .report-header h2{font-size:22px!important;line-height:1.2!important}
+.report .analyzed-time{font-size:12px!important}
+.report .progress-track{height:11px!important}
+.report .progress-meta{font-size:12px!important;margin-top:7px!important}
+.report .progress-meta strong{font-size:12px!important}
+.report .resume-review{padding:17px 18px!important}
+.report .review-toolbar h3{font-size:18px!important;line-height:1.25!important}
+.report .review-toolbar p{font-size:13px!important;line-height:1.55!important}
+.report .review-legend{font-size:12px!important}
+.report .review-provider{font-size:11.5px!important;padding:6px 9px!important}
+.report .document-label{font-size:12px!important;margin-bottom:7px!important}
+.report .findings-heading h3{font-size:18px!important;line-height:1.25!important}
+.report .findings-heading p{font-size:12.5px!important;line-height:1.55!important}
+.report .finding-count{width:30px!important;height:30px!important;flex-basis:30px!important;font-size:12.5px!important}
+.report .finding-card{grid-template-columns:34px 1fr!important;gap:10px!important;padding:12px!important}
+.report .finding-number{width:34px!important;height:34px!important;font-size:12px!important}
+.report .finding-card b{font-size:13.5px!important;line-height:1.35!important}
+.report .finding-card p{font-size:12.5px!important;line-height:1.55!important;margin:5px 0 7px!important}
+.report .finding-tag{font-size:11px!important;padding:4px 8px!important}
+.report .finding-empty{font-size:13px!important;line-height:1.55!important;padding:17px!important}
+.report .review-note{padding:12px!important;margin-top:11px!important}
+.report .review-note b{font-size:12px!important}
+.report .review-note span{font-size:12px!important;line-height:1.5!important}
+.report .section-grid{gap:12px!important}
+.report .panel{padding:16px!important}
+.report .panel h3{font-size:18px!important;line-height:1.25!important}
+.report .panel .sub{font-size:13px!important;line-height:1.55!important}
+.report .chip{font-size:12px!important;padding:7px 11px!important}
+.report .empty-note{font-size:12.5px!important;line-height:1.55!important}
+.report .jobs-head h3{font-size:18px!important}
+.report .jobs-head p{font-size:12.5px!important;line-height:1.55!important}
+.report .jobs-source{font-size:11px!important;padding:6px 9px!important}
+.report .job-match-meta{font-size:12px!important;padding:9px 10px!important}
+.report .job-card{padding:12px!important;min-height:135px!important}
+.report .job-card h4{font-size:13px!important;line-height:1.4!important}
+.report .job-company{font-size:12px!important}
+.report .job-location{font-size:11.5px!important}
+.report .job-type{font-size:11px!important;padding:4px 8px!important}
+.report .job-salary{font-size:11px!important}
+.report .job-apply{font-size:11.5px!important;padding:7px 10px!important}
+.report .disclaimer{font-size:11px!important;line-height:1.5!important}
+
+/* More detailed, premium score card — keeps the existing score IDs/JS intact. */
+.top-report{grid-template-columns:292px minmax(0,1fr)!important;gap:14px!important}
+.score-card{
+  position:relative!important;
+  padding:20px!important;
+  overflow:hidden!important;
+  border:1px solid #cfded8!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f7fbf9 100%)!important;
+  box-shadow:0 10px 30px rgba(18,52,42,.09)!important;
+}
+.score-card:before{
+  content:"";position:absolute;left:0;top:0;right:0;height:5px;
+  background:linear-gradient(90deg,#075c4c,#0b8069,#52b89e);
+}
+.score-title{font-size:22px!important;line-height:1.2!important;letter-spacing:-.3px!important}
+.score-sub{font-size:12.5px!important;margin-top:5px!important;letter-spacing:.2px!important}
+.gauge{
+  width:194px!important;height:105px!important;margin:20px auto 8px!important;
+}
+.gauge::before,.gauge-fill{border-width:13px!important}
+.score-number{font-size:39px!important;line-height:1!important;letter-spacing:-1.5px!important;margin-top:-1px!important}
+.score-number span{font-size:15px!important;letter-spacing:0!important}
+.score-label{
+  font-size:12px!important;font-weight:800!important;margin-top:8px!important;
+  padding:7px 10px!important;border:1px solid #dcebe5!important;
+  background:#eef8f4!important;color:var(--green)!important;border-radius:20px!important;
+}
+.mini-metrics{grid-template-columns:1fr 1fr!important;gap:9px!important;margin-top:17px!important}
+.metric{
+  display:block!important;padding:11px 12px!important;
+  border:1px solid #dce7e2!important;border-radius:7px!important;background:#fff!important;
+}
+.metric b{display:block!important;font-size:11.5px!important;line-height:1.35!important;color:#596a63!important}
+.metric span{display:block!important;font-size:18px!important;line-height:1.2!important;margin-top:4px!important}
+.source-box{margin-top:11px!important;padding:11px 12px!important;border-radius:7px!important}
+.source-box strong{font-size:12px!important}
+.source-box small{font-size:11.5px!important;line-height:1.5!important;margin-top:3px!important}
+.score-breakdown{margin-top:15px!important;padding-top:13px!important}
+.score-breakdown-title{font-size:13px!important;margin-bottom:10px!important;letter-spacing:.1px!important}
+.breakdown-list{gap:10px!important}
+.breakdown-row{font-size:12px!important;gap:5px!important}
+.breakdown-points{font-size:12px!important}
+.breakdown-track{height:7px!important;border-radius:8px!important}
+.breakdown-fill{border-radius:8px!important}
+
+@media(max-width:1100px){
+  .top-report{grid-template-columns:270px minmax(0,1fr)!important}
+  .score-card{padding:17px!important}
+}
+@media(max-width:900px){
+  .top-report{grid-template-columns:1fr!important}
+  .gauge{margin-left:auto!important;margin-right:auto!important}
+}
+
+
+/* ===== REQUESTED CHANGE: fill the vertical gap in Resume Review without changing the page structure ===== */
+.top-report{align-items:stretch!important}
+.report-card{display:flex!important;flex-direction:column!important;min-height:100%!important}
+.resume-review{flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+.review-grid{flex:1 1 auto!important;align-items:stretch!important;min-height:0!important}
+.review-document,.review-findings{display:flex!important;flex-direction:column!important}
+.review-document .preview-frame{flex:1 1 auto!important;height:auto!important;min-height:410px!important}
+.review-findings .finding-list{flex:0 0 auto!important}
+
+/* ===== REQUESTED CHANGE: professional circular ATS score design ===== */
+.score-card{padding:20px!important;background:linear-gradient(180deg,#ffffff 0%,#f7fbf9 100%)!important;border:1px solid #cfdfd9!important;box-shadow:0 10px 28px rgba(18,52,42,.08)!important}
+.score-card:before{height:4px!important;background:linear-gradient(90deg,#075c4c,#0b8069,#5ab99f)!important}
+.score-title{font-size:22px!important;font-weight:900!important}
+.score-sub{font-size:12.5px!important;margin-top:5px!important}
+.gauge{width:166px!important;height:166px!important;margin:18px auto 13px!important;border-radius:50%!important;overflow:visible!important;background:conic-gradient(var(--score-color,var(--green2)) calc(var(--score,0) * 1%),#e5eeea 0)!important;position:relative!important}
+.gauge::before{content:""!important;position:absolute!important;inset:13px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:inset 0 0 0 1px #e2ebe7!important}
+.gauge-fill{position:absolute!important;inset:0!important;border:0!important;background:transparent!important;transform:none!important;z-index:2!important}
+.gauge-fill::after{content:"ATS";position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;font-size:12px;font-weight:900;letter-spacing:1.2px;color:#60716a}
+.score-number{font-size:35px!important;line-height:1!important;margin-top:-106px!important;position:relative!important;z-index:3!important}
+.score-number span{font-size:14px!important}
+.score-label{font-size:12px!important;font-weight:800!important;margin-top:7px!important;padding:8px 10px!important;border:1px solid #d7e9e2!important;background:#eef8f4!important;color:var(--green)!important;border-radius:18px!important}
+.mini-metrics{grid-template-columns:1fr 1fr!important;gap:9px!important;margin-top:20px!important}
+.metric{display:block!important;padding:12px!important;min-height:74px!important;border-radius:8px!important;background:#fff!important}
+.metric b{display:block!important;font-size:11.5px!important;line-height:1.35!important;color:#5b6a64!important}
+.metric span{display:block!important;font-size:17px!important;line-height:1.2!important;margin-top:7px!important}
+#matchValue{font-size:13px!important;line-height:1.3!important}
+.source-box{margin-top:11px!important;padding:12px!important;border-radius:8px!important}
+.source-box strong{font-size:12px!important}.source-box small{font-size:11.5px!important;line-height:1.5!important}
+.score-breakdown{margin-top:16px!important;padding-top:14px!important}
+.score-breakdown-title{font-size:13px!important;margin-bottom:10px!important}
+.breakdown-list{gap:10px!important}.breakdown-row{font-size:12px!important}.breakdown-points{font-size:12px!important}.breakdown-track{height:7px!important}
+@media(max-width:900px){.review-document .preview-frame{min-height:410px!important}.score-number{margin-top:-106px!important}}
+
+
+/* ===== ATS SCORE HOVER DETAILS ===== */
+.score-card{overflow:visible!important}
+.score-hover-wrap{
+  position:relative;
+  width:max-content;
+  margin:18px auto 13px;
+  outline:none;
+  z-index:20;
+}
+.score-hover-wrap .gauge{
+  margin:0!important;
+}
+.score-hover-panel{
+  position:absolute;
+  left:0;
+  top:calc(100% + 4px);
+  transform:translateY(-4px);
+  width:420px;
+  max-width:calc(100vw - 24px);
+  box-sizing:border-box;
+  padding:18px 19px;
+  border:1px solid #cfded8;
+  border-radius:9px;
+  background:#fff;
+  box-shadow:0 14px 32px rgba(18,52,42,.16);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.score-hover-panel:before{
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:88px;
+  width:12px;
+  height:12px;
+  transform:translateX(-50%) rotate(45deg);
+  background:#fff;
+  border-left:1px solid #cfded8;
+  border-top:1px solid #cfded8;
+}
+.score-hover-wrap:hover .score-hover-panel,
+.score-hover-wrap:focus .score-hover-panel,
+.score-hover-wrap:focus-within .score-hover-panel{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.score-hover-title{
+  font-size:15px;
+  font-weight:900;
+  color:#173e34;
+  margin-bottom:5px;
+}
+.score-hover-score{
+  font-size:13px;
+  font-weight:850;
+  color:var(--green);
+  margin-bottom:8px;
+}
+.score-hover-body{
+  font-size:12.5px;
+  line-height:1.6;
+  color:#516059;
+  max-height:460px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+.score-hover-section{
+  margin-top:8px;
+}
+.score-hover-section:first-child{
+  margin-top:0;
+}
+.score-hover-section b{
+  display:block;
+  font-size:12.5px;
+  color:#30443c;
+  margin-bottom:3px;
+}
+.score-hover-list{
+  margin:0;
+  padding-left:16px;
+}
+.score-hover-list li{
+  margin:4px 0;
+}
+.score-hover-note{
+  margin-top:8px;
+  padding:8px 9px;
+  border-radius:6px;
+  background:#f3faf7;
+  border-left:3px solid var(--green);
+}
+@media(max-width:900px){
+  .score-hover-panel{
+    left:0;
+    width:min(420px,calc(100vw - 24px));
+    max-width:calc(100vw - 24px);
+    transform:translateY(-4px);
+  }
+  .score-hover-panel:before{
+    left:88px;
+  }
+  .score-hover-wrap:hover .score-hover-panel,
+  .score-hover-wrap:focus .score-hover-panel,
+  .score-hover-wrap:focus-within .score-hover-panel{
+    transform:translateY(0);
+  }
+}
+
+/* ===== FILLED ATS SCORE CARD ===== */
+.score-overview{margin-top:13px;padding:12px;border:1px solid #dce9e4;border-radius:8px;background:#fbfdfc}
+.score-overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.score-overview-head b{font-size:12.5px;color:#23352f}
+.score-overview-head span{font-size:11px;font-weight:900;color:var(--green);padding:4px 8px;border-radius:5px;background:#edf7f3}
+.score-track{height:6px;margin-top:9px;background:#e5eeea;border-radius:99px;overflow:hidden}
+#scoreTrackFill{height:100%;width:0;background:var(--green);border-radius:99px;transition:width .4s ease}
+.score-overview p{font-size:12px!important;line-height:1.55!important;color:#586761!important;margin:8px 0 0!important}
+.score-highlights{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.score-highlights div{padding:8px 9px;border:1px solid #e5ece9;border-radius:6px;background:#fff}
+.score-highlights div:last-child{grid-column:1/-1}
+.score-highlights small{display:block;font-size:11px;color:#687570}
+.score-highlights strong{display:block;font-size:12.5px;color:#145f50;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score-action-note{margin-top:9px;padding:9px 10px;border-left:3px solid var(--green);background:#f3faf7;border-radius:5px;color:#4f5f59;font-size:11.5px;line-height:1.5}
+
+.skill-gap-action{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin-top:10px!important}
+.skill-gap-action a{display:inline-block!important;width:auto!important;height:auto!important;padding:0!important;background:transparent!important;color:#075c4c!important;border:0!important;border-radius:0!important;font-size:14px!important;font-weight:700!important;text-decoration:none!important;box-sizing:border-box!important;cursor:pointer!important}
+.skill-gap-action a:hover{text-decoration:underline!important;text-underline-offset:3px!important}
+.topnav{gap:18px!important}.topnav a{min-width:48px}.topnav a span:last-child{font-size:12.5px}
+@media(max-width:1100px){.topnav{gap:13px!important}.topnav a{min-width:44px}}
+.metric-clickable{cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.metric-clickable:hover{border-color:var(--green2)!important;box-shadow:0 3px 10px rgba(18,52,42,.08);transform:translateY(-1px)}
+.metric-clickable:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="app sidebar-closed" id="appShell">
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-mark">C</div>
+    <div class="brand-copy">
+      <strong>CareerAI</strong>
+      <span>Your Career, Smarter</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="dashboard.html">
+      <span class="nav-icon">⌂</span><span>Dashboard</span>
+    </a>
+
+    <a href="profile.html">
+      <span class="nav-icon">♙</span><span>Profile</span>
+    </a>
+
+    <a class="active" href="resume.html">
+      <span class="nav-icon">▤</span><span>Resume Analysis</span>
+    </a>
+
+    <a href="skillgap.html">
+      <span class="nav-icon">◆</span><span>Skill Gap</span>
+    </a>
+
+    <a href="recommendations.html">
+      <span class="nav-icon">▣</span><span>Recommendations</span>
+    </a>
+  </nav>
+
+  <div class="side-bottom">
+    <a href="index.html">
+      <span class="nav-icon">←</span><span>Back to Home</span>
+    </a>
+    <a href="login.html" class="logout" onclick="logout();return false">
+      <span class="nav-icon">↪</span><span>Logout</span>
+    </a>
+  </div>
+
+</aside>
+<main class="main">
+<header class="topbar">
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open or close sidebar" title="Open / Close sidebar">
+      <span class="menu-bars"><i></i><i></i><i></i></span>
+    </button>
+    <div class="search"><span class="search-icon">⌕</span><input id="globalSearch" placeholder="Search for jobs, companies, or keywords..." onkeydown="if(event.key==='Enter')searchJobs()"></div>
+    <nav class="topnav">
+      <a href="dashboard.html"><span class="ico">⌂</span><span>Dashboard</span></a>
+      <a href="profile.html"><span class="ico">♙</span><span>Profile</span></a>
+      <a class="active" href="resume.html"><span class="ico">▤</span><span>Resume</span></a>
+      <a href="skillgap.html"><span class="ico">◆</span><span>SkillGap</span></a>
+      <a href="recommendations.html"><span class="ico">▣</span><span>Recommend</span></a>
+    </nav>
+    <a class="profile-mini" href="profile.html" aria-label="Open profile"><div class="avatar" id="avatar">C</div><div><strong id="topName">CareerAI</strong><span id="topRole">Career profile</span></div></a>
+  
+</header>
+<div class="content">
+
+<section class="page-title"><div><div class="eyebrow">Resume intelligence</div><h1>Resume Analysis</h1><p>Upload your resume to get a transparent ATS analysis and practical improvement guidance based on the findings returned for your actual file.</p></div><div class="provider">CareerAI ATS Analysis</div></section>
+<section class="upload-card"><div class="upload-head"><div><h2>Upload your resume</h2><p>Use your current resume. CareerAI does not invent skills, experience, scores, or job listings.</p></div></div><div class="upload-row"><div class="file-wrap"><input id="file" type="file" accept=".pdf,.docx"></div><button class="primary" id="btn" type="button">Analyze Resume</button></div><button class="danger-btn" id="deleteResume" type="button">Delete Resume</button><div class="status" id="status">PDF or DOCX. Your ATS score appears only after the real analysis succeeds.</div></section>
+<section class="report" id="report">
+<div class="top-report">
+<aside class="score-card">
+<div class="score-title">Your Score</div>
+<div class="score-sub">ATS analysis</div>
+<div class="score-hover-wrap" id="scoreHoverWrap" tabindex="0" aria-label="View ATS score improvement details">
+  <div class="gauge circular-gauge" id="atsGauge">
+    <div class="gauge-fill" id="gaugeFill">
+      <div class="gauge-center">
+        <span>ATS</span>
+        <strong><span id="scoreValue">—</span>/100</strong>
+        <small id="gaugePercent">0%</small>
+      </div>
+    </div>
+  </div>
+  <div class="score-hover-panel" id="scoreHoverPanel" role="tooltip">
+    <div class="score-hover-title">How to improve your ATS score</div>
+    <div class="score-hover-score" id="hoverScoreLine">Current ATS score: —/100</div>
+    <div class="score-hover-body" id="hoverScoreDetails">
+      Analyze a resume to see improvement details returned from the ATS analysis.
+    </div>
+  </div>
+</div>
+<div class="score-number" aria-hidden="true"><span id="scoreValueLegacy">—</span><span>/100</span></div>
+<div class="score-label" id="scoreLabel">Waiting for analysis</div>
+
+<div class="score-overview">
+  <div class="score-overview-head">
+    <b>Resume strength</b><span id="scoreLevel">Awaiting analysis</span>
+  </div>
+  <div class="score-track"><div id="scoreTrackFill"></div></div>
+  <p id="scoreExplanation">Upload and analyze your resume to see a detailed ATS assessment here.</p>
+</div>
+
+<div class="mini-metrics">
+  <div class="metric metric-clickable" id="boxDetectedSkills" role="button" tabindex="0" title="View detected skills"><b>Detected skills</b><span id="skillCount">—</span></div>
+  <div class="metric" id="boxCareerMatch" title="Career match"><b>Career match</b><span id="matchValue">—</span></div>
+</div>
+
+<div class="score-highlights">
+  <div class="metric-clickable" id="boxAtsCoverage" role="button" tabindex="0" title="View ATS readiness"><small>ATS coverage</small><strong id="coverageValue">—</strong></div>
+  <div class="metric-clickable" id="boxSkillsFound" role="button" tabindex="0" title="View detected skills"><small>Skills found</small><strong id="skillsValue">—</strong></div>
+  <div><small>Career</small><strong id="careerValue">Not returned</strong></div>
+</div>
+
+<div class="source-box"><strong id="providerName">CareerAI ATS Analysis</strong><small id="providerEndpoint">ATS analysis</small><small id="analysisTime">Analysis time: —</small></div>
+
+<div class="score-breakdown">
+  <div class="score-breakdown-title">Score breakdown</div>
+  <div class="breakdown-list" id="breakdownList"><div class="empty-note">Available after analysis.</div></div>
+</div>
+
+<div class="score-action-note" id="scoreActionNote">Next: review your detected skills, gaps and matched jobs below.</div>
+</aside>
+<section class="report-card" id="atsReadinessSection"><div class="report-header"><div class="report-header-top"><h2>ATS readiness</h2><span class="analyzed-time" id="fileName">No file</span></div><div class="progress-area"><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="progress-meta"><strong id="progressText">0% ATS score</strong><span id="remainingText">Upload a resume to begin</span></div></div></div>
+<div class="resume-review"><div class="review-toolbar"><div><h3>Resume review</h3><p>Original resume on the left and actual ATS findings on the right.</p></div><div class="review-legend"><span><i class="legend-dot"></i> Real finding</span><span class="review-provider">CareerAI ATS</span></div></div><div class="review-grid"><div class="review-document"><div class="document-label"><span>Uploaded resume</span><span id="documentStatus">Original file</span></div><div class="preview-frame" id="preview"><div class="preview-empty">Your uploaded resume preview will appear here after you select a PDF or DOCX.</div></div></div></div></div></section>
+</div>
+<div class="section-grid detailed-lower-grid">
+<section class="panel detailed-panel" id="skillsSection">
+  <div class="detail-heading"><div><h3>Detected skills</h3><div class="sub">Skills extracted directly from your uploaded resume by the resume parser.</div></div><span class="detail-open"></span><span class="detail-count" id="skillsCountBadge">0</span></div>
+  <div class="detail-content" id="skills"><div class="empty-note">No analysis yet.</div></div>
+</section>
+
+<section class="panel detailed-panel summary-detail-panel" id="summarySection">
+  <div class="detail-heading"><div><h3>Analysis summary</h3><div class="sub">Detailed result returned for the uploaded resume.</div></div><span class="detail-open"></span></div>
+  <div id="summary" class="summary-detail"><div class="empty-note">No analysis yet.</div></div>
+</section>
+</div>
+
+
+
+
+
+
+
+</section>
+
+</div>
+</main>
+</div>
+<script>
+
+
+const API='http://127.0.0.1:5000';let selectedFile=null,originalPreviewUrl=null;const $=id=>document.getElementById(id);
+function esc(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function stored(){for(const k of ['careerAI_currentUser','careerAIUser','user']){try{const x=JSON.parse(localStorage.getItem(k)||'null');if(x)return x}catch{}}return null}
+function uid(){const u=stored();return u?.id||localStorage.getItem('careerAIUserId')||localStorage.getItem('userId')}
+async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw new Error('Request failed');return r.json()}
+function renderChips(target,items,emptyText){
+if(!Array.isArray(items)||!items.length){
+target.innerHTML='<div class="empty-note">'+esc(emptyText)+'</div>';
+return;
+}
+target.innerHTML='<div class="detail-skill-grid">'+items.map(item=>'<span class="detail-skill"><i></i>'+esc(item)+'</span>').join('')+'</div>';
+}
+function renderGapsDetailed(items){
+const target=$('gaps'), list=Array.isArray(items)?items:[];
+$('gapsCountBadge').textContent=list.length;
+if(!list.length){target.innerHTML='<div class="empty-note">No additional skill gaps were returned by the analysis.</div>';return}
+target.innerHTML='<div class="detail-gap-list">'+list.map(item=>'<div class="detail-gap"><b>'+esc(item)+'</b><span>Improvement area identified by the analysis layer. Build this skill only if it is relevant to your target role.</span></div>').join('')+'</div>';
+}
+function renderCareerDetailed(a){
+  const target=$('career');
+  if(!target) return;
+  const detectedSkills=extractDetectedSkills(a);
+  const career=a?.recommendedCareer || getCareerRole(a, detectedSkills);
+  if(!career || career==='Not determined'){
+    target.innerHTML='<div class="empty-note">No career recommendation could be reliably determined from the resume analysis.</div>';
+    return;
+  }
+  const confidence=a?.careerMatch??a?.careerMatchScore??null;
+  target.innerHTML='<div class="career-main"><div class="career-icon">✦</div><div><strong>'+esc(career)+'</strong><span>Recommended from the actual resume analysis response. CareerAI does not invent a career recommendation when the service does not return one.</span></div></div>'+
+  (confidence!=null?'<div class="career-meta"><div><b>Career match</b><span>'+esc(confidence)+'/100</span></div><div><b>Source</b><span>ATS / resume analysis</span></div></div>':'<div class="career-meta"><div><b>Match score</b><span>High relevance</span></div><div><b>Source</b><span>ATS / resume analysis</span></div></div>');
+}
+
+function extractDetectedSkills(a){
+  const found=[];
+  const seen=new Set();
+
+  function add(value){
+    if(value==null)return;
+    if(Array.isArray(value)){
+      value.forEach(add);
+      return;
+    }
+    if(typeof value==='object'){
+      const name=value.name??value.skill??value.title??value.label??value.value??value.text;
+      if(typeof name==='string') add(name);
+      return;
+    }
+    if(typeof value!=='string')return;
+
+    value
+      .split(/[,;|•\n]+/)
+      .map(v=>v.replace(/^[\s\-–—*•]+|[\s\-–—*•]+$/g,'').trim())
+      .filter(Boolean)
+      .forEach(v=>{
+        if(v.length<2||v.length>80)return;
+        const key=v.toLowerCase();
+        if(!seen.has(key)){
+          seen.add(key);
+          found.push(v);
+        }
+      });
+  }
+
+  // First use the normalized fields returned by CareerAI.
+  const direct=[
+    a?.detectedSkills,
+    a?.extractedSkills,
+    a?.skills,
+    a?.resumeSkills,
+    a?.technicalSkills,
+    a?.skillList,
+    a?.skills_extracted,
+    a?.parsed?.skills,
+    a?.parsed?.detectedSkills,
+    a?.parse?.skills,
+    a?.parse?.detectedSkills,
+    a?.result?.skills,
+    a?.result?.detectedSkills,
+    a?.analysis?.skills,
+    a?.analysis?.detectedSkills,
+    a?.resume?.skills,
+    a?.resume?.detectedSkills,
+    a?.evalcv?.skills,
+    a?.evalcv?.detectedSkills
+  ];
+
+  direct.forEach(add);
+  if(found.length)return found;
+
+  // EvalCV can return the parser payload under a different nested key.
+  // Walk only objects whose key explicitly refers to skills, so job data,
+  // career text and unrelated arrays are not accidentally shown as skills.
+  const skillKey=/^(skills?|detected_?skills|extracted_?skills|technical_?skills|skill_?list|skills?_extracted)$/i;
+  const ignored=/^(missing_?skills|skill_?gaps?|required_?skills)$/i;
+
+  function walk(node,key=''){
+    if(node==null||found.length>100)return;
+
+    if(skillKey.test(key) && !ignored.test(key)){
+      add(node);
+      return;
+    }
+
+    if(Array.isArray(node)){
+      node.forEach(item=>walk(item,key));
+      return;
+    }
+
+    if(typeof node==='object'){
+      Object.entries(node).forEach(([k,v])=>walk(v,k));
+    }
+  }
+
+  walk(a);
+  return found;
+}
+
+
+function normalizeSkillKey(value){
+  return String(value||'')
+    .toLowerCase()
+    .replace(/\.js\b/g,'js')
+    .replace(/[^a-z0-9+#./-]+/g,' ')
+    .trim();
+}
+
+function canonicalCareerRole(value){
+  const raw=String(value||'').trim();
+  if(!raw)return '';
+  const key=raw.toLowerCase().replace(/[^a-z0-9+#.]+/g,'');
+  const aliases={
+    frontdeveloper:'Frontend Developer', frontenddeveloper:'Frontend Developer',
+    backdeveloper:'Backend Developer', backenddeveloper:'Backend Developer',
+    fulldeveloper:'Full Stack Developer', fullstackdeveloper:'Full Stack Developer',
+    webdeveloper:'Web Developer', mobiledeveloper:'Mobile Developer',
+    softwaredeveloper:'Software Developer', softwareengineer:'Software Engineer',
+    dataanalyst:'Data Analyst', datascientist:'Data Scientist', dataengineer:'Data Engineer',
+    machinelearningengineer:'Machine Learning Engineer', aiengineer:'AI/ML Engineer', aimlengineer:'AI/ML Engineer',
+    databaseadministrator:'Database Administrator', databasedeveloper:'Database Administrator',
+    clouddeveloper:'Cloud Developer',
+    cloudengineer:'Cloud Engineer', cloudenginer:'Cloud Engineer', cloudendiner:'Cloud Engineer',
+    devopsengineer:'DevOps Engineer', clouddevops:'Cloud DevOps', cloudanddevops:'Cloud DevOps',
+    clouddevopsengineer:'Cloud DevOps Engineer', clouddevop:'Cloud DevOps',
+    cybersecurity:'Cyber Security',
+    cybersecurityanalyst:'Cybersecurity Analyst', cybersecurityengineer:'Cybersecurity Engineer',
+    networkengineer:'Network Engineer', securityanalyst:'Security Analyst',
+    uiuxdesigner:'UI/UX Designer', uxdesigner:'UX Designer', uidesigner:'UI Designer', uidisigner:'UI Designer',
+    productdesigner:'Product Designer', businessanalyst:'Business Analyst',
+    financialanalyst:'Financial Analyst', hrmanager:'HR Manager', recruiter:'Recruiter',
+    talentacquisition:'Talent Acquisition', projectmanager:'Project Manager',
+    marketingmanager:'Marketing Manager', digitalmarketer:'Digital Marketer',
+    salesexecutive:'Sales Executive', accountant:'Accountant'
+  };
+  if(aliases[key])return aliases[key];
+  const spaced=raw.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  return spaced || raw;
+}
+
+function getStoredTargetRole(){
+  const keys=['careerAI_target_role','careerAI_targetRole','targetRole'];
+  for(const k of keys){
+    const v=localStorage.getItem(k);
+    if(v && String(v).trim())return String(v).trim();
+  }
+  const u=stored();
+  return String(u?.career_interest||u?.careerInterest||u?.careerInterestName||'').trim();
+}
+
+const roleSkillProfiles={
+  "clouddeveloper":["AWS","Linux","Docker","Kubernetes","Terraform","Git","REST API","Python"],
+  "cloudengineer":["AWS","Linux","Networking","Docker","Kubernetes","Terraform","Git","IAM"],
+  "softwaredeveloper":["Python","Java","JavaScript","SQL","Git","GitHub","REST API","Problem Solving"],
+  "devopsengineer":["Linux","Git","Docker","Kubernetes","CI/CD","AWS","Terraform","Networking"],
+  "cybersecurityanalyst":["Linux","Networking","TCP/IP","SIEM","IAM","OWASP","Active Directory","Python"],
+  "dataanalyst":["Python","SQL","Pandas","Excel","Power BI","Tableau","Data Analysis","Statistics"],
+  "datascientist":["Python","SQL","Pandas","NumPy","Statistics","Machine Learning","Deep Learning","TensorFlow","PyTorch","Data Analysis"],
+  "aimlengineer":["Python","NumPy","Pandas","Machine Learning","Deep Learning","TensorFlow","PyTorch","Git","Docker","REST API"],
+  "databaseadministrator":["SQL","PostgreSQL","Linux","Git","Python","Problem Solving"],
+  "uiuxdesigner":["Figma","UI/UX","Communication","Problem Solving"],
+  "businessanalyst":["SQL","Excel","Power BI","Tableau","Data Analysis","Communication","Problem Solving"],
+  "networkengineer":["Networking","TCP/IP","Linux","Python","AWS","Problem Solving"],
+  "frontenddeveloper":["HTML","CSS","JavaScript","React","Git","REST API"],
+  "backenddeveloper":["Python","Java","SQL","REST API","Git","Node.js"],
+  "clouddevops":["AWS","Linux","Docker","Kubernetes","Terraform","Git","CI/CD","Networking"],
+  "cybersecurity":["Linux","Networking","TCP/IP","SIEM","IAM","OWASP","Active Directory","Python"]
+};
+
+const roleDisplayNames={
+  clouddeveloper:"Cloud Developer",cloudengineer:"Cloud Engineer",softwaredeveloper:"Software Developer",
+  frontenddeveloper:"Frontend Developer",backenddeveloper:"Backend Developer",clouddevops:"Cloud DevOps",
+  devopsengineer:"DevOps Engineer",networkengineer:"Network Engineer",cybersecurity:"Cyber Security",
+  cybersecurityanalyst:"Cybersecurity Analyst",dataanalyst:"Data Analyst",datascientist:"Data Scientist",
+  aimlengineer:"AI/ML Engineer",databaseadministrator:"Database Administrator",businessanalyst:"Business Analyst",
+  uiuxdesigner:"UI/UX Designer"
+};
+
+const skillAliases={
+  "cybersecurity":["cybersecurity","cyber security","information security","infosec"],
+  "networksecurity":["network security","networking security"],
+  "informationsecurity":["information security","cybersecurity","cyber security","infosec"],
+  "applicationsecurity":["application security","app security","applicationsec"],
+  "javascript":["javascript","java script","js"],
+  "typescript":["typescript","type script","ts"],
+  "python":["python","python3"],
+  "sql":["sql","structured query language"],
+  "react":["react","reactjs","react.js"],
+  "nodejs":["node.js","nodejs","node js"],
+  "nextjs":["next.js","nextjs","next js"],
+  "vuejs":["vue.js","vuejs","vue js"],
+  "postgresql":["postgresql","postgres","postgre sql"],
+  "mongodb":["mongodb","mongo db","mongo"],
+  "restapi":["rest api","restful api","restful services","api development"],
+  "machinelearning":["machine learning","machine-learning","ml"],
+  "deeplearning":["deep learning","deep-learning","dl"],
+  "scikitlearn":["scikit-learn","scikit learn","sklearn"],
+  "uiux":["ui/ux","ui ux","user experience","user interface"],
+  "iam":["iam","identity and access management","identity access management"],
+  "siem":["siem","security information and event management"],
+  "soc":["soc","security operations center","security operations centre"],
+  "owasp":["owasp","owasp top 10"],
+  "tcpip":["tcp/ip","tcp ip","tcp","ip networking"],
+  "active directory":["active directory","ad"],
+  "ci/cd":["ci/cd","ci cd","continuous integration","continuous delivery"]
+};
+
+function normalizeSkillKey(value){
+  return String(value||"").toLowerCase().replace(/[^a-z0-9]+/g,"").trim();
+}
+
+function skillSearchTerms(skill){
+  const raw=String(skill||"").trim();
+  const key=normalizeSkillKey(raw);
+  const aliases=skillAliases[key] || skillAliases[raw.toLowerCase()] || [];
+  return [...new Set([raw,...aliases].filter(Boolean).map(x=>String(x).toLowerCase()))];
+}
+
+function isResumeSkillMatch(skill,resumeSet){
+  if(resumeSet.has(normalizeSkillKey(skill))) return true;
+  return skillSearchTerms(skill).some(term=>resumeSet.has(normalizeSkillKey(term)));
+}
+
+function inferCareerFromSkills(skills){
+  const detected=Array.isArray(skills)?skills:[];
+  if(!detected.length) return '';
+  const resumeSet=new Set(detected.map(normalizeSkillKey));
+  const scored=Object.entries(roleSkillProfiles).map(([key,reqSkills])=>{
+    const name=roleDisplayNames[key]||key;
+    const matched=reqSkills.filter(s=>isResumeSkillMatch(s,resumeSet));
+    const match=reqSkills.length?Math.round((matched.length/reqSkills.length)*100):0;
+    return {name,match,matchedCount:matched.length};
+  });
+  scored.sort((a,b)=>b.match-a.match || a.name.localeCompare(b.name));
+  const best=scored[0];
+  return (best && best.matchedCount>0) ? best.name : '';
+}
+
+function getCareerRole(a, detectedSkills){
+  // Resume Career Match is derived strictly from resume analysis data and detected skills,
+  // completely separate and independent of any target role selected on the Skill Gap page.
+  const inferred=inferCareerFromSkills(detectedSkills);
+  if(inferred) return canonicalCareerRole(inferred);
+
+  const returned=String(a?.recommendedCareer||'').trim();
+  if(returned) return canonicalCareerRole(returned);
+
+  return 'Not determined';
+}
+
+function renderScoreHoverDetails(a, detectedSkills, score){
+  const panel=$('hoverScoreDetails');
+  const line=$('hoverScoreLine');
+  if(!panel||!line)return;
+
+  const safeScore=Math.max(0,Math.min(100,Number(score)||0));
+  line.textContent=`Current ATS score: ${safeScore}/100`;
+
+  const parts=[];
+  const breakdown=a?.atsBreakdown;
+  if(breakdown && typeof breakdown==='object' && Object.keys(breakdown).length){
+    const labels={
+      contact_info:'Contact information',
+      structure:'Resume structure',
+      skills:'Skills',
+      education:'Education',
+      experience:'Experience'
+    };
+    const rows=Object.entries(breakdown)
+      .map(([key,value])=>({label:labels[key]||key.replaceAll('_',' '),value:Number(value)}))
+      .filter(x=>Number.isFinite(x.value))
+      .sort((x,y)=>x.value-y.value);
+
+    if(rows.length){
+      parts.push(`<div class="score-hover-section"><b>Score areas returned by the ATS</b><ul class="score-hover-list">${
+        rows.map(row=>`<li>${esc(row.label)}: ${esc(row.value)} points</li>`).join('')
+      }</ul></div>`);
+
+      const lowest=rows.filter(row=>row.value<100).slice(0,3);
+      if(lowest.length){
+        parts.push(`<div class="score-hover-section"><b>Where improvement can help</b><ul class="score-hover-list">${
+          lowest.map(row=>`<li>Review your ${esc(row.label.toLowerCase())} area and strengthen it only with information that is true for you.</li>`).join('')
+        }</ul></div>`);
+      }
+    }
+  }
+
+  const missing=Array.isArray(a?.missingSections)
+    ? a.missingSections.filter(section=>{
+        const s=String(section||'').toLowerCase();
+        return !s.includes('experience') && !s.includes('work history') && !s.includes('employment history');
+      })
+    : [];
+
+  if(missing.length){
+    parts.push(`<div class="score-hover-section"><b>Missing sections returned by the ATS</b><ul class="score-hover-list">${
+      missing.map(item=>`<li>${esc(item)}</li>`).join('')
+    }</ul></div>`);
+  }
+
+  if(detectedSkills.length){
+    parts.push(`<div class="score-hover-section"><b>Detected skills</b><div>${esc(detectedSkills.join(', '))}</div></div>`);
+  }
+
+  if(a?.summary){
+    parts.push(`<div class="score-hover-section"><b>Analysis summary</b><div>${esc(a.summary)}</div></div>`);
+  }
+
+  if(!parts.length){
+    parts.push('<div class="score-hover-note">The analysis service did not return enough category-level detail to calculate specific improvement areas. The score shown is the score returned for this resume.</div>');
+  }else{
+    parts.push('<div class="score-hover-note">These details come from the returned resume analysis. Improving an area does not guarantee a specific score increase.</div>');
+  }
+
+  panel.innerHTML=parts.join('');
+}
+
+function renderSummaryDetailed(a){
+const target=$('summary');
+const text=a.summary||'No detailed summary was returned by the analysis service.';
+const detectedSkills=extractDetectedSkills(a);
+const skills=detectedSkills.length||(Number.isFinite(Number(a.skillsDetected))?Number(a.skillsDetected):0);
+
+// Keep only the ATS score and Detected skills cards in the summary.
+target.innerHTML='<div class="summary-box">'+esc(text)+'</div><div class="summary-facts"><div class="summary-fact"><b>ATS score</b><span>'+esc(a.atsScore??a.score??'—')+'/100</span></div><div class="summary-fact"><b>Detected skills</b><span>'+esc(skills)+'</span></div></div>';
+}
+function getAtsScore(a){
+  const breakdown=a?.atsBreakdown;
+  let breakdownScore=null;
+  if(breakdown && typeof breakdown==='object'){
+    const values=Object.values(breakdown)
+      .map(v=>Number(v))
+      .filter(v=>Number.isFinite(v));
+    if(values.length){
+      breakdownScore=Math.max(0,Math.min(100,values.reduce((sum,v)=>sum+v,0)));
+    }
+  }
+
+  const candidates=[
+    a?.atsScore,
+    a?.score,
+    a?.ats_score,
+    a?.ATSScore,
+    a?.overallScore,
+    a?.overall_score,
+    a?.analysis?.atsScore,
+    a?.analysis?.score,
+    a?.analysis?.ats_score,
+    a?.result?.atsScore,
+    a?.result?.score
+  ];
+
+  // A zero returned by an incomplete/failed ATS response should not overwrite
+  // a real category score returned with the same analysis object.
+  for(const value of candidates){
+    if(typeof value==='string'){
+      const m=value.match(/-?\d+(?:\.\d+)?/);
+      if(m){
+        const n=Number(m[0]);
+        if(Number.isFinite(n) && n>0) return Math.max(0,Math.min(100,n));
+      }
+    }else if(Number.isFinite(Number(value)) && Number(value)>0){
+      return Math.max(0,Math.min(100,Number(value)));
+    }
+  }
+
+  if(breakdownScore!==null) return breakdownScore;
+
+  // A genuinely empty resume can legitimately have 0.
+  for(const value of candidates){
+    if(Number.isFinite(Number(value))) return Math.max(0,Math.min(100,Number(value)));
+  }
+  return null;
+}
+
+function scoreLabel(score){if(score>=85)return'Strong ATS readiness';if(score>=70)return'Good ATS readiness';if(score>=55)return'Needs improvement';return'Significant improvements recommended'}
+function setGauge(score){
+const safe=Math.max(0,Math.min(100,Number(score)||0));
+$('scoreValue').textContent=safe;
+$('scoreLabel').textContent=scoreLabel(safe);
+$('progressFill').style.width=safe+'%';
+$('progressText').textContent=safe+'% ATS score';
+$('remainingText').textContent=Math.max(0,100-safe)+'% not covered by the score';
+const c=safe>=85?'var(--green2)':safe>=70?'#158a70':safe>=55?'var(--orange)':'#b84a4a';
+$('gaugeFill').style.setProperty('--score',safe);
+$('gaugeFill').style.setProperty('--score-color',c);
+$('gaugePercent').textContent=safe+'%';
+$('scoreValueLegacy').textContent=safe;
+}
+function renderFindings(a){
+  const allMissing=Array.isArray(a.missingSections)?a.missingSections:[];
+  // Experience is intentionally not shown as a missing-section finding.
+  // This prevents entries such as "Experience Section" / "Experience Dates"
+  // from appearing in the Resume Analysis findings for student resumes.
+  const missing=allMissing.filter(section=>{
+    const s=String(section||'').toLowerCase().replace(/[_-]+/g,' ');
+    return !(/\\bexperience\\b/.test(s) || s.includes('work history') || s.includes('employment history'));
+  });
+  const c=$('realFindings');
+  $('findingCount').textContent=missing.length;
+  if(!missing.length){
+    c.innerHTML='<div class="finding-empty">No missing sections were reported by the ATS analysis for this resume.</div>';
+    return;
+  }
+  c.innerHTML=missing.map((section,i)=>{
+    let g=`Add or complete the ${section} section using information that is true for you.`;
+    if(section.toLowerCase().includes('professional links'))g='Add your real LinkedIn, portfolio, GitHub, or other professional link if you have one.';
+    return `<div class="finding-card"><div class="finding-number">${String(i+1).padStart(2,'0')}</div><div><b>${esc(section)}</b><p>${esc(g)}</p><span class="finding-tag">ATS finding</span></div></div>`;
+  }).join('');
+}
+function renderBreakdown(b){const t=$('breakdownList');if(!b||typeof b!=='object'||!Object.keys(b).length){t.innerHTML='<div class="empty-note">Breakdown not returned.</div>';return}const labels={contact_info:'Contact information',structure:'Resume structure',skills:'Skills',education:'Education',experience:'Experience'};t.innerHTML=Object.entries(b).map(([k,v])=>{const n=Number(v),safe=Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;return `<div class="breakdown-row"><span>${esc(labels[k]||k.replaceAll('_',' '))}</span><span class="breakdown-points">${esc(v)} pts</span><div class="breakdown-track"><div class="breakdown-fill" style="width:${safe}%"></div></div></div>`}).join('')}
+async function validateResumeFile(file){
+  const ERR_MSG='Invalid or unsupported resume file format. Please upload a valid PDF or DOCX file.';
+  if(!file) return {valid:false, message:ERR_MSG};
+  const name=String(file.name||'').toLowerCase().trim();
+  const isPdf=name.endsWith('.pdf');
+  const isDocx=name.endsWith('.docx');
+  if(!isPdf && !isDocx){
+    return {valid:false, message:ERR_MSG};
+  }
+  if(file.size < 100){
+    return {valid:false, message:ERR_MSG};
+  }
+  try{
+    if(isPdf){
+      const slice=file.slice(0, 16);
+      const buffer=await slice.arrayBuffer();
+      const bytes=new Uint8Array(buffer);
+      if(bytes.length < 4 || bytes[0] !== 0x25 || bytes[1] !== 0x50 || bytes[2] !== 0x44 || bytes[3] !== 0x46){
+        return {valid:false, message:ERR_MSG};
+      }
+    }else if(isDocx){
+      const buffer=await file.arrayBuffer();
+      const bytes=new Uint8Array(buffer);
+      if(bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4B || bytes[2] !== 0x03 || bytes[3] !== 0x04){
+        return {valid:false, message:ERR_MSG};
+      }
+      // Check for End of Central Directory signature PK\x05\x06 in the last 64KB
+      let hasEOCD=false;
+      const endSearch=Math.max(0, bytes.length - 65536);
+      for(let i=bytes.length-22; i>=endSearch; i--){
+        if(bytes[i]===0x50 && bytes[i+1]===0x4B && bytes[i+2]===0x05 && bytes[i+3]===0x06){
+          hasEOCD=true;
+          break;
+        }
+      }
+      if(!hasEOCD){
+        return {valid:false, message:ERR_MSG};
+      }
+      // Verify DOCX internal XML structure
+      const text=new TextDecoder('latin1').decode(bytes);
+      if(!text.includes('word/document.xml') && !text.includes('word/')){
+        return {valid:false, message:ERR_MSG};
+      }
+      if(!text.includes('[Content_Types].xml')){
+        return {valid:false, message:ERR_MSG};
+      }
+    }
+  }catch(_){
+    return {valid:false, message:ERR_MSG};
+  }
+  return {valid:true};
+}
+
+function clearInvalidFileState(message){
+  if(originalPreviewUrl){URL.revokeObjectURL(originalPreviewUrl);originalPreviewUrl=null}
+  selectedFile=null;
+  $('file').value='';
+  $('preview').innerHTML='<div class="preview-empty">Your uploaded resume preview will appear here after you select a PDF or DOCX.</div>';
+  $('documentStatus').textContent='Original file';
+  $('report').classList.remove('visible');
+  $('fileName').textContent='No file';
+  $('skillCount').textContent='—';
+  $('matchValue').textContent='—';
+  $('careerValue').textContent='—';
+  $('skills').innerHTML='';
+  $('skillsCountBadge').textContent='0';
+  const c=$('career'); if(c) c.innerHTML='<div class="empty-note">No career recommendation was returned by the analysis service.</div>';
+  localStorage.removeItem(resumeAnalysisKey());
+  localStorage.removeItem(resumeUploadedKey());
+  localStorage.removeItem(skillGapAnalysisKey());
+  localStorage.removeItem('careerAI_resume_analysis');
+  localStorage.removeItem('careerAI_latest_resume_analysis');
+  sessionStorage.removeItem(resumePendingKey());
+  $('status').className='status error';
+  $('status').textContent=message||'Invalid or unsupported resume file format. Please upload a valid PDF or DOCX file.';
+  $('btn').disabled=false;
+  $('btn').textContent='Analyze Resume';
+}
+
+function showPreview(file){
+  if(originalPreviewUrl){URL.revokeObjectURL(originalPreviewUrl);originalPreviewUrl=null}
+  if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+    originalPreviewUrl=URL.createObjectURL(file);
+    $('preview').innerHTML=`<iframe title="Uploaded resume preview" src="${originalPreviewUrl}"></iframe>`;
+    $('documentStatus').textContent='PDF • original file';
+  }else{
+    $('preview').innerHTML=`<div class="preview-empty"><b style="display:block;color:#34433d;margin-bottom:6px">${esc(file.name)}</b>DOCX preview is not rendered inside the browser.<br>The original file is still sent unchanged for analysis.</div>`;
+    $('documentStatus').textContent='DOCX • original file';
+  }
+}
+function setLoaderStep(n,state,status){const e=$('loadStep'+n);if(!e)return;e.className='loader-step '+state;e.querySelector('.loader-status').textContent=status;if(state==='done')e.querySelector('.step-dot').textContent='✓'}
+function showAnalysisLoader(){$('analysisLoader').classList.add('show');document.body.style.overflow='hidden';setLoaderStep(2,'active','Working');setLoaderStep(3,'','Waiting');setLoaderStep(4,'','Waiting')}
+function setLoaderAnalyzing(){setLoaderStep(2,'done','Done');setLoaderStep(3,'active','Working')}
+function setLoaderJobs(){setLoaderStep(3,'done','Done');setLoaderStep(4,'active','Working')}
+function hideAnalysisLoader(){setLoaderStep(4,'done','Done');setTimeout(()=>{$('analysisLoader').classList.remove('show');document.body.style.overflow=''},220)}
+function companyDomain(name){
+const n=String(name||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();
+const map={google:'google.com',microsoft:'microsoft.com',amazon:'amazon.com',ibm:'ibm.com',infosys:'infosys.com',tcs:'tcs.com',wipro:'wipro.com',accenture:'accenture.com',capgemini:'capgemini.com',cognizant:'cognizant.com',zoho:'zoho.com',oracle:'oracle.com',adobe:'adobe.com',salesforce:'salesforce.com',deloitte:'deloitte.com',ey:'ey.com',pwc:'pwc.com',flipkart:'flipkart.com'};
+const key=Object.keys(map).find(k=>n.includes(k));
+return key?map[key]:null;
+}
+
+async function loadLiveInternships(a){
+  const target=$('resumeInternships');
+  const metaEl=$('internshipMatchMeta');
+  if(!target||!metaEl)return;
+  const skills=Array.isArray(a?.detectedSkills)?a.detectedSkills.filter(Boolean):[];
+  const career=a?.recommendedCareer||'';
+  const query=skills.slice(0,5).join(' ') || career || 'internship';
+  metaEl.textContent=`Searching the live internship source using actual resume terms${query?' • '+query:''}`;
+  try{
+    const data=await getJSON(API+'/api/internships?q='+encodeURIComponent(query)+'&limit=3');
+    const items=Array.isArray(data?.internships)?data.internships:
+      Array.isArray(data?.results)?data.results:
+      Array.isArray(data?.data)?data.data:[];
+    if(!items.length){
+      target.innerHTML='<div class="job-empty">No live internships were returned for this resume search. No demo or fake internships are shown.</div>';
+      return;
+    }
+    target.innerHTML=items.slice(0,3).map(item=>{
+      const company=esc(item.company||item.companyName||'Company not provided');
+      const title=esc(item.title||item.role||item.position||'Untitled internship');
+      const location=esc(item.location||'Location not provided');
+      const type=esc(item.type||item.employmentType||'Internship');
+      const href=item.applyUrl||item.url||item.link||item.apply_url||'';
+      const posted=esc(item.postedAt||item.posted||'Current listing data returned by internship source');
+      const initial=esc(String(item.company||item.companyName||'I').trim().charAt(0).toUpperCase()||'I');
+      return `<article class="detailed-job-card">
+        <div class="job-company-row">
+          <div class="job-logo"><span class="job-logo-fallback">${initial}</span></div>
+          <div><h4>${title}</h4><div class="job-company">${company}</div><div class="job-location">📍 ${location}</div></div>
+        </div>
+        <div class="job-details-row"><span class="job-detail-pill">${type}</span><span class="job-detail-pill">Live listing</span></div>
+        <div class="detailed-job-bottom"><small>${posted}</small>${href?`<a class="detailed-job-apply" href="${esc(href)}" target="_blank" rel="noopener noreferrer">View & Apply ↗</a>`:'<span style="font-size:9px;color:#8a9690">No application link returned</span>'}</div>
+      </article>`;
+    }).join('');
+  }catch(err){
+    console.error('Live internship lookup failed:',err);
+    target.innerHTML='<div class="job-empty">Live internships could not be loaded right now. No demo or fake internships are shown.</div>';
+  }
+}
+
+function renderResumeJobs(a){
+const target=$('resumeJobs'),jobs=(Array.isArray(a.recommendedJobs)?a.recommendedJobs:[]).slice(0,3),meta=a.jobSearch||{};
+$('jobMatchMeta').textContent=meta.query?`Matched using extracted resume terms: ${meta.query}${meta.location?' • '+meta.location:''}`:'Job matches are based on skills and experience returned by the resume analysis.';
+if(!jobs.length){
+target.innerHTML='<div class="job-empty">No live jobs were returned for this resume. No demo or fake jobs are shown.</div>';
+return;
+}
+target.innerHTML=jobs.map(job=>{
+const rawCompany=job.company||'Company not provided';
+const title=esc(job.title||'Untitled role');
+const company=esc(rawCompany);
+const location=esc(job.location||'Location not provided');
+const type=esc(job.type||'');
+const salary=esc(job.salary||'');
+const href=job.applyUrl||job.url||job.link||'';
+const logo=job.logo||job.logoUrl||job.companyLogo||'';
+const domain=companyDomain(rawCompany);
+const logoUrl=logo||(domain?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(domain)+'&sz=64':'');
+const initial=esc(String(rawCompany).trim().charAt(0).toUpperCase()||'J');
+const match=job.matchScore??job.match??job.score??null;
+const posted=job.postedAt||job.posted||'';
+return `<article class="detailed-job-card">
+<div class="job-company-row">
+<div class="job-logo">${logoUrl?`<img src="${esc(logoUrl)}" alt="${company} logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:''}<span class="job-logo-fallback" style="${logoUrl?'display:none':''}">${initial}</span></div>
+<div><h4>${title}</h4><div class="job-company">${company}</div><div class="job-location">📍 ${location}</div></div>
+</div>
+<div class="job-details-row">${type?`<span class="job-detail-pill">${type}</span>`:''}${salary?`<span class="job-detail-pill">${salary}</span>`:''}<span class="job-detail-pill">Live listing</span></div>
+${match!=null?`<div class="job-match-score">Resume match: ${esc(match)}/100</div>`:''}
+<div class="detailed-job-bottom"><small>${posted?esc(posted):'Current listing data returned by job source'}</small>${href?`<a class="detailed-job-apply" href="${esc(href)}" target="_blank" rel="noopener noreferrer">View & Apply ↗</a>`:'<span style="font-size:9px;color:#8a9690">No application link returned</span>'}</div>
+</article>`;
+}).join('');
+}
+function resumeOwnerKey(){
+  return uid() || 'guest';
+}
+function resumeAnalysisKey(){
+  return 'careerAI_resume_analysis_' + resumeOwnerKey();
+}
+function resumeUploadedKey(){
+  return 'careerAI_uploaded_resume_' + resumeOwnerKey();
+}
+function skillGapAnalysisKey(){
+  return 'careerAI_skillgap_analysis_' + resumeOwnerKey();
+}
+function resumePendingKey(){
+  return 'careerAI_pending_resume_' + resumeOwnerKey();
+}
+function openResumeDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('CareerAIResumeTransferDB',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('resume'))req.result.createObjectStore('resume')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveResumeFile(file){
+  const db=await openResumeDB(), key=resumeOwnerKey();
+  return new Promise((resolve,reject)=>{
+    let tx;
+    try{
+      tx=db.transaction('resume','readwrite');
+      const store=tx.objectStore('resume');
+      store.put({blob:new Blob([file],{type:file.type||'application/octet-stream'}),name:file.name,type:file.type,lastModified:file.lastModified||Date.now(),owner:key},key);
+    }catch(err){reject(err);return}
+    tx.oncomplete=()=>resolve(true);
+    tx.onabort=()=>reject(tx.error||new Error('Could not save resume.'));
+    tx.onerror=()=>reject(tx.error||new Error('Could not save resume.'));
+  })
+}
+async function getSavedResumeFile(){
+  try{
+    const db=await openResumeDB(), key=resumeOwnerKey();
+    return await new Promise((resolve,reject)=>{
+      const r=db.transaction('resume','readonly').objectStore('resume').get(key);
+      r.onsuccess=()=>{
+        const x=r.result;
+        resolve(x?new File([x.blob],x.name,{type:x.type||x.blob.type,lastModified:x.lastModified||Date.now()}):null)
+      };
+      r.onerror=()=>reject(r.error)
+    })
+  }catch{return null}
+}
+async function clearSavedResume(){
+  try{
+    const db=await openResumeDB(), key=resumeOwnerKey();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('resume','readwrite');
+      tx.objectStore('resume').delete(key);
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error)
+    })
+  }catch{}
+  localStorage.removeItem(resumeAnalysisKey());
+  localStorage.removeItem(resumeUploadedKey());
+  localStorage.removeItem(skillGapAnalysisKey());
+  localStorage.removeItem('careerAI_resume_analysis');
+  localStorage.removeItem('careerAI_latest_resume_analysis');
+  sessionStorage.removeItem(resumePendingKey());
+  const id=uid();
+  if(id){
+    try{
+      await fetch(API+'/api/resume-analysis/'+encodeURIComponent(id),{method:'DELETE'});
+    }catch{}
+  }
+}
+
+(function keepScorePanelScrollInside(){
+  document.addEventListener('wheel',function(e){
+    const panel=e.target.closest?.('#scoreHoverPanel');
+    if(!panel)return;
+    e.preventDefault();
+    panel.scrollTop += e.deltaY;
+  },{passive:false});
+})();
+
+function updateScoreCardDetails(a){
+  const raw=getAtsScore(a);
+  if(!Number.isFinite(raw)) return;
+  const score=Math.max(0,Math.min(100,raw));
+  const detectedSkills=extractDetectedSkills(a);
+  const skills=detectedSkills.length||Number(a.skillsDetected)||0;
+  const career=getCareerRole(a,detectedSkills);
+
+  $('scoreTrackFill').style.width=score+'%';
+  $('coverageValue').textContent=score+'%';
+  $('skillsValue').textContent=skills;
+  $('careerValue').textContent=career;
+  $('matchValue').textContent=career;
+  renderScoreHoverDetails(a,detectedSkills,score);
+
+  let level='Needs improvement';
+  let explanation='Your ATS result shows that the resume can be improved for automated screening. Review the findings and make only truthful, role-relevant updates.';
+  if(score>=80){
+    level='Strong';
+    explanation='Your resume has a strong ATS result. Keep the structure clear and preserve the role-relevant skills and experience that were detected.';
+  }else if(score>=60){
+    level='Fair';
+    explanation='Your resume has a fair ATS result. Strengthen relevant keywords, measurable achievements and any missing sections identified below.';
+  }
+  $('scoreLevel').textContent=level;
+  $('scoreExplanation').textContent=explanation;
+  $('scoreActionNote').textContent=score>=80
+    ? 'Next: compare the matched jobs below and tailor your resume to each real role.'
+    : 'Next: review the ATS findings, improve the resume truthfully, then compare the matched jobs below.';
+}
+
+function applyAnalysis(a,fileName){
+  updateScoreCardDetails(a);
+  const score=getAtsScore(a);
+  if(!Number.isFinite(score))return false;
+
+  const detectedSkills=extractDetectedSkills(a);
+
+  // Normalize the parser result once so the rest of the Resume page,
+  // summary and job matching all use the same detected-skill list.
+  a.detectedSkills=detectedSkills;
+  a.skillsDetected=detectedSkills.length;
+  a.atsScore=score;
+
+  $('report').classList.add('visible');
+  setGauge(score);
+  renderBreakdown(a.atsBreakdown);
+  $('skillCount').textContent=detectedSkills.length;
+  const careerRole=getCareerRole(a,detectedSkills);
+  $('matchValue').textContent=careerRole;
+  $('careerValue').textContent=careerRole;
+  $('providerName').textContent=a.analysisProvider||'ATS API';
+  $('providerEndpoint').textContent=a.analysisEndpoint||'ATS analysis endpoint';
+  $('analysisTime').textContent='Analysis time: '+(a.analyzedAt?new Date(a.analyzedAt).toLocaleString():'—');
+  $('fileName').textContent=a.fileName||fileName||'Resume';
+  renderChips($('skills'),detectedSkills,'The ATS did not return skill data.');
+  $('skillsCountBadge').textContent=detectedSkills.length;
+  renderSummaryDetailed(a);
+  renderCareerDetailed(a);
+  return true
+}
+async function analyze(){
+  const file=$('file').files[0]||selectedFile;
+  if(!file){
+    $('status').className='status error';
+    $('status').textContent='Select a PDF or DOCX resume first.';
+    return;
+  }
+  const val=await validateResumeFile(file);
+  if(!val.valid){
+    clearInvalidFileState(val.message);
+    return;
+  }
+  selectedFile=file;
+  showPreview(file);
+  $('btn').disabled=true;
+  $('btn').textContent='Preparing…';
+  $('status').className='status';
+  $('status').textContent='Saving your resume securely…';
+
+  try{
+    // NEW upload: remove the previous resume result first.
+    localStorage.removeItem(resumeAnalysisKey());
+    localStorage.removeItem(skillGapAnalysisKey());
+    sessionStorage.removeItem(resumePendingKey());
+
+    await saveResumeFile(file);
+
+    const saved=await getSavedResumeFile();
+    if(!saved||saved.size!==file.size){
+      throw new Error('The uploaded resume could not be saved for analysis.');
+    }
+
+    // Mark this exact upload as pending before leaving Resume page.
+    sessionStorage.setItem(resumePendingKey(),'1');
+
+    // Clear old result from the current page immediately.
+    $('report').classList.remove('visible');
+    $('fileName').textContent=file.name||'Resume';
+    $('skillCount').textContent='—';
+    $('matchValue').textContent='—';
+    $('careerValue').textContent='—';
+    $('providerName').textContent='ATS API';
+    $('providerEndpoint').textContent='ATS analysis endpoint';
+    $('analysisTime').textContent='Analysis time: —';
+    $('skills').innerHTML='';
+    $('skillsCountBadge').textContent='0';
+    const c=$('career'); if(c) c.innerHTML='<div class="empty-note">No career recommendation was returned by the analysis service.</div>';
+
+    $('status').textContent='Resume saved. Starting analysis…';
+    window.location.assign('./loadingpage.html?resume=1');
+  }catch(e){
+    console.error('Resume analysis start error:',e);
+    $('status').className='status error';
+    $('status').textContent=e.message||'Could not prepare the resume. Please try again.';
+    $('btn').disabled=false;
+    $('btn').textContent='Analyze Resume';
+  }
+}
+async function restoreSavedResume(){
+  const file=await getSavedResumeFile();
+  const id=uid();
+  const pending=sessionStorage.getItem(resumePendingKey())==='1';
+
+  let localAnalysis=null;
+  try{
+    const raw=localStorage.getItem(resumeAnalysisKey());
+    if(raw) localAnalysis=JSON.parse(raw);
+  }catch{}
+
+  let localUploadMeta=null;
+  try{
+    const rawUp=localStorage.getItem(resumeUploadedKey());
+    if(rawUp) localUploadMeta=JSON.parse(rawUp);
+  }catch{}
+
+  // If no local analysis is present and not pending, check backend persistence for this user
+  if(!localAnalysis && !pending && id){
+    try{
+      const srv=await getJSON(API+'/api/resume-analysis/'+encodeURIComponent(id));
+      const state=srv?.analysis||srv?.data||(srv?.atsScore!==undefined||srv?.uploaded!==undefined?srv:null);
+      if(state && typeof state==='object'){
+        if(state.analyzed===false && state.uploaded){
+          localUploadMeta=state;
+          localStorage.setItem(resumeUploadedKey(),JSON.stringify(state));
+        }else if(getAtsScore(state)!==null){
+          localAnalysis=state;
+          localStorage.setItem(resumeAnalysisKey(),JSON.stringify(state));
+        }
+      }
+    }catch{}
+  }
+
+  if(file){
+    selectedFile=file;
+    showPreview(file);
+    $('fileName').textContent=file.name||'Resume';
+
+    if(pending){
+      $('status').className='status';
+      $('status').textContent=`${file.name} is being analyzed.`;
+      $('report').classList.remove('visible');
+      $('skillCount').textContent='—';
+      $('matchValue').textContent='Not returned';
+      $('providerName').textContent='ATS API';
+      $('providerEndpoint').textContent='ATS analysis endpoint';
+      $('analysisTime').textContent='Analysis time: —';
+      $('skills').innerHTML='';
+      $('skillsCountBadge').textContent='0';
+      return;
+    }
+
+    if(localAnalysis && applyAnalysis(localAnalysis,file.name)){
+      localStorage.setItem(resumeAnalysisKey(),JSON.stringify(localAnalysis));
+      localStorage.setItem(resumeUploadedKey(),JSON.stringify({
+        uploaded:true,
+        fileName:localAnalysis.fileName||file.name||'Resume',
+        analyzed:true,
+        analyzedAt:localAnalysis.analyzedAt||new Date().toISOString()
+      }));
+      sessionStorage.removeItem(resumePendingKey());
+      if(id){
+        const syncKey='careerAI_resume_synced_'+id;
+        const syncSig=JSON.stringify({
+          f:localAnalysis.fileName||file.name||'Resume',
+          s:getAtsScore(localAnalysis),
+          k:Array.isArray(localAnalysis.detectedSkills)?localAnalysis.detectedSkills.length:0
+        });
+        if(sessionStorage.getItem(syncKey)!==syncSig){
+          sessionStorage.setItem(syncKey,syncSig);
+          fetch(API+'/api/resume-analysis/'+encodeURIComponent(id),{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({...localAnalysis,uploaded:true,analyzed:true,fileName:localAnalysis.fileName||file.name||'Resume'})
+          }).catch(()=>{});
+        }
+      }
+      $('status').className='status ok';
+      $('status').textContent=`${file.name} is saved and analyzed. You can delete it anytime.`;
+    }else{
+      $('report').classList.remove('visible');
+      $('skillCount').textContent='—';
+      $('matchValue').textContent='—';
+      $('careerValue').textContent='—';
+      $('skills').innerHTML='';
+      $('skillsCountBadge').textContent='0';
+      $('status').className='status';
+      $('status').textContent=`${file.name} uploaded. Click Analyze Resume to start ATS analysis.`;
+    }
+  }else if(localAnalysis && applyAnalysis(localAnalysis,localAnalysis.fileName||'Resume')){
+    localStorage.setItem(resumeAnalysisKey(),JSON.stringify(localAnalysis));
+    $('status').className='status ok';
+    $('status').textContent=`${localAnalysis.fileName||'Resume'} analysis restored.`;
+  }else if(localUploadMeta && localUploadMeta.uploaded && localUploadMeta.analyzed===false){
+    $('report').classList.remove('visible');
+    $('fileName').textContent=localUploadMeta.fileName||'Resume';
+    $('status').className='status';
+    $('status').textContent=`${localUploadMeta.fileName||'Resume'} uploaded. Select file or click Analyze Resume to start ATS analysis.`;
+  }else{
+    $('report').classList.remove('visible');
+    $('fileName').textContent='No file';
+    $('status').className='status';
+    $('status').textContent='PDF or DOCX. Your ATS score appears only after the real analysis succeeds.';
+  }
+}
+async function loadUser(){const u=stored();if(!u){location.href='login.html';return}let p=u;const id=uid();if(id){try{const res=await getJSON(API+'/api/profile/'+encodeURIComponent(id));p={...u,...(res.user||res)}}catch{}}const name=p.name||'Student';$('topName').textContent=name;$('topRole').textContent=p.careerGoal||p.careerInterest||'Student';$('avatar').textContent=name.trim().charAt(0).toUpperCase()}
+function profilePhotoKey(){
+  const userId=localStorage.getItem('careerAIUserId')||localStorage.getItem('userId');
+  return userId ? 'careerAI_profile_photo_'+userId : '';
+}
+
+function openProfilePhotoDB(){
+  return new Promise((resolve,reject)=>{
+    const req=indexedDB.open('careerAIProfileDB',1);
+    req.onupgradeneeded=()=>{
+      if(!req.result.objectStoreNames.contains('profilePhotos')){
+        req.result.createObjectStore('profilePhotos');
+      }
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+
+async function getProfilePhotoFromDB(){
+  const key=profilePhotoKey();
+  if(!key)return '';
+  try{
+    const db=await openProfilePhotoDB();
+    const photo=await new Promise((resolve,reject)=>{
+      const tx=db.transaction('profilePhotos','readonly');
+      const req=tx.objectStore('profilePhotos').get(key);
+      req.onsuccess=()=>resolve(req.result||'');
+      req.onerror=()=>reject(req.error);
+    });
+    db.close();
+    return photo||'';
+  }catch{
+    return '';
+  }
+}
+
+function setTopProfilePhoto(photo){
+  const avatar=$('avatar');
+  if(!avatar)return;
+
+  if(!photo){
+    const name=($('topName')?.textContent||'CareerAI').trim();
+    avatar.textContent=name.charAt(0).toUpperCase()||'C';
+    return;
+  }
+
+  avatar.innerHTML='';
+  const img=document.createElement('img');
+  img.src=photo;
+  img.alt='Profile photo';
+  img.style.cssText='width:42px;height:42px;min-width:42px;border-radius:2px;object-fit:cover;display:block;';
+  avatar.appendChild(img);
+}
+
+async function loadProfilePhoto(){
+  const key=profilePhotoKey();
+  if(!key){
+    setTopProfilePhoto('');
+    return;
+  }
+
+  // Read the same shared IndexedDB photo store used by the Profile/Dashboard flow.
+  let photo=await getProfilePhotoFromDB();
+
+  // Keep compatibility with the existing localStorage photo key.
+  if(!photo){
+    try{photo=localStorage.getItem(key)||'';}catch{}
+  }
+
+  setTopProfilePhoto(photo);
+}
+
+function logout(){
+  sessionStorage.removeItem(resumePendingKey());
+  [
+    'careerAI_currentUser','careerAIUser','user','careerAIUserId','userId',
+    'careerAI_resume_analysis','careerAI_latest_resume_analysis',
+    'careerAI_recentRecommendationCounts','careerAI_target_role',
+    'careerAI_targetRole','targetRole','careerAI_skillgap_role_options'
+  ].forEach(k=>localStorage.removeItem(k));
+  try{sessionStorage.clear();}catch(e){}
+  location.href='index.html';
+}
+$('menuToggle').addEventListener('click',()=>{
+  const shell=$('appShell');
+  const open=shell.classList.contains('sidebar-open');
+  shell.classList.toggle('sidebar-open',!open);
+  shell.classList.toggle('sidebar-closed',open);
+  $('menuToggle').setAttribute('aria-label',open?'Open sidebar':'Close sidebar');
+  $('menuToggle').setAttribute('title',open?'Open sidebar':'Close sidebar');
+});$('btn').addEventListener('click',analyze);
+
+$('deleteResume').addEventListener('click',async()=>{
+  await clearSavedResume();
+  if(originalPreviewUrl){URL.revokeObjectURL(originalPreviewUrl);originalPreviewUrl=null}
+  selectedFile=null;
+  $('file').value='';
+  $('preview').innerHTML='<div class="preview-empty">Your uploaded resume preview will appear here after you select a PDF or DOCX.</div>';
+  $('documentStatus').textContent='Original file';
+  $('report').classList.remove('visible');
+  $('fileName').textContent='No file';
+  $('skillCount').textContent='—';
+  $('matchValue').textContent='—';
+  $('careerValue').textContent='—';
+  $('skills').innerHTML='';
+  $('skillsCountBadge').textContent='0';
+  const c=$('career'); if(c) c.innerHTML='<div class="empty-note">No career recommendation was returned by the analysis service.</div>';
+  $('status').className='status';
+  $('status').textContent='Resume deleted. Upload a new resume to begin.';
+});
+
+$('file').addEventListener('change',async()=>{
+  const f=$('file').files[0];
+  if(!f) return;
+  const val=await validateResumeFile(f);
+  if(!val.valid){
+    clearInvalidFileState(val.message);
+    return;
+  }
+  selectedFile=f;
+  showPreview(f);
+  localStorage.removeItem(resumeAnalysisKey());
+  localStorage.removeItem(skillGapAnalysisKey());
+  localStorage.removeItem('careerAI_resume_analysis');
+  localStorage.removeItem('careerAI_latest_resume_analysis');
+  sessionStorage.removeItem(resumePendingKey());
+  const upMeta={uploaded:true,fileName:f.name,analyzed:false,uploadedAt:new Date().toISOString()};
+  localStorage.setItem(resumeUploadedKey(),JSON.stringify(upMeta));
+  $('report').classList.remove('visible');
+  $('fileName').textContent=f.name||'Resume';
+  $('skillCount').textContent='—';
+  $('matchValue').textContent='—';
+  $('careerValue').textContent='—';
+  $('skills').innerHTML='';
+  $('skillsCountBadge').textContent='0';
+  const c=$('career'); if(c) c.innerHTML='<div class="empty-note">No career recommendation was returned by the analysis service.</div>';
+  $('status').className='status';
+  $('status').textContent=`${f.name} uploaded. Click Analyze Resume to start ATS analysis.`;
+  try{await saveResumeFile(f)}catch{}
+  const id=uid();
+  if(id){try{await fetch(API+'/api/resume-analysis/'+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(upMeta)})}catch{}}
+});
+
+$('globalSearch').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const q=e.target.value.trim();
+    if(q)location.href='recommendations.html?q='+encodeURIComponent(q);
+  }
+});
+
+function setupSummaryBoxNavigation(){
+  const pairs=[
+    {boxId:'boxDetectedSkills', targetId:'skillsSection'},
+    {boxId:'boxAtsCoverage', targetId:'atsReadinessSection'},
+    {boxId:'boxSkillsFound', targetId:'skillsSection'}
+  ];
+  pairs.forEach(({boxId, targetId})=>{
+    const el=$(boxId);
+    if(!el) return;
+    const scroll=()=>{
+      const t=$(targetId);
+      if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+    };
+    el.addEventListener('click', scroll);
+    el.addEventListener('keydown', e=>{
+      if(e.key==='Enter' || e.key===' '){
+        e.preventDefault();
+        scroll();
+      }
+    });
+  });
+}
+
+setupSummaryBoxNavigation();
+loadUser().then(loadProfilePhoto).then(restoreSavedResume);
+window.addEventListener('storage',e=>{
+  const key=profilePhotoKey();
+  if(e.key===key) loadProfilePhoto();
+});
+
+window.addEventListener('focus',loadProfilePhoto);
+window.addEventListener('pageshow',loadProfilePhoto);
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible') loadProfilePhoto();
+});
+
+
+</script>
+
+<style>
+.skill-gap-row{
+  width:100%!important;
+  display:flex!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  padding:10px 8px 6px!important;
+  margin:0!important;
+  position:relative!important;
+  z-index:20!important;
+}
+.skillgaps-page-button{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  height:40px!important;
+  padding:0 16px!important;
+  background:var(--green)!important;
+  color:#fff!important;
+  border:1px solid var(--green)!important;
+  border-radius:4px!important;
+  font-size:13px!important;
+  line-height:1!important;
+  font-weight:700!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease!important;
+  box-shadow:0 3px 10px rgba(18,52,42,.10)!important;
+}
+.skillgaps-page-button:hover{
+  background:var(--green2)!important;
+  color:#fff!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 5px 14px rgba(18,52,42,.14)!important;
+}
+.skillgaps-icon{
+  font-size:14px!important;
+  line-height:1!important;
+}
+</style>
+<script>
+(function preventLiveServerDatabaseReload(){
+  if(!('WebSocket' in window)) return;
+  const NativeWS=window.WebSocket;
+  const origOnMessageDesc=Object.getOwnPropertyDescriptor(NativeWS.prototype,'onmessage');
+  function GuardedWS(url,protocols){
+    const ws=protocols!==undefined ? new NativeWS(url,protocols) : new NativeWS(url);
+    if(typeof url==='string' && url.includes('/ws')){
+      ws.addEventListener('message',function(ev){
+        if(ev && ev.data==='reload'){
+          ev.stopImmediatePropagation();
+        }
+      },true);
+      if(origOnMessageDesc && origOnMessageDesc.set){
+        Object.defineProperty(ws,'onmessage',{
+          configurable:true,
+          enumerable:true,
+          get(){return origOnMessageDesc.get.call(this);},
+          set(fn){
+            if(typeof fn!=='function') return origOnMessageDesc.set.call(this,fn);
+            return origOnMessageDesc.set.call(this,function(ev){
+              if(ev && ev.data==='reload') return;
+              return fn.call(this,ev);
+            });
+          }
+        });
+      }
+    }
+    return ws;
+  }
+  GuardedWS.prototype=NativeWS.prototype;
+  Object.assign(GuardedWS,NativeWS);
+  window.WebSocket=GuardedWS;
+})();
+</script>
+</body>
+</html>
+<style>.score-number[aria-hidden='true']{display:none!important}</style>

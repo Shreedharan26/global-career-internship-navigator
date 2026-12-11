@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareerAI | Jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Montserrat Typography System */
+:root {
+  --font-primary: 'Montserrat', sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-primary) !important;
+}
+h1 {
+  font-family: var(--font-primary) !important;
+  font-size: 32px;
+  font-weight: 700;
+}
+h2 {
+  font-family: var(--font-primary) !important;
+  font-size: 24px;
+  font-weight: 700;
+}
+h3 {
+  font-family: var(--font-primary) !important;
+  font-size: 20px;
+  font-weight: 600;
+}
+h4 {
+  font-family: var(--font-primary) !important;
+  font-size: 17px;
+  font-weight: 600;
+}
+body, p, .body-text {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 400;
+}
+.sub, small, .supporting, .desc, .description {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 400;
+}
+.nav a, .nav-links a, label, .toolbar-title, .page-label {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+button, .apply, .refresh, .btn, .btn-primary, .btn-secondary {
+  font-family: var(--font-primary) !important;
+  font-size: 14px;
+  font-weight: 600;
+}
+i[class*="ri-"], [class^="ri-"] {
+  font-family: 'remixicon' !important;
+}
+
+:root{--green:#005844;--green2:#08745d;--pale:#edf6f2;--bg:#f5f8f7;--ink:#17211e;--muted:#61716b;--line:#d9e3df;--blue:#0a66c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-primary);font-size:15px}button,input{font:inherit}a{text-decoration:none;color:inherit}
+.shell{min-height:100vh;display:grid;grid-template-columns:226px 1fr}.sidebar{background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;padding:0 14px;display:flex;flex-direction:column}.brand{height:80px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:0 8px}.brandmark{width:38px;height:38px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:18px;letter-spacing:-.5px}.brand small{font-size:11px;color:#74827d;letter-spacing:1px}.nav{padding-top:18px}.nav a{height:44px;display:flex;align-items:center;gap:12px;padding:0 12px;color:#53635d;font-size:14px;font-weight:650;border-left:3px solid transparent}.nav a:hover{background:#f3f7f5}.nav a.active{background:var(--pale);color:var(--green);border-left-color:var(--green)}.nav .ico{width:19px;text-align:center;font-size:16px}.sideBottom{margin-top:auto;border-top:1px solid var(--line);padding:14px 0}.sideBottom a,.sideBottom button{width:100%;height:40px;border:0;background:transparent;text-align:left;padding:0 12px;color:#596862;font-size:13px;font-weight:650;cursor:pointer}.sideBottom button:hover,.sideBottom a:hover{background:#f3f7f5}
+.main{min-width:0}.topbar{height:80px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;padding:0 34px;position:sticky;top:0;z-index:10}.globalSearch{flex:1;max-width:650px;height:44px;border:1px solid var(--line);display:flex;align-items:center;background:#fff}.globalSearch span{padding:0 13px;color:#74827d}.globalSearch input{border:0;outline:0;flex:1;height:100%;font-size:14px}.topActions{margin-left:auto;display:flex;align-items:center;gap:16px}.topActions a{font-size:13px;color:#53635d}.avatar{width:38px;height:38px;background:#dcefe8;color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.content{padding:28px 34px 50px;max-width:1440px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.heading h1{margin:0;font-size:31px;letter-spacing:-1.1px}.heading p{margin:7px 0 0;color:var(--muted);font-size:14px}.source{font-size:12px;color:#50615a;border:1px solid var(--line);background:#fff;padding:9px 12px}.searchPanel{background:#fff;border:1px solid var(--line);padding:18px;margin-bottom:18px}.searchGrid{display:grid;grid-template-columns:minmax(0,1fr) 250px 120px;gap:10px}.field{height:48px;border:1px solid #cfdad5;display:flex;align-items:center;background:#fff}.field span{padding:0 13px;color:#73817c}.field input{width:100%;height:100%;border:0;outline:0;padding:0 12px;font-size:14px}.searchBtn{height:48px;border:0;background:var(--green);color:#fff;font-weight:750;cursor:pointer}.searchBtn:hover{background:#004b3b}.context{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.context span{border:1px solid var(--line);background:#f7faf9;padding:7px 9px;font-size:12px;color:#586862}.context .active{background:var(--pale);color:var(--green);border-color:#b8d9cd}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.resultsHead{background:#fff;border:1px solid var(--line);padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.resultsHead strong{font-size:15px}.resultsHead span{font-size:12.5px;color:var(--muted)}.list{display:grid;gap:10px;margin-top:10px}.job{background:#fff;border:1px solid var(--line);padding:18px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:15px;align-items:start}.logo{width:52px;height:52px;border:1px solid var(--line);display:grid;place-items:center;font-weight:850;color:var(--green);overflow:hidden;background:#fff}.logo img{width:38px;height:38px;object-fit:contain}.job h2{margin:0;font-size:17px;line-height:1.35}.company{margin-top:5px;font-size:14px;font-weight:650;color:#35443f}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.meta span{font-size:12px;color:#65746e}.matchline{margin-top:8px;font-size:12px;color:var(--green);font-weight:700}
+.desc{font-size:13px;line-height:1.55;color:#697872;margin-top:9px}.actions{display:flex;align-items:center;gap:8px}.view{border:1px solid var(--blue);color:var(--blue);background:#fff;padding:9px 12px;font-size:12.5px;font-weight:750;white-space:nowrap}.save{border:1px solid var(--line);background:#fff;padding:9px 11px;cursor:pointer;color:#50615b}.save.saved{color:var(--green);border-color:#9bc7ba;background:var(--pale)}.empty{background:#fff;border:1px dashed #bdccc6;padding:48px 24px;text-align:center;color:var(--muted);font-size:13px}.empty strong{display:block;color:#2f4039;font-size:15px;margin-bottom:7px}.loadingLine{height:3px;background:#e6efeb;overflow:hidden;position:relative}.loadingLine:after{content:"";position:absolute;left:-30%;top:0;width:30%;height:100%;background:var(--green);animation:load 1.1s infinite}@keyframes load{to{left:100%}}
+.rail{display:grid;align-content:start;gap:10px}.railCard{background:#fff;border:1px solid var(--line);padding:17px}.railCard h3{margin:0;font-size:15px}.railCard p{margin:7px 0 0;color:var(--muted);font-size:12.5px;line-height:1.55}.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.skill{border:1px solid #cfe0da;background:#f5faf8;padding:6px 9px;font-size:12px;color:#31584d}.railLink{display:block;margin-top:12px;color:var(--blue);font-size:12.5px;font-weight:750}.profileState{display:flex;align-items:center;gap:12px;margin-top:12px}.miniAvatar{width:42px;height:42px;background:#dcefe8;color:var(--green);display:grid;place-items:center;font-weight:800;overflow:hidden}.miniAvatar img{width:100%;height:100%;object-fit:cover}.muted{color:var(--muted)}.note{margin-top:18px;font-size:12px;line-height:1.6;color:#78857f}.error{color:#9c3d31}.hidden{display:none!important}
+@media(max-width:1000px){.shell{grid-template-columns:78px 1fr}.sidebar{padding:0 8px}.brand{justify-content:center;padding:0}.brand>span:not(.brandmark),.nav a span:last-child,.sideBottom a span,.sideBottom button span{display:none}.nav a{justify-content:center;padding:0;border-left:0}.sideBottom{padding:10px 0}.topbar{padding:0 20px}.content{padding:22px 20px}.layout{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr}.globalSearch{max-width:none}}
+@media(max-width:700px){.shell{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.brand{height:66px;justify-content:flex-start;padding:0 10px}.brand>span:not(.brandmark){display:block}.nav{display:grid;grid-template-columns:repeat(3,1fr);padding:0}.nav a{height:42px;justify-content:center;font-size:11px}.nav a span:last-child{display:block}.sideBottom{display:none}.topbar{height:auto;padding:12px 15px;flex-wrap:wrap}.globalSearch{order:2;flex-basis:100%}.topActions a{display:none}.content{padding:18px 14px}.heading{display:block}.source{display:inline-block;margin-top:12px}.searchGrid{grid-template-columns:1fr}.job{grid-template-columns:42px 1fr}.logo{width:42px;height:42px}.actions{grid-column:2}.rail{grid-template-columns:1fr}.job h2{font-size:15px}.desc{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="dashboard.html"><span class="brandmark">✦</span><span><strong>CareerAI</strong><small>YOUR CAREER. SMARTER.</small></span></a>
+  <nav class="nav">
+    <a href="dashboard.html"><span class="ico">⌂</span><span>Dashboard</span></a>
+    <a href="profile.html"><span class="ico">♙</span><span>Profile</span></a>
+    <a class="active" href="jobs.html"><span class="ico">▣</span><span>Jobs</span></a>
+    <a href="internships.html"><span class="ico">▤</span><span>Internships</span></a>
+    <a href="resume.html"><span class="ico">▥</span><span>Resume Analysis</span></a>
+    <a href="career-roadmap.html"><span class="ico">◫</span><span>Career Roadmap</span></a>
+  </nav>
+  <div class="sideBottom">
+    <a href="index.html"><span>← Back to Home</span></a>
+    <button onclick="logout()"><span>↪ Logout</span></button>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div class="globalSearch"><span>⌕</span><input id="topSearch" placeholder="Search jobs, skills, or companies"></div>
+  <div class="topActions"><a href="profile.html">Profile</a><a href="resume.html">Resume Analysis</a><div class="avatar" id="headerAvatar">CA</div></div>
+</header>
+<section class="content">
+  <div class="heading"><div><h1>Find your next opportunity</h1><p>Live jobs matched using your profile and, when available, the skills extracted from your resume.</p></div><div class="source">Live source: Adzuna</div></div>
+  <div class="searchPanel">
+    <div class="searchGrid">
+      <label class="field"><span>⌕</span><input id="q" placeholder="Job title, skills, or company"></label>
+      <label class="field"><span>⌖</span><input id="loc" placeholder="Location (optional)"></label>
+      <button class="searchBtn" id="searchBtn">Search</button>
+    </div>
+    <div class="context" id="context"></div>
+  </div>
+  <div class="layout">
+    <section>
+      <div class="resultsHead"><strong id="count">Live opportunities</strong><span id="status">Waiting for your search context…</span></div>
+      <div class="loadingLine hidden" id="loading"></div>
+      <div class="list" id="list"><div class="empty"><strong>Personalize your search</strong>Loading your profile and latest resume analysis…</div></div>
+      <div class="note">Listings are fetched from the connected live source. “View listing” opens the source URL supplied by that provider. CareerAI does not invent jobs, employers, salaries, or application links.</div>
+    </section>
+    <aside class="rail">
+      <div class="railCard"><h3>Your job profile</h3><div class="profileState"><div class="miniAvatar" id="railAvatar">CA</div><div><strong id="profileName">—</strong><div class="muted" id="profileRole">Complete your profile</div></div></div><a class="railLink" href="profile.html">Edit profile →</a></div>
+      <div class="railCard"><h3>Resume match</h3><p id="resumeState">No completed resume analysis found yet.</p><div class="skills" id="skills"></div><a class="railLink" href="resume.html">Analyze / update resume →</a></div>
+      <div class="railCard"><h3>Search behavior</h3><p>Your search starts from your real profile and latest stored resume analysis. If neither provides a role or skill, CareerAI will not fill the gap with a generic demo query.</p></div>
+    </aside>
+  </div>
+</section>
+</main></div>
+<script>
+const API=(location.protocol==='http:' && location.port==='5500') ? 'http://127.0.0.1:5000/api' : '/api';
+const SESSION_KEYS=['careerAI_currentUser','careerAIUser','user'];
+const ANALYSIS_KEY='careerAI_resume_analysis';
+let currentUser=null, profile=null, analysis=null, saved=new Set(), page=1;
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function getUser(){for(const k of SESSION_KEYS){try{const v=JSON.parse(localStorage.getItem(k)||'null');if(v&&v.id)return v}catch(e){}}return null}
+function initials(name){return (name||'CareerAI').split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'CA'}
+function photoKey(){return currentUser?.id?`careerAI_profile_photo_${currentUser.id}`:''}
+function setAvatar(el){if(!el)return;const key=photoKey();const src=key?localStorage.getItem(key):'';if(src){el.innerHTML=`<img src="${esc(src)}" alt="Profile">`}else{el.textContent=initials(currentUser?.name)}}
+function normalizeSkills(v){if(Array.isArray(v))return v.map(String).map(x=>x.trim()).filter(Boolean);return String(v||'').split(/[,;|]/).map(x=>x.trim()).filter(Boolean)}
+function readAnalysis(){try{const a=JSON.parse(localStorage.getItem(ANALYSIS_KEY)||'null');return a&&typeof a==='object'?a:null}catch(e){return null}}
+function cleanTerm(v){
+  const x=String(v||'').trim();
+  if(!x) return "";
+  const generic=new Set(['job','jobs','work','career','careers','employee','employment','student','fresher']);
+  return generic.has(x.toLowerCase()) ? "" : x;
+}
+function deriveQueries(){
+  const out=[];
+  const role=cleanTerm(analysis?.recommendedCareer);
+  const resumeSkills=normalizeSkills(analysis?.detectedSkills).map(cleanTerm).filter(Boolean);
+  const profileCareer=cleanTerm(profile?.careerInterest);
+  const profileSkills=normalizeSkills(profile?.skills).map(cleanTerm).filter(Boolean);
+  if(role) out.push(role);
+  resumeSkills.slice(0,4).forEach(x=>out.push(x));
+  if(!role && profileCareer) out.push(profileCareer);
+  if(!resumeSkills.length) profileSkills.slice(0,4).forEach(x=>out.push(x));
+  return [...new Set(out)].slice(0,6);
+}
+function deriveQuery(){return deriveQueries()[0]||"";}
+function renderContext(){
+  const c=document.getElementById('context');c.innerHTML='';
+  if(analysis){const skills=normalizeSkills(analysis.detectedSkills).slice(0,5);if(skills.length){const x=document.createElement('span');x.className='active';x.textContent=`Resume skills: ${skills.join(', ')}`;c.appendChild(x)}if(analysis.recommendedCareer){const x=document.createElement('span');x.className='active';x.textContent=`Resume role: ${analysis.recommendedCareer}`;c.appendChild(x)}}
+  if(profile?.careerInterest){const x=document.createElement('span');x.textContent=`Profile goal: ${profile.careerInterest}`;c.appendChild(x)}
+  if(profile?.location){const x=document.createElement('span');x.textContent=`Profile location: ${profile.location}`;c.appendChild(x)}
+}
+async function loadProfile(){
+  currentUser=getUser();
+  if(!currentUser){location.href='login.html';return false}
+  setAvatar(document.getElementById('headerAvatar'));setAvatar(document.getElementById('railAvatar'));
+  document.getElementById('profileName').textContent=currentUser.name||'Your profile';
+  try{const r=await fetch(`${API}/profile/${encodeURIComponent(currentUser.id)}`);const raw=await r.text();let d=null;try{d=JSON.parse(raw)}catch(e){d=null}if(r.ok&&d&&d.success)profile=d.user||null}catch(e){console.warn('Profile unavailable',e)}
+  if(profile){document.getElementById('profileName').textContent=profile.name||currentUser.name||'Your profile';document.getElementById('profileRole').textContent=profile.careerInterest||profile.degree||'Career profile';}
+  analysis=readAnalysis();
+  if(analysis){const skills=normalizeSkills(analysis.detectedSkills);document.getElementById('resumeState').textContent=`Latest resume analysis found ${skills.length} skill${skills.length===1?'':'s'}${analysis.recommendedCareer?` and identified “${analysis.recommendedCareer}” as the parsed role.`:'.'}`;document.getElementById('skills').innerHTML=skills.slice(0,12).map(s=>`<span class="skill">${esc(s)}</span>`).join('')}
+  renderContext();
+  const q=deriveQuery();document.getElementById('q').value=q;document.getElementById('loc').value=profile?.location||'';
+  return true;
+}
+function logoHTML(company){const c=String(company||'').trim();const domains={'TCS':'tcs.com','Zoho':'zoho.com','Wipro':'wipro.com','Infosys':'infosys.com','HCLTech':'hcltech.com','Accenture':'accenture.com','Cognizant':'cognizant.com','Tech Mahindra':'techmahindra.com','Amazon':'amazon.com','Google':'google.com','Microsoft':'microsoft.com','IBM':'ibm.com','Deloitte':'deloitte.com','Capgemini':'capgemini.com'};const key=Object.keys(domains).find(k=>c.toLowerCase().includes(k.toLowerCase()));return key?`<img src="https://logo.clearbit.com/${domains[key]}" alt="" onerror="this.remove()">`:esc(c.charAt(0).toUpperCase()||'?')}
+function savedKey(j){return String(j.id||j.redirect_url||j.applyUrl||'')}
+function render(rows){const list=document.getElementById('list');document.getElementById('count').textContent=`${rows.length} live opportunities`;if(!rows.length){list.innerHTML='<div class="empty"><strong>No live jobs matched.</strong>Try another role, skill, or location. No demo listings are shown.</div>';return}list.innerHTML=rows.map(j=>{const k=savedKey(j);return `<article class="job"><div class="logo">${logoHTML(j.company)}</div><div><h2>${esc(j.title||'Untitled role')}</h2><div class="company">${esc(j.company||'Company not provided')}</div><div class="meta"><span>⌖ ${esc(j.location||'Location not provided')}</span><span>${esc(j.type||'Job')}</span><span>${esc(j.source||'Live source')}</span></div>${Array.isArray(j._matched)&&j._matched.length?`<div class="matchline">Matched: ${esc(j._matched.join(', '))}</div>`:''}<div class="desc">${esc(String(j.description||'').replace(/<[^>]*>/g,'').slice(0,280))}</div></div><div class="actions"><button class="save ${saved.has(k)?'saved':''}" data-save="${esc(k)}">${saved.has(k)?'Saved':'Save'}</button>${j.applyUrl?`<a class="view" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">View listing →</a>`:''}</div></article>`}).join('');list.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.save;if(saved.has(k))saved.delete(k);else saved.add(k);localStorage.setItem('careerAI_savedJobs',JSON.stringify([...saved]));render(rows)}) )}
+async function searchJobs(){
+  const manualQ=document.getElementById('q').value.trim();
+  const loc=document.getElementById('loc').value.trim();
+  const autoQueries=deriveQueries();
+  const queries=manualQ ? [manualQ] : autoQueries;
+  if(!queries.length){
+    document.getElementById('status').textContent='Analyze your resume or complete your profile to get matched jobs.';
+    document.getElementById('count').textContent='0 live opportunities';
+    document.getElementById('list').innerHTML='<div class="empty"><strong>Resume or profile data needed</strong>Upload a resume for real skill-based matching, or add your career goal and skills in Profile. No generic demo search is used.</div>';
+    return;
+  }
+  document.getElementById('loading').classList.remove('hidden');
+  document.getElementById('status').textContent='Finding live listings that match your skills…';
+  document.getElementById('list').innerHTML='';
+  try{
+    const responses=await Promise.all(queries.map(async q=>{
+      const u=new URL(`${API}/jobs`,location.origin);
+      u.searchParams.set('q',q);
+      if(loc)u.searchParams.set('location',loc);
+      u.searchParams.set('page','1');
+      u.searchParams.set('limit','50');
+      const r=await fetch(u);
+      const raw=await r.text();
+      let d=null; try{d=JSON.parse(raw)}catch(e){throw Error(r.status===404?'CareerAI API server was not found. Start server.py on port 5000.':'The jobs API returned an invalid response. Make sure server.py is running on port 5000.')}
+      if(!r.ok||!d.success) throw Error(d.message||'Live jobs are unavailable.');
+      return {query:q,jobs:Array.isArray(d.jobs)?d.jobs.filter(j=>j&&j.applyUrl):[]};
+    }));
+
+    const terms=[...new Set([
+      ...normalizeSkills(analysis?.detectedSkills).map(cleanTerm).filter(Boolean),
+      cleanTerm(analysis?.recommendedCareer),
+      ...normalizeSkills(profile?.skills).map(cleanTerm).filter(Boolean),
+      cleanTerm(profile?.careerInterest)
+    ].filter(Boolean).map(x=>x.toLowerCase()))];
+
+    const seen=new Map();
+    for(const pack of responses){
+      for(const j of pack.jobs){
+        const key=String(j.id||j.redirect_url||j.applyUrl||`${j.title}|${j.company}`);
+        if(seen.has(key)) continue;
+        const text=`${j.title||''} ${j.company||''} ${j.description||''} ${j.category||''}`.toLowerCase();
+        const matched=terms.filter(t=>t && text.includes(t)).slice(0,6);
+        seen.set(key,{...j,_matched:matched,_query:pack.query});
+      }
+    }
+
+    let rows=[...seen.values()];
+    if(terms.length){
+      rows.sort((a,b)=>b._matched.length-a._matched.length);
+    }
+    rows=rows.slice(0,50);
+    document.getElementById('status').textContent=rows.length?`Source: Adzuna • ${queries.length} live searches combined`:'No live matches';
+    render(rows);
+  }catch(e){
+    document.getElementById('status').textContent='Unavailable';
+    document.getElementById('list').innerHTML=`<div class="empty"><strong>Live listings are unavailable.</strong><span class="error">${esc(e.message)}</span></div>`;
+  }finally{
+    document.getElementById('loading').classList.add('hidden');
+  }
+}
+document.getElementById('searchBtn').addEventListener('click',()=>{page=1;searchJobs()});document.getElementById('topSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){document.getElementById('q').value=e.target.value;page=1;searchJobs()}});document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'){page=1;searchJobs()}});window.addEventListener('storage',e=>{if(e.key===ANALYSIS_KEY||e.key===photoKey()){analysis=readAnalysis();setAvatar(document.getElementById('headerAvatar'));setAvatar(document.getElementById('railAvatar'));renderContext();const q=deriveQuery();if(q)document.getElementById('q').value=q}});function logout(){['careerAI_currentUser','careerAIUser','user','careerAIUserId','userId'].forEach(k=>localStorage.removeItem(k));location.href='index.html'}
+(async()=>{try{saved=new Set(JSON.parse(localStorage.getItem('careerAI_savedJobs')||'[]'))}catch(e){}if(await loadProfile())searchJobs()})();
+</script>
+</body></html>
